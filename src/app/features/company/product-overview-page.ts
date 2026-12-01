@@ -6,6 +6,7 @@ import { Seo } from '../../core/seo';
 import { home } from '../../content/company';
 import { productById } from '../../content/products';
 import { ui } from '../../content/ui';
+import { BrowserFrame } from '../../shared/ui/browser-frame/browser-frame';
 import { Breadcrumbs } from '../../shared/ui/breadcrumbs/breadcrumbs';
 import { Card } from '../../shared/ui/card/card';
 import { Hero } from '../../shared/ui/hero/hero';
@@ -16,6 +17,8 @@ import { Icon } from '../../shared/ui/icon/icon';
 import { LinkIndex, type IndexLink } from '../../shared/ui/link-index';
 import { ScreenshotPlaceholder } from '../../shared/ui/screenshot-placeholder';
 import { NotFoundPage } from './not-found-page';
+import { ProductInside } from './product-inside';
+import { ProductPitchSections } from './product-pitch';
 
 /** Product overview on the company site, with "Go to system →" into the product site. */
 @Component({
@@ -25,6 +28,9 @@ import { NotFoundPage } from './not-found-page';
     RouterLink,
     Hero,
     Breadcrumbs,
+    BrowserFrame,
+    ProductInside,
+    ProductPitchSections,
     SectionHeader,
     Card,
     Button,
@@ -36,7 +42,14 @@ import { NotFoundPage } from './not-found-page';
   ],
   template: `
     @if (product(); as p) {
-      <app-hero [heading]="i18n.t(p.name)" [lead]="i18n.t(p.tagline)" [aside]="true">
+      <app-hero
+        [class.wide-aside]="!!p.pitch"
+        [class.dotted]="!!p.pitch"
+        [name]="p.pitch ? i18n.t(p.name) : ''"
+        [heading]="i18n.t(p.pitch?.heading ?? p.name)"
+        [lead]="i18n.t(p.pitch?.lead ?? p.tagline)"
+        [aside]="true"
+      >
         <app-breadcrumbs
           [items]="[
             { label: i18n.t(ui.nav.home), link: i18n.link() },
@@ -44,63 +57,94 @@ import { NotFoundPage } from './not-found-page';
             { label: i18n.t(p.name) },
           ]"
         />
-        <p class="summary">{{ i18n.t(p.summary) }}</p>
+        @if (!p.pitch) {
+          <p class="summary">{{ i18n.t(p.summary) }}</p>
+        }
         <ng-container ngProjectAs="[heroAction]">
-          <a appButton="primary" [routerLink]="i18n.link('systems/' + p.id)"
-            >{{ i18n.t(ui.common.goToSystem) }} <app-icon name="arrow" [size]="16"
-          /></a>
-          <button type="button" appButton="secondary" (click)="contact.open({ topic: p.id })">
-            {{ i18n.t(ui.nav.getInTouch) }}
-          </button>
+          @if (p.pitch; as pitch) {
+            <button
+              type="button"
+              appButton="primary"
+              (click)="contact.open({ topic: p.id, intent: 'demo' })"
+            >
+              {{ i18n.t(pitch.action) }}
+            </button>
+            <a appButton="secondary" [routerLink]="i18n.link('systems/' + p.id)"
+              >{{ i18n.t(ui.common.goToSystem) }} <app-icon name="arrow" [size]="16"
+            /></a>
+          } @else {
+            <a appButton="primary" [routerLink]="i18n.link('systems/' + p.id)"
+              >{{ i18n.t(ui.common.goToSystem) }} <app-icon name="arrow" [size]="16"
+            /></a>
+            <button type="button" appButton="secondary" (click)="contact.open({ topic: p.id })">
+              {{ i18n.t(ui.nav.getInTouch) }}
+            </button>
+          }
         </ng-container>
-        <app-screenshot-placeholder heroAside [name]="i18n.t(p.name)" />
+        @if (p.pitch; as pitch) {
+          <app-browser-frame
+            ngProjectAs="[heroAside]"
+            [image]="pitch.picture"
+            [alt]="i18n.t(pitch.picture.alt)"
+            [address]="i18n.t(p.name)"
+          />
+        } @else {
+          <app-screenshot-placeholder ngProjectAs="[heroAside]" [name]="i18n.t(p.name)" />
+        }
       </app-hero>
 
-      <section class="section" aria-labelledby="h-cap">
-        <div class="container">
-          <app-section-header headingId="h-cap" [heading]="i18n.t(ui.common.capabilities)" />
-          <div class="grid grid--3">
-            @for (c of p.capabilities; track $index) {
-              <app-card
-                variant="plain"
-                [icon]="c.icon"
-                [heading]="i18n.t(c.title)"
-                [desc]="i18n.t(c.desc)"
-              />
-            }
+      @if (p.pitch; as pitch) {
+        <app-product-pitch [pitch]="pitch" [builder]="p.builder" [topic]="p.id" />
+        <app-product-inside [product]="p" [words]="pitch.inside" />
+      } @else {
+        <section class="section" aria-labelledby="h-cap">
+          <div class="container">
+            <app-section-header headingId="h-cap" [heading]="i18n.t(ui.common.capabilities)" />
+            <div class="grid grid--3">
+              @for (c of p.capabilities; track $index) {
+                <app-card
+                  variant="plain"
+                  [icon]="c.icon"
+                  [heading]="i18n.t(c.title)"
+                  [desc]="i18n.t(c.desc)"
+                />
+              }
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section class="section" aria-labelledby="h-who">
-        <div class="container two">
-          <app-section-header
-            headingId="h-who"
-            [heading]="i18n.t(ui.common.whoFor)"
-            [desc]="i18n.t(p.audience.lead)"
-          />
-          <dl class="who">
-            @for (a of p.audience.items; track $index) {
-              <div>
-                <dt><app-icon [name]="a.icon" [size]="18" />{{ i18n.t(a.title) }}</dt>
-                <dd>{{ i18n.t(a.desc) }}</dd>
-              </div>
-            }
-          </dl>
-        </div>
-      </section>
+        <section class="section" aria-labelledby="h-who">
+          <div class="container two">
+            <app-section-header
+              headingId="h-who"
+              [heading]="i18n.t(ui.common.whoFor)"
+              [desc]="i18n.t(p.audience.lead)"
+            />
+            <dl class="who">
+              @for (a of p.audience.items; track $index) {
+                <div>
+                  <dt><app-icon [name]="a.icon" [size]="18" />{{ i18n.t(a.title) }}</dt>
+                  <dd>{{ i18n.t(a.desc) }}</dd>
+                </div>
+              }
+            </dl>
+          </div>
+        </section>
 
-      <section class="section" aria-labelledby="h-inside">
-        <div class="container">
-          <app-section-header headingId="h-inside" [heading]="i18n.t(ui.common.insideHead)" />
-          <app-link-index [items]="insideLinks()" />
-        </div>
-      </section>
+        <section class="section" aria-labelledby="h-inside">
+          <div class="container">
+            <app-section-header headingId="h-inside" [heading]="i18n.t(ui.common.insideHead)" />
+            <app-link-index [items]="insideLinks()" />
+          </div>
+        </section>
+      }
 
       <app-cta-band
-        [heading]="i18n.t(home.cta.title)"
-        [desc]="i18n.t(home.cta.desc)"
+        [class.dotted]="!!p.pitch"
+        [heading]="i18n.t(p.pitch?.cta?.title ?? home.cta.title)"
+        [desc]="i18n.t(p.pitch?.cta?.desc ?? home.cta.desc)"
         [topic]="p.id"
+        [intent]="p.pitch ? 'demo' : 'question'"
       />
     } @else {
       <app-not-found-page />
@@ -177,7 +221,11 @@ export class ProductOverviewPage implements OnInit {
         path: 'docs',
         icon: 'book' as const,
         label: ui.productNav.docs,
-        desc: n ? `${n} ${t(ui.common.modules)}` : t(ui.common.docsComing),
+        desc: p.docs.start
+          ? t(p.docs.start.lead)
+          : n
+            ? `${n} ${t(ui.common.modules)}`
+            : t(ui.common.docsComing),
       },
       {
         path: 'use-cases',
@@ -220,7 +268,7 @@ export class ProductOverviewPage implements OnInit {
     }
     this.seo.set({
       title: this.i18n.t(p.name),
-      description: this.i18n.t(p.summary),
+      description: this.i18n.t(p.pitch?.seoDescription ?? p.summary),
       path: `products/${p.id}`,
     });
   }

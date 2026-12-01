@@ -4,7 +4,7 @@
 
 Step activities send an email, an SMS or a system notification to chosen people when something happens on a step: when a request reaches the step, when someone sends it by hand during the step, or when the request is held for correction back to the step. The message is an [activity template](activity-templates.md), and the recipients are the members of the [activity groups](activity-groups.md) you choose.
 
-To change activities, your system role needs the **Update Process** permission. See [System roles](../administration/system-roles.md).
+To change activities, your system role needs the **Process** > **Update** permission. See [System roles](../administration/system-roles.md).
 
 To open them, go to **Configuration** > **Process Management** > **Service Catalog**, open the category, the sub category and the process, select the **Steps** tab, select the step and open **Activities**. Which sections the tab shows depends on the step:
 
@@ -26,9 +26,9 @@ To open them, go to **Configuration** > **Process Management** > **Service Catal
 
 | Field | Details |
 |---|---|
-| **Activity Template** | Required. Select the eye icon to preview the template's text. |
+| **Activity Template** | The message to send. Select the eye icon to preview the template's text. |
 | **Saved Reports** | Email only. Each report is produced when the email is sent and attached as an Excel file. The list shows shared saved reports and your own. See [Saved and scheduled reports](../administration/saved-and-scheduled-reports.md). |
-| **Send Activity Group/s** | Required. Lists only the activity groups assigned to the process. See [Assign groups to a process](process-groups-tab.md). |
+| **Send Activity Group/s** | Who receives it. Lists only the activity groups assigned to the process. See [Assign groups to a process](process-groups-tab.md). |
 
 **Update** saves every section of the tab at once. To remove an activity, select its **Remove Activity** icon, then **Update**.
 

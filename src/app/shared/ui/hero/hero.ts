@@ -14,6 +14,9 @@ export interface HeroCounterpart {
     <div class="container hero" [class.has-aside]="aside()" [class.bilingual]="!!counterpart()">
       <div class="copy">
         <ng-content select="app-breadcrumbs" />
+        @if (name()) {
+          <p class="name">{{ name() }}</p>
+        }
         <h1 [class.display]="size() === 'display'">{{ heading() }}</h1>
         @if (counterpart(); as cp) {
           <p
@@ -53,6 +56,29 @@ export interface HeroCounterpart {
     .hero.has-aside {
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     }
+    /* A quiet field of dots behind the hero, strongest behind the pictures and gone under the words. */
+    :host(.dotted) {
+      position: relative;
+      isolation: isolate;
+    }
+    :host(.dotted)::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image: radial-gradient(circle, var(--primary-300) 1.2px, transparent 1.6px);
+      background-size: 24px 24px;
+      mask-image: radial-gradient(ellipse 58% 90% at 82% 48%, #000 25%, transparent 92%);
+      pointer-events: none;
+    }
+    /* A picture worth reading: it gets the larger share. */
+    :host(.wide-aside) {
+      padding-block: clamp(24px, min(5vw, 5svh), 72px);
+    }
+    :host(.wide-aside) .hero.has-aside {
+      grid-template-columns: minmax(0, 1fr) fit-content(58%);
+      gap: clamp(32px, 4.5vw, 64px);
+    }
     .copy {
       display: flex;
       flex-direction: column;
@@ -69,6 +95,20 @@ export interface HeroCounterpart {
     }
     .bilingual .copy > :not(h1):not(.counterpart) {
       grid-column: 1 / -1;
+    }
+    /* The product's name, close above its headline. */
+    .name {
+      margin-block-end: -8px;
+      color: var(--primary-700);
+      font-size: 1.0625rem;
+      font-weight: 600;
+    }
+    /* On the product's own home page the name is read first. */
+    :host(.big-name) .name {
+      margin-block-end: -4px;
+      font-size: clamp(1.625rem, 1.2rem + 1.3vw, 2.25rem);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
     }
     h1 {
       max-width: 22ch;
@@ -105,7 +145,11 @@ export interface HeroCounterpart {
       display: none;
     }
     @media (max-width: 900px) {
+      :host(.dotted)::before {
+        mask-image: linear-gradient(to top, #000 25%, transparent 55%);
+      }
       .hero.has-aside,
+      :host(.wide-aside) .hero.has-aside,
       .bilingual .copy {
         grid-template-columns: minmax(0, 1fr);
       }
@@ -119,6 +163,8 @@ export interface HeroCounterpart {
 export class Hero {
   readonly heading = input.required<string>();
   readonly lead = input('');
+  /** Shown above the heading, e.g. the product the page is about. */
+  readonly name = input('');
   readonly size = input<'display' | 'page'>('page');
   readonly aside = input(false);
   readonly counterpart = input<HeroCounterpart | null>(null);

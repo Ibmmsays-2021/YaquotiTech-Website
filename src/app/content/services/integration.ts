@@ -1,5 +1,6 @@
 // Ported verbatim from legacy/src/content/company.mjs.
 import type { Service } from '../types';
+import { integrationPage } from './integration-page';
 
 export const integration: Service = {
   id: 'integration',
@@ -154,4 +155,5 @@ export const integration: Service = {
       'دعم مُدار اختياري',
     ],
   },
+  integration: integrationPage,
 };

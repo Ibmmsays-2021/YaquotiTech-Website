@@ -2,44 +2,49 @@
 import type { Product } from '../../types';
 import { audiencePlaceholder } from '../../placeholders';
 import { api } from './api';
+import { builder } from './builder';
 import { withGuides } from './guides';
+import { home } from './home';
 import { workflowMeta } from './meta';
+import { pitch } from './pitch';
 import { pricing } from './pricing';
 import { releases } from './releases';
+import { useCaseCategories } from './use-cases';
+import { useCaseStories } from './use-cases.generated';
 
 const content = {
   capabilities: [
     {
       icon: 'workflow',
       title: {
-        en: 'Model it visually',
-        ar: 'نمذجة بصرية',
+        en: 'Build without code',
+        ar: 'ابنِ دون برمجة',
       },
       desc: {
-        en: 'Stages, steps, rules and approvals configured by administrators — no code.',
-        ar: 'مراحل وخطوات وقواعد وموافقات يضبطها المسؤولون — دون برمجة.',
+        en: 'Drag fields onto a form, add approval steps, and publish the service in your catalog.',
+        ar: 'اسحب الحقول إلى النموذج وأضف خطوات الموافقة وانشر الخدمة في دليلك.',
+      },
+    },
+    {
+      icon: 'users',
+      title: {
+        en: 'Always the right approver',
+        ar: 'المعتمد المناسب دائمًا',
+      },
+      desc: {
+        en: 'Rules find the requester’s manager, department head or any group you define.',
+        ar: 'تحدد القواعد مدير مقدم الطلب أو رئيس إدارته أو أي مجموعة تعرّفها.',
       },
     },
     {
       icon: 'clock',
       title: {
-        en: 'Stay on time',
-        ar: 'التزم بالوقت',
+        en: 'On time, by your calendar',
+        ar: 'في الوقت، وفق تقويمك',
       },
       desc: {
-        en: 'Working calendars, holidays and SLAs keep every request accountable.',
-        ar: 'تقاويم عمل وعطلات واتفاقيات خدمة تُبقي كل طلب مسؤولًا.',
-      },
-    },
-    {
-      icon: 'chart',
-      title: {
-        en: 'See everything',
-        ar: 'شاهد كل شيء',
-      },
-      desc: {
-        en: 'Dashboards and dynamic reports turn process data into decisions.',
-        ar: 'لوحات معلومات وتقارير ديناميكية تحوّل البيانات إلى قرارات.',
+        en: 'Deadlines count only in your working hours, skip holidays, and escalate what runs late.',
+        ar: 'تُحسب المواعيد في ساعات عملك فقط وتتخطى العطلات ويُصعَّد ما يتأخر.',
       },
     },
   ],
@@ -958,7 +963,7 @@ const content = {
   },
   useCases: {
     lead: {
-      en: 'Where organisations use the Workflow System every day.',
+      en: 'Start from your department, then follow one process step by step, from the first request to the result.',
       ar: 'أين تستخدم المؤسسات نظام Workflow كل يوم.',
     },
     items: [
@@ -1078,51 +1083,99 @@ const content = {
     },
     items: [
       {
-        status: 'dev',
-        icon: 'chart',
+        status: 'planned',
+        icon: 'workflow',
         title: {
-          en: 'Bottleneck analytics',
-          ar: 'تحليلات الاختناقات',
+          en: 'AI Process Builder',
+          ar: 'منشئ العمليات بالذكاء الاصطناعي',
         },
         desc: {
-          en: 'Automatically highlight the steps and performers where requests slow down.',
-          ar: 'إبراز الخطوات والمنفذين الذين تتأخر عندهم الطلبات تلقائيًا.',
-        },
-      },
-      {
-        status: 'dev',
-        icon: 'bell',
-        title: {
-          en: 'Mobile approvals',
-          ar: 'الموافقات عبر الجوال',
-        },
-        desc: {
-          en: 'Approve, reject and comment on requests from your phone.',
-          ar: 'وافق على الطلبات أو ارفضها أو علّق عليها من هاتفك.',
+          en: 'You bring the pain, AI brings the process. Describe the main problem in your own words and get a complete process, already improved, with the problems to expect before you go live.',
+          ar: 'عليك المشكلة وعلى الذكاء الاصطناعي العملية. صف المشكلة الرئيسية بكلماتك واحصل على عملية كاملة ومحسّنة، مع المشكلات المتوقعة قبل التشغيل.',
         },
       },
       {
         status: 'planned',
-        icon: 'zap',
+        icon: 'users',
         title: {
-          en: 'Process templates library',
-          ar: 'مكتبة قوالب العمليات',
+          en: 'AI Chat for Users',
+          ar: 'محادثة الذكاء الاصطناعي للمستخدمين',
         },
         desc: {
-          en: 'Start from ready-made processes for HR, IT and procurement and adapt them.',
-          ar: 'ابدأ من عمليات جاهزة للموارد البشرية والتقنية والمشتريات وعدّلها.',
+          en: 'No searching, no guessing. Every user gets an AI assistant inside the system: ask in your own words and keep your work moving.',
+          ar: 'بلا بحث ولا تخمين. لكل مستخدم مساعد ذكي داخل النظام: اسأل بكلماتك وواصل عملك.',
         },
       },
       {
-        status: 'exploring',
-        icon: 'search',
+        status: 'planned',
+        icon: 'file',
         title: {
-          en: 'AI-assisted process design',
-          ar: 'تصميم العمليات بمساعدة الذكاء الاصطناعي',
+          en: 'AI Request Conclusions',
+          ar: 'خلاصات الطلبات بالذكاء الاصطناعي',
         },
         desc: {
-          en: 'Describe a process in plain language and get a draft you can refine.',
-          ar: 'صف العملية بلغة بسيطة واحصل على مسودة يمكنك تحسينها.',
+          en: 'Every request ends with a clear story. AI sums up what happened and the final result, so anyone can understand it in seconds.',
+          ar: 'لكل طلب نهاية واضحة. يلخص الذكاء الاصطناعي ما حدث والنتيجة النهائية ليفهمها أي شخص في ثوانٍ.',
+        },
+      },
+      {
+        status: 'planned',
+        icon: 'chart',
+        title: {
+          en: 'AI Report Builder',
+          ar: 'منشئ التقارير بالذكاء الاصطناعي',
+        },
+        desc: {
+          en: 'From question to report in one sentence. Say what you want to know, and AI builds the report for you.',
+          ar: 'من السؤال إلى التقرير في جملة واحدة. قل ما تريد معرفته، ويبني لك الذكاء الاصطناعي التقرير.',
+        },
+      },
+      {
+        status: 'planned',
+        icon: 'compass',
+        title: {
+          en: 'Request Tree',
+          ar: 'شجرة الطلبات',
+        },
+        desc: {
+          en: 'Real work doesn’t follow one straight line. Split a request into branches, let each one take its own path, and see the whole picture in one tree.',
+          ar: 'العمل الحقيقي لا يسير في خط واحد. قسّم الطلب إلى فروع، ودع كل فرع يسلك مساره، وشاهد الصورة كاملة في شجرة واحدة.',
+        },
+      },
+      {
+        status: 'planned',
+        icon: 'sliders',
+        title: {
+          en: 'Step Types',
+          ar: 'أنواع الخطوات',
+        },
+        desc: {
+          en: 'A step can be more than an approval. Choose its type, approval, payment or meeting, so people can approve, pay or meet as part of the same request.',
+          ar: 'الخطوة قد تكون أكثر من موافقة. اختر نوعها، موافقة أو دفع أو اجتماع، ليوافق الأشخاص أو يدفعوا أو يجتمعوا ضمن الطلب نفسه.',
+        },
+      },
+      {
+        status: 'planned',
+        icon: 'layers',
+        title: {
+          en: 'Multi-Tenancy',
+          ar: 'تعدد المستأجرين',
+        },
+        desc: {
+          en: 'One system, many organizations. Give each one its own separate space, and run them all from a single platform.',
+          ar: 'نظام واحد لمؤسسات عديدة. امنح كل مؤسسة مساحتها المستقلة، وأدرها جميعًا من منصة واحدة.',
+        },
+      },
+      {
+        status: 'planned',
+        icon: 'database',
+        title: {
+          en: 'Assets Module',
+          ar: 'وحدة الأصول',
+        },
+        desc: {
+          en: 'Know what you own, IT and non-IT. Scanner agents, agreements and software licenses come together in one place, so nothing is lost or forgotten.',
+          ar: 'اعرف ما تملكه من أصول تقنية وغير تقنية. وكلاء الفحص والاتفاقيات وتراخيص البرامج في مكان واحد، فلا يضيع شيء ولا يُنسى.',
         },
       },
     ],
@@ -1135,7 +1188,17 @@ export const workflow: Product = {
   docs: withGuides(content.docs),
   // TODO: real content — who this product is for.
   audience: audiencePlaceholder(workflowMeta.name),
+  useCases: {
+    ...content.useCases,
+    // HR, IT and customer services have use cases of their own now.
+    items: content.useCases.items.filter((u) => u.icon === 'briefcase' || u.icon === 'shield'),
+    categories: useCaseCategories,
+    stories: useCaseStories,
+  },
   pricing,
   api,
   releases,
+  home,
+  pitch,
+  builder,
 };

@@ -12,6 +12,7 @@ import {
 import { DomSanitizer } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import type { GuidePage } from '../../../content/types';
+import { PictureDialogService } from '../../../core/picture-dialog';
 
 /**
  * Renders a converted user guide. The HTML is generated at build time from our own Markdown
@@ -248,6 +249,63 @@ import type { GuidePage } from '../../../content/types';
       background: var(--status-yellow-bg);
     }
 
+    /* A real screenshot, in the same Safari-style window as app-browser-frame. */
+    .guide .window {
+      margin: 4px 0 26px;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      background: var(--surface);
+      box-shadow:
+        0 2px 6px rgb(30 26 74 / 0.05),
+        0 20px 40px -20px rgb(30 26 74 / 0.22);
+      overflow: hidden;
+    }
+    .guide .window-bar {
+      display: grid;
+      grid-template-columns: 1fr minmax(0, 46%) 1fr;
+      align-items: center;
+      padding: 8px 12px;
+      border-block-end: 1px solid var(--border);
+      background: var(--navy-50);
+    }
+    .guide .window-lights {
+      display: flex;
+      gap: 6px;
+    }
+    .guide .window-lights i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ff5f57;
+    }
+    .guide .window-lights i:nth-child(2) {
+      background: #febc2e;
+    }
+    .guide .window-lights i:nth-child(3) {
+      background: #28c840;
+    }
+    .guide .window-address {
+      padding: 3px 12px;
+      border-radius: 7px;
+      background: var(--navy-100);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .guide .window a {
+      display: block;
+      cursor: zoom-in;
+    }
+    .guide .window a:focus-visible {
+      outline-offset: -3px;
+    }
+    .guide .window img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
     .guide .shot {
       display: grid;
       gap: 6px;
@@ -282,6 +340,7 @@ export class GuideBody {
   private readonly router = inject(Router);
   private readonly doc = inject(DOCUMENT);
   private readonly injector = inject(Injector);
+  private readonly pictures = inject(PictureDialogService);
 
   /** One page of a guide: only its HTML is rendered here. */
   readonly guide = input.required<Pick<GuidePage, 'html'>>();
@@ -294,7 +353,10 @@ export class GuideBody {
     ),
   );
 
-  /** Links in the guide are plain anchors; keep in-site ones inside the app instead of reloading. */
+  /**
+   * Links in the guide are plain anchors; keep in-site ones inside the app instead of reloading,
+   * and open a screenshot in the picture dialog. Ctrl, Shift or middle click still open a new tab.
+   */
   protected follow(event: MouseEvent): void {
     if (
       event.defaultPrevented ||
@@ -306,6 +368,21 @@ export class GuideBody {
       return;
     const a = (event.target as HTMLElement).closest('a');
     const href = a?.getAttribute('href');
+    const img = a?.closest('.window') ? a.querySelector('img') : null;
+    if (a && img && href) {
+      event.preventDefault();
+      void this.pictures.open(
+        {
+          src: href,
+          alt: img.alt,
+          width: Number(img.getAttribute('width')),
+          height: Number(img.getAttribute('height')),
+          title: img.alt.replace(/ in Yaquoti Workflow$/, ''),
+        },
+        a,
+      );
+      return;
+    }
     if (!href?.startsWith('/') || a?.target === '_blank') return;
     event.preventDefault();
     const fragment = href.split('#')[1];

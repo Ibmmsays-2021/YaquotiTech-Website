@@ -4,7 +4,7 @@
 
 Requester actions give the person who raised a request more control while it waits at a particular step: they can cancel it there, or choose which approver handles the step. Each approval step has its own settings, so you can allow this at one step and not at the next.
 
-To change them, your system role needs the **Update Process** permission. See [System roles](../administration/system-roles.md).
+To change them, your system role needs the **Process** > **Update** permission. See [System roles](../administration/system-roles.md).
 
 To open them, go to **Configuration** > **Process Management** > **Service Catalog**, open the process, select the **Steps** tab, select an approval step and open **Requester Actions**. Like every step setting, they reach only requests submitted afterwards. See [Process steps](steps-and-flow.md).
 

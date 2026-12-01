@@ -56,7 +56,11 @@ const KIND_LABEL: Record<GuidePageKind, string> = {
                 }
                 {{ pg.id ? pg.title : i18n.t(m.title) }}
               </h1>
-              <p class="lead">{{ lead() }}</p>
+              @if (pg.lead; as html) {
+                <app-guide-body class="lead" [guide]="{ html }" [docsRoot]="link('docs')" />
+              } @else {
+                <p class="lead">{{ lead() }}</p>
+              }
             </div>
 
             @if (cards().length) {

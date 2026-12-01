@@ -1,41 +1,51 @@
 # Customer portal: track a request
 
-> 📷 Screenshot needed: the customer portal's **Request Inquiry** page, showing one result card with its **Current Step**, **Due Date** and **Progress**, and the **Cancel** button
+> 📷 Screenshot needed: the customer portal's **Inquiry** page with **Requester** selected for a signed-in customer, and two result cards below, one showing its **Progress** circles and the **Get Details** button with a note count
 
-Customers use **Request Inquiry** to see where a request stands: which step it's at, how far along it is, and the notes the approvers left for them.
+**Inquiry** shows where your requests stand: their status, current step, due date and progress, and the notes the organization left for you at each step. Look up one request by its code, or list all your requests.
 
-To open it, select **Inquiry** in the portal menu, or **Track a request** on the portal home page. See [Customer portal: submit a request](customer-portal-new-request.md).
+Anyone with a request code can look it up. To search by request ID, list your own requests, see what you submitted, or cancel, sign in; see [Sign in](../administration/sign-in.md).
 
-## Find a request
+To open it, select **Inquiry** in the portal's menu, or **Track a request** on **Home**.
 
-1. Under **Search By**, choose how to search:
-   - **Request**: enter the **Request Id** or the **Request Code**.
-   - **Requester**: lists every request you raised. You need to be signed in; if you aren't, select **Sign-in**.
-2. Select **Search**.
+## Find a request by its code
 
-Each result shows the request's **Id**, **Process**, **Current Step**, **Created At**, **Due Date** and **Progress**, the number of steps completed out of the total.
+1. Under **Search By**, select **Request**.
+2. Enter the **Request Code** exactly as it was shown when you submitted the request. When you're signed in, you can enter the **Request Id** instead.
+3. Select **Search**.
 
-## Read a request's details
+## List your requests
 
-Select a result to open its **Request Details**.
+1. Under **Search By**, select **Requester**.
+2. If you aren't signed in, select **Sign-in**. You come back here afterwards.
+3. Select **Search**.
 
-| Part | What it shows |
-|---|---|
-| Steps | Each step of the request, and whether it's done, in progress or cancelled. |
-| **Customer Notes** | The notes approvers wrote for you when they approved or cancelled a step. See [Approve or decline a step](decide-on-a-step.md). |
-| **Submitted Data** | The form you filled in. You need to be signed in to see it. |
+You get every request you submitted, or that was raised on your behalf, newest first.
 
-## Cancel your request
+## Read a request's progress
 
-While signed in, you can cancel a request that's still in progress, when its current step allows it.
+Each result card shows the request's ID, service, status, **Current Step**, **Created At** and **Due Date**. The status is explained in [Request and step statuses](../concepts/statuses.md).
 
-1. Find the request.
-2. Select **Cancel** on its card and confirm.
+**Progress** counts the steps done out of all steps, and shows a circle for each: a tick for a finished step, a highlight for the current one, and a cross for the step where the request was cancelled. Steps after a cancellation were never reached.
 
-The request ends with the status **Cancelled | Requester**. See [Cancel or reopen a request](cancel-and-reopen.md).
+## See a request's details
+
+Select **Get Details** on the card. The number on the button counts the notes left for you. **Request Details** shows:
+
+- **Submitted Data**: what you filled in when you submitted. Shown only when you're signed in.
+- **Customer Notes**: each approval step with its outcome, the date, and the note the approver left for you, if any. When a request was cancelled, the list ends at that step and shows the cancellation note.
+
+The notes are written by the organization's approvers; see [Approve or decline a step](decide-on-a-step.md) and [Cancel or reopen a request](cancel-and-reopen.md).
+
+## Cancel a request
+
+When you're signed in and the request's current step allows it, the card shows **Cancel**. Select it to cancel the request.
+
+> ⚠️ **Cancelling happens at once, without a confirmation.** You can't reopen the request from the portal; submit a new one instead. See [Customer portal: submit a request](customer-portal-new-request.md).
 
 ## Related topics
 
 - [Customer portal: submit a request](customer-portal-new-request.md)
-- [Cancel or reopen a request](cancel-and-reopen.md)
 - [Request and step statuses](../concepts/statuses.md)
+- [Cancel or reopen a request](cancel-and-reopen.md)
+- [Sign in](../administration/sign-in.md)

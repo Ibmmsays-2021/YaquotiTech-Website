@@ -13,6 +13,8 @@ export interface PageSeo {
   /** Path after the language segment: '' for home, 'products/workflow', … */
   readonly path: string;
   readonly noindex?: boolean;
+  /** Structured data (schema.org) describing the page. */
+  readonly jsonLd?: readonly object[];
 }
 
 /** Title, description, canonical, hreflang alternates and Open Graph for each page. */
@@ -43,7 +45,15 @@ export class Seo {
     this.meta.updateTag({ property: 'og:image', content: `${SITE_ORIGIN}${DEFAULT_OG_IMAGE}` });
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
 
-    this.doc.head.querySelectorAll('link[data-seo]').forEach((el) => el.remove());
+    this.doc.head.querySelectorAll('[data-seo]').forEach((el) => el.remove());
+    for (const data of page.jsonLd ?? []) {
+      const script = this.doc.createElement('script');
+      script.setAttribute('type', 'application/ld+json');
+      script.setAttribute('data-seo', '');
+      // "<" is escaped so the text can never close the script element.
+      script.textContent = JSON.stringify(data).replace(/</g, '\\u003c');
+      this.doc.head.appendChild(script);
+    }
     this.addLink({ rel: 'canonical', href: url(lang) });
     if (!page.noindex) {
       for (const l of LANGS) this.addLink({ rel: 'alternate', hreflang: l, href: url(l) });

@@ -1,42 +1,49 @@
 # Steps without an approver
 
-> 📷 Screenshot needed: **Configuration** > **Request Management** > **Incident Requests**, showing one process with its **Requests Count** and the **Assign Approval** panel open
+> 📷 Screenshot needed: **Configuration** > **Request Management** > **Incident Requests**, with **Without Approvals** selected on the left showing its count, one process row with its **Requests Count**, and the **Assign Approval** panel open on the right
 
-A step without an approver happens when the approval group or the approver of a step is deleted or deactivated while requests are waiting at that step. Nobody can pick up those steps, so the requests are stuck until a request admin gives them a new approver. The system calls this an incident.
+When an approval group or a single approver is deactivated, deleted or removed for any other reason, requests waiting at a step that used it are left with nobody who can act on them. Request admins give those steps a new approver, one request at a time from the request itself, or for a whole process at once.
 
-On the request, the step shows **Incident - no approver**, and the only action left is **Solve Incident**. Approvers of the old group no longer see the step under **Pick**.
+Your system role needs the **Incidents Requests** permissions for the **Incident Requests** list: **Explore** to see it and **Assign** to assign. See [System roles](../administration/system-roles.md). To solve a step from the request itself, no system role permission is needed, only the request admin role on the process; see [Roles](../concepts/roles.md). The list shows only the processes you are a request admin of.
 
-Request admins solve incidents. To use the **Incident Requests** list, your system role also needs the **Incidents Requests** permissions. See [System roles](../administration/system-roles.md).
+The list is under **Configuration** > **Request Management** > **Incident Requests**.
 
-## Solve an incident on one request
+## Recognize a step without an approver
 
-As a request admin of the request:
+The current step's header shows **Incident - no approver**; hover over it to read why. A step is marked this way when it is waiting for an approver whose group or user was deactivated, deleted or removed for any other reason, and nobody has picked it up, been assigned it, or had it held for correction. Someone who was already working on the step keeps it.
 
-1. Open the request.
-2. Select **Actions** > **Solve Incident**.
-3. Select a new approval group or approver.
-4. Save.
+While the step is marked, nobody can pick it up or act on it, and the **Actions** menu offers request admins only **Solve Incident**. The requester can still cancel the request; see [Cancel or reopen a request](cancel-and-reopen.md).
 
-The step goes to the new group's queue, or straight to the approver you chose.
+## Solve the step on one request
 
-## Solve incidents for a whole process
+1. Open the request and select **Actions** > **Solve Incident**.
+2. In **Assign Incident Approver**, choose an employee under **Approver**, or one of the process's groups under **Approval Group**. Choosing one clears the other.
+3. Select **Save**.
 
-When many requests of one process are stuck at the same step, fix them together from **Incident Requests**.
+With a group, the step waits for one of its members to [pick it up](pick-up-and-assign.md). With a person, the step goes straight to them. The change is recorded in the [request's history](request-history.md).
 
-To open it, go to **Configuration** > **Request Management** > **Incident Requests**.
+## Solve the steps of a whole process
 
-1. Select **Steps Without Approvals** on the left. The list shows each process with stuck requests, the **Current Step Name** and the **Requests Count**.
-2. Select **Assign** on the process.
-3. Select an **Approver** or an **Approval Group**.
-4. Select **Assign**.
+1. Go to **Configuration** > **Request Management** > **Incident Requests**.
+2. Under **Without Approvals**, find the process. Its **Requests Count** shows how many requests are waiting.
+3. Open the row's menu and select **Assign**.
+4. In **Assign Approval**, choose an **Approver** or an **Approval Group**.
+5. Select **Assign**.
 
-Every stuck request of that process that you administer gets the new approver. With many requests this runs in the background, and you're notified when it's finished. To see which requests are affected first, select **Details** on the process.
+To see which requests a row covers, select **Details** in its menu instead: it lists their IDs and request codes.
 
-> ℹ️ **This fixes the waiting requests, not the process.** New requests still go to the deleted group or approver and get stuck again. Change the step's approver in the process too. See [Step approver](../process-design/step-approver.md).
+The assignment runs in the background. Follow its progress in your [notifications](notifications.md); the list refreshes when it finishes.
+
+> ⚠️ **One assignment covers every waiting step of the process.** The row shows one step name, but the new approver is given to all the process's requests that are waiting without an approver, at whichever step they are.
+
+> ℹ️ **Solving requests doesn't fix the process.** Requesters can't use the process until each of its steps has an approver again. See [Step approver](../process-design/step-approver.md).
 
 ## Related topics
 
-- [Pick up and assign requests](pick-up-and-assign.md)
-- [Request details](request-details.md)
 - [Step approver](../process-design/step-approver.md)
 - [Approval groups](../process-design/approval-groups.md)
+- [Pick up and assign requests](pick-up-and-assign.md)
+- [Cancel or reopen a request](cancel-and-reopen.md)
+- [Notifications](notifications.md)
+- [Roles](../concepts/roles.md)
+- [System roles](../administration/system-roles.md)

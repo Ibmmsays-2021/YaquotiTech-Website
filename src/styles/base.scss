@@ -189,6 +189,11 @@ ol[role='list'] {
   backdrop-filter: blur(2px);
 }
 
+.picture-backdrop {
+  background: rgb(30 26 74 / 0.62);
+  backdrop-filter: blur(4px);
+}
+
 .cdk-overlay-pane.git-panel {
   max-height: calc(100dvh - 48px);
 }

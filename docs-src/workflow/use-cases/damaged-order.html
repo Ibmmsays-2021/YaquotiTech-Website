@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A damaged order, from complaint to refund · Yaquoti Workflow use case</title>
+<meta name="description" content="Follow one customer complaint through Yaquoti Workflow, from the customer portal to a refund, and see what the process does at every step.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: InterLocal; src: url("assets/Inter-roman.var.woff2") format("woff2"); font-weight: 100 900; }
+:root {
+  --ink: #13233A; --ink-2: #33455E; --muted: #5E6E82;
+  --mist: #EEF2F6; --line: #D7DEE6; --white: #FFFFFF;
+  --teal: #0B7A6B; --teal-soft: #E2F1EE; --teal-light: #6FD3C2;
+  --amber: #B7791F; --amber-soft: #FBF1DC;
+  --red: #B42318; --red-soft: #FDECEA;
+  --violet: #5B4BB7; --violet-soft: #EEEBFA;
+  --sans: "IBM Plex Sans", InterLocal, "Segoe UI", system-ui, sans-serif;
+  --cond: "IBM Plex Sans Condensed", "IBM Plex Sans", InterLocal, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--white); -webkit-font-smoothing: antialiased; }
+a:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+h1, h2 { font-family: var(--cond); font-weight: 700; letter-spacing: -.01em; margin: 0; }
+h1 { font-size: clamp(44px, 6.4vw, 80px); line-height: .96; }
+h2 { font-size: clamp(32px, 4.2vw, 48px); line-height: 1.02; }
+h3 { font-size: 22px; line-height: 1.25; font-weight: 600; margin: 0 0 10px; }
+p { font-size: 17px; line-height: 1.65; color: var(--ink-2); margin: 0 0 14px; max-width: 60ch; }
+.kicker { font-size: 15px; font-weight: 600; color: var(--teal); margin: 0 0 14px; }
+
+/* top */
+.top { padding: 22px 0; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; }
+.top img { height: 40px; display: block; }
+.link { color: var(--ink); font-weight: 600; font-size: 15px; text-decoration: none; border-bottom: 2px solid var(--teal); padding-bottom: 2px; }
+
+/* hero */
+.hero { background: var(--mist); padding: 64px 0 72px; }
+.hero p.intro { font-size: 20px; margin-top: 24px; max-width: 46ch; }
+.tracker { margin-top: 48px; background: var(--white); border-radius: 18px; box-shadow: 0 24px 50px -30px rgba(19,35,58,.35), 0 0 0 1px var(--line); padding: 26px 28px 24px; }
+.tracker-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.tracker-head .t { font-size: 19px; font-weight: 600; }
+.tracker-head .s { font-size: 14px; color: var(--muted); }
+.tracker-head .done { font-size: 13.5px; font-weight: 600; color: var(--teal); background: var(--teal-soft); padding: 4px 12px; border-radius: 999px; }
+.stages { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(8, 1fr); }
+.stages li { position: relative; text-align: center; font-size: 13.5px; line-height: 1.3; color: var(--ink-2); padding: 0 4px; }
+.stages li::before { content: ""; position: absolute; top: 13px; left: -50%; width: 100%; height: 3px; background: var(--teal); z-index: 0; }
+.stages li:first-child::before { display: none; }
+.stages .dot { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin: 0 auto 10px; border-radius: 50%; background: var(--teal); color: #fff; font-size: 13px; font-weight: 700; }
+
+/* before */
+.before { padding: 88px 0 24px; }
+.before-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.before ul { list-style: none; margin: 0; padding: 0; }
+.before li { padding: 14px 0; border-top: 1px solid var(--line); font-size: 16.5px; line-height: 1.5; color: var(--ink-2); }
+.before li b { color: var(--ink); font-weight: 600; }
+
+/* journey */
+.journey { padding: 72px 0 40px; }
+.journey > .wrap > p { margin-top: 18px; }
+.chapters { margin-top: 48px; }
+.ch { display: grid; grid-template-columns: 64px 1fr 1fr; gap: 0 40px; position: relative; padding-bottom: 64px; align-items: start; }
+.ch .rail { align-self: stretch; }
+.ch .rail { position: relative; display: flex; justify-content: center; }
+.ch .rail::after { content: ""; position: absolute; top: 52px; bottom: -12px; width: 2px; background: var(--line); }
+.ch:last-child .rail::after { display: none; }
+.ch .num { width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--cond); font-weight: 700; font-size: 24px; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
+.ch .num.ok { background: var(--teal); }
+.ch .txt { padding-top: 8px; }
+.ch .txt p { font-size: 16.5px; }
+.feature { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--teal); background: var(--teal-soft); padding: 6px 12px; border-radius: 8px; }
+.feature svg { width: 15px; height: 15px; }
+
+/* step illustrations: small screens from the product */
+.ui { border: 1px solid var(--line); border-radius: 14px; background: var(--white); box-shadow: 0 18px 40px -30px rgba(19,35,58,.35); overflow: hidden; font-size: 14.5px; }
+.ui-h { padding: 12px 16px; background: var(--mist); display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; color: var(--muted); }
+.ui-h b { color: var(--ink); font-weight: 600; }
+.ui-b { padding: 16px; display: grid; gap: 12px; }
+.fld label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+.fld div { border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; color: var(--ink); }
+.fld.req label::after { content: " *"; color: var(--red); }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.pill { font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.p-ok { background: var(--teal-soft); color: var(--teal); }
+.p-wait { background: var(--amber-soft); color: var(--amber); }
+.p-sys { background: var(--violet-soft); color: var(--violet); }
+.p-late { background: var(--red-soft); color: var(--red); }
+.p-ink { background: var(--mist); color: var(--ink-2); }
+.person { display: flex; align-items: center; gap: 12px; }
+.av { width: 38px; height: 38px; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none; }
+.av.t { background: var(--teal); }
+.sub { font-size: 13px; color: var(--muted); }
+.btns { display: flex; gap: 8px; }
+.btn-ui { font-size: 13.5px; font-weight: 600; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--line); color: var(--ink); background: var(--white); }
+.btn-ui.pri { background: var(--teal); border-color: var(--teal); color: #fff; }
+.msg { border-left: 3px solid var(--amber); background: var(--amber-soft); padding: 10px 12px; border-radius: 0 8px 8px 0; color: var(--ink-2); }
+.rule-plain { border: 1px dashed #B9B0E8; background: var(--violet-soft); border-radius: 10px; padding: 12px 14px; color: var(--ink-2); line-height: 1.5; }
+.rule-plain b { color: var(--violet); }
+.q li { list-style: none; }
+.qlist { margin: 0; padding: 0; display: grid; gap: 8px; }
+.qlist li { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 1px solid var(--mist); border-radius: 8px; padding: 9px 12px; }
+.qlist li.me { border-color: var(--teal); background: var(--teal-soft); }
+.bar { height: 10px; border-radius: 5px; background: var(--mist); overflow: hidden; display: flex; }
+.bar i { display: block; height: 100%; }
+.hist { margin: 0; padding: 0; display: grid; gap: 0; }
+.hist li { list-style: none; display: grid; grid-template-columns: 74px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--mist); font-size: 13.5px; }
+.hist li span:first-child { color: var(--muted); }
+
+/* at a glance */
+.glance { background: var(--ink); color: #fff; padding: 88px 0; }
+.glance h2 { color: #fff; }
+.glance p { color: #C6D0DC; margin-top: 16px; }
+.glance .kicker { color: var(--teal-light); }
+.flow { margin-top: 44px; display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+.flow .box { flex: 1 1 0; min-width: 120px; background: #1A2E4A; border: 1px solid #2D4361; border-radius: 12px; padding: 14px 14px 16px; }
+.flow .box b { display: block; font-size: 15.5px; margin-bottom: 4px; }
+.flow .box span { font-size: 13px; color: #9FB0C4; line-height: 1.45; display: block; }
+.flow .box.auto { border-color: #6C5FD0; }
+.flow .box.auto b { color: #C9C1FF; }
+.flow .box.end { border-color: var(--teal); }
+.flow .box.end b { color: var(--teal-light); }
+.flow .arr { align-self: center; color: #5E7593; font-size: 20px; }
+.flow-notes { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 14.5px; color: #C6D0DC; }
+.flow-notes span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; vertical-align: 0; }
+.flow-notes .n1::before { background: #F0C670; }
+.flow-notes .n2::before { background: #6C5FD0; }
+.flow-notes .n3::before { background: #F59A8E; }
+
+/* gains */
+.gains { padding: 96px 0; }
+.gain-grid { margin-top: 36px; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 32px; }
+.gain-grid div { border-top: 2px solid var(--ink); padding-top: 18px; }
+.gain-grid h3 { font-size: 18px; margin-bottom: 6px; }
+.gain-grid p { font-size: 15px; color: var(--muted); margin: 0; }
+
+.cta { padding: 0 0 96px; }
+.cta-box { display: flex; justify-content: space-between; align-items: center; gap: 32px; background: var(--mist); border-radius: 20px; padding: 40px 44px; }
+.cta-box h2 { font-size: clamp(28px, 3.6vw, 40px); }
+.cta-box p { margin: 8px 0 0; }
+.btn { display: inline-block; flex: none; background: var(--teal); color: #fff; font-weight: 600; font-size: 16px; text-decoration: none; padding: 16px 28px; border-radius: 10px; }
+footer { border-top: 1px solid var(--line); padding: 22px 0 28px; font-size: 13.5px; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .wrap { padding: 0 20px; }
+  .hero { padding: 36px 0 52px; }
+  .stages { grid-template-columns: repeat(4, 1fr); row-gap: 18px; }
+  .stages li:nth-child(5)::before { display: none; }
+  .before-grid { grid-template-columns: 1fr; gap: 24px; }
+  .ch { grid-template-columns: 44px 1fr; gap: 0 16px; padding-bottom: 48px; }
+  .ch .num { width: 40px; height: 40px; font-size: 19px; }
+  .ch .rail { grid-row: span 2; }
+  .ch .rail::after { top: 40px; }
+  .ch .txt { padding-top: 4px; }
+  .ch .ui { grid-column: 2; margin-top: 16px; }
+  .flow { flex-direction: column; }
+  .flow .arr { transform: rotate(90deg); }
+  .gain-grid { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+  .cta-box { flex-direction: column; align-items: flex-start; padding: 28px; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <img src="assets/logo.png" alt="Yaquoti Workflow">
+  <a class="link" href="#demo">Book a demo</a>
+</div></div>
+
+<!-- 1. HERO -->
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Customer support use case</p>
+    <h1>“My order arrived damaged.”<br>From complaint to refund.</h1>
+    <p class="intro">Follow one customer complaint through Yaquoti, step by step, and see what the process does for the customer, the support team and finance at every stage.</p>
+
+    <div class="tracker" aria-label="Nora's complaint, all eight stages complete">
+      <div class="tracker-head">
+        <div><div class="t">Damaged order · Nora, customer</div><div class="s">Complaint CS-1093, submitted on the customer portal</div></div>
+        <span class="done">Resolved</span>
+      </div>
+      <ol class="stages">
+        <li><span class="dot">1</span>Submitted</li>
+        <li><span class="dot">2</span>Code received</li>
+        <li><span class="dot">3</span>Routed</li>
+        <li><span class="dot">4</span>Picked up</li>
+        <li><span class="dot">5</span>Refund approved</li>
+        <li><span class="dot">6</span>Sent to finance</li>
+        <li><span class="dot">7</span>Escalated</li>
+        <li><span class="dot">8</span>Refunded</li>
+      </ol>
+    </div>
+  </div>
+</header>
+
+<!-- 2. BEFORE -->
+<section class="before">
+  <div class="wrap before-grid">
+    <div>
+      <p class="kicker">Before Yaquoti</p>
+      <h2>Customers called three times to ask the same question.</h2>
+    </div>
+    <ul>
+      <li><b>Complaints by phone and email.</b> Photos, order numbers and details arrived in pieces.</li>
+      <li><b>No reference for the customer.</b> Every call started from the beginning: “Can you tell me what happened?”</li>
+      <li><b>Refunds waited on finance.</b> Nobody on the support team knew when the money would be sent.</li>
+      <li><b>No picture of what goes wrong.</b> Managers couldn't see which problems came back again and again.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3. THE JOURNEY -->
+<section class="journey">
+  <div class="wrap">
+    <p class="kicker">The journey, step by step</p>
+    <h2>One complaint. Eight steps. One clear answer.</h2>
+    <p>Nora ordered a coffee machine. It arrived with a cracked water tank. Here is what happens after she complains.</p>
+
+    <div class="chapters">
+
+      <!-- 1 -->
+      <div class="ch">
+        <div class="rail"><span class="num">1</span></div>
+        <div class="txt">
+          <h3>Nora complains on the customer portal</h3>
+          <p>On the company's customer portal she selects <i>Submit Complaint</i>. Before she starts, she sees the steps her complaint will go through and how long it should take. She signs in, fills in a short form and attaches a photo of the damage.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12"/></svg>Customer portal</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>Submit Complaint</b><span>Expected completion: 3 BD</span></div>
+          <div class="ui-b">
+            <div class="fld req"><label>Order number</label><div>ORD-58214</div></div>
+            <div class="fld req"><label>What went wrong</label><div>Item arrived damaged</div></div>
+            <div class="fld req"><label>Photo</label><div>water-tank-crack.jpg</div></div>
+            <div class="row"><span class="sub">Preferred outcome: refund</span><span class="btn-ui pri">Submit</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="ch">
+        <div class="rail"><span class="num">2</span></div>
+        <div class="txt">
+          <h3>She gets a reference straight away</h3>
+          <p>The moment she submits, Nora sees her request code, the current step and the due date. With that code she can check progress at any time on the portal, even without signing in. She never has to call to ask.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M5 7h6M5 10h3"/></svg>Request code and tracking</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>Your request was submitted</b><span>Customer portal</span></div>
+          <div class="ui-b">
+            <div class="row"><span>Request code</span><b>CS-1093-RYD</b></div>
+            <div class="row"><span>Current step</span><span class="pill p-ink">Support review</span></div>
+            <div class="row"><span>Due date</span><span>Wed, 3 business days</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="ch">
+        <div class="rail"><span class="num">3</span></div>
+        <div class="txt">
+          <h3>A rule sends it to the right team</h3>
+          <p>Nora chose <i>Item arrived damaged</i>, so a rule hands the complaint to the product quality team instead of general support. Billing problems go to the billing team, and delivery delays go to logistics. Nobody sorts the inbox by hand.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 1 3 9h5l-1 6 6-8H8l1-6z"/></svg>Automation rules</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>Support review</b><span>Step 1 of the process</span></div>
+          <div class="ui-b">
+            <div class="rule-plain"><b>Rule:</b> if the problem is <i>Item arrived damaged</i>, give the step to the product quality team. If it's billing, to the billing team.</div>
+            <div class="row"><span>Problem: damaged item</span><span class="pill p-sys">Sent to quality team</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="ch">
+        <div class="rail"><span class="num">4</span></div>
+        <div class="txt">
+          <h3>Mona picks it up and tells Nora what's next</h3>
+          <p>The complaint appears in the quality team's queue. Mona picks it up, checks the photo and order, and enters the refund amount on her step's form. She leaves a short note for Nora, who sees it on the portal next to the step.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4h12M2 8h12M2 12h8"/></svg>Team queues and customer notes</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>Quality team queue</b><span>3 waiting</span></div>
+          <div class="ui-b">
+            <ul class="qlist">
+              <li class="me"><span>Damaged order · Nora</span><span class="pill p-ok">Mona · on it</span></li>
+            </ul>
+            <div class="fld"><label>Refund amount</label><div>350 SAR</div></div>
+            <div class="msg">Note to the customer: sorry about this. We're refunding the full amount.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="ch">
+        <div class="rail"><span class="num">5</span></div>
+        <div class="txt">
+          <h3>Small refunds approve themselves</h3>
+          <p>The next step is the support manager's approval. A rule checks the amount Mona entered: refunds under 500 SAR are approved automatically. Nora's is, so the manager only sees the refunds that need a decision.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Automatic approval</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>Manager approval</b><span>Step 2 of the process</span></div>
+          <div class="ui-b">
+            <div class="rule-plain"><b>Rule:</b> if the refund amount is less than 500 SAR, approve automatically. Otherwise, wait for the support manager.</div>
+            <div class="row"><span>Refund: 350 SAR</span><span class="pill p-sys">Approved by rule</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="ch">
+        <div class="rail"><span class="num">6</span></div>
+        <div class="txt">
+          <h3>Finance is brought in, automatically</h3>
+          <p>As soon as the refund is approved, a rule raises a linked refund payment request for the finance team, with the order number and amount already filled in. The complaint waits for the payment, and can't be closed until the money is sent.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><rect x="1.5" y="2" width="6" height="5" rx="1"/><rect x="8.5" y="9" width="6" height="5" rx="1"/><path d="M4.5 7v4.5h4"/></svg>Linked requests, raised by rule</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>Damaged order · Nora</b><span>Linked requests</span></div>
+          <div class="ui-b">
+            <div class="row"><span>Refund payment · Finance</span><span class="pill p-sys">Raised by rule</span></div>
+            <div class="row"><span class="sub">Order ORD-58214 · 350 SAR</span><span class="pill p-wait">In progress</span></div>
+            <div class="row"><span class="sub">Nora's complaint</span><span class="pill p-ink">Waiting for payment</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="ch">
+        <div class="rail"><span class="num">7</span></div>
+        <div class="txt">
+          <h3>The payment runs late, and escalates itself</h3>
+          <p>The payment has a deadline of one business day. When it's almost used up, the finance team is alerted. When it's due, the payment moves to the finance lead, who sends it that afternoon. The promise made to Nora is kept.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="9" r="5.5"/><path d="M8 6.5V9l1.8 1.2M6 1.5h4"/></svg>Deadlines and escalation</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>Refund payment</b><span>Deadline: 1 business day</span></div>
+          <div class="ui-b">
+            <div class="bar"><i style="width:62%;background:var(--teal)"></i><i style="width:24%;background:#E5B45C"></i><i style="width:14%;background:#E88A7E"></i></div>
+            <div class="row"><span class="sub">Tue 12:00 · finance team alerted</span><span class="pill p-wait">Due soon</span></div>
+            <div class="row"><span class="sub">Tue 15:00 · moved to finance lead</span><span class="pill p-late">Escalated</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="ch">
+        <div class="rail"><span class="num ok">8</span></div>
+        <div class="txt">
+          <h3>Refunded, and the company learns from it</h3>
+          <p>Mona completes the complaint. Nora is notified, and on the portal she sees every step ticked, with the notes left for her. The complaint's full history stays on record, and it counts in the reports that show which products and problems come up most.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 13V7M6 13V3M10 13V9M14 13H1"/></svg>Notifications, history and reports</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>Inquiry · CS-1093-RYD</b><span class="pill p-ok">Resolved</span></div>
+          <div class="ui-b">
+            <ul class="hist">
+              <li><span>Support</span><span>Done · “We're refunding the full amount.”</span></li>
+              <li><span>Approval</span><span>Done · approved automatically</span></li>
+              <li><span>Refund</span><span>Done · refund sent Tuesday</span></li>
+            </ul>
+            <div class="row"><span class="sub">Progress</span><span class="pill p-ok">3 of 3 steps</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 4. AT A GLANCE -->
+<section class="glance">
+  <div class="wrap">
+    <p class="kicker">The process at a glance</p>
+    <h2>Designed once by support. Followed by every complaint.</h2>
+    <p>The support team built this process in Yaquoti without code, and published it on the customer portal. Every complaint now follows it, with the same checks and the same promise of time.</p>
+    <div class="flow" role="list">
+      <div class="box" role="listitem"><b>Complain</b><span>Customer portal and form</span></div><span class="arr" aria-hidden="true">›</span>
+      <div class="box auto" role="listitem"><b>Route</b><span>Rule picks the team by problem</span></div><span class="arr" aria-hidden="true">›</span>
+      <div class="box" role="listitem"><b>Support</b><span>Picked up; note to the customer</span></div><span class="arr" aria-hidden="true">›</span>
+      <div class="box auto" role="listitem"><b>Approve</b><span>Small refunds approved by rule</span></div><span class="arr" aria-hidden="true">›</span>
+      <div class="box auto" role="listitem"><b>Finance</b><span>Refund payment raised by rule</span></div><span class="arr" aria-hidden="true">›</span>
+      <div class="box end" role="listitem"><b>Resolved</b><span>Customer notified, recorded</span></div>
+    </div>
+    <div class="flow-notes"><span class="n1">Every step has a business-days deadline</span><span class="n2">Rules act on their own</span><span class="n3">Late steps escalate</span></div>
+  </div>
+</section>
+
+<!-- 5. GAINS -->
+<section class="gains">
+  <div class="wrap">
+    <p class="kicker">What the company gains</p>
+    <h2>Customers who never have to ask twice.</h2>
+    <div class="gain-grid">
+      <div><h3>Customers</h3><p>Complain in one place, get a reference, and follow every step on the portal.</p></div>
+      <div><h3>Support agents</h3><p>The right complaints, with photos and order details from the start.</p></div>
+      <div><h3>Managers</h3><p>Decide only on refunds that need them; small ones approve themselves.</p></div>
+      <div><h3>Leadership</h3><p>Promised times that are kept, and reports on what goes wrong most.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="demo">
+  <div class="wrap"><div class="cta-box">
+    <div><h2>What would your customers see on your portal?</h2><p>See this process built around your own services and refund rules.</p></div>
+    <a class="btn" href="#">Book a demo</a>
+  </div></div>
+</section>
+
+<footer><div class="wrap">Yaquoti Workflow. An illustrative use case: names, amounts and times are examples, and each organization sets up its own steps and rules.</div></footer>
+</body>
+</html>

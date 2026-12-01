@@ -1,69 +1,72 @@
 # Pick up and assign requests
 
-> 📷 Screenshot needed: the **Details** tab of a queued request, showing the **Pickup** button on the current step
+> 📷 Screenshot needed: a request's **Details** tab, with the current step's header showing its waiting status and the **Pickup** button, and the **Actions** menu open showing **Assign**
 
-When a request reaches a step approved by a group, it waits in the group's queue. One member picks it up and becomes its approver for that step. A request admin can also assign the step to a member directly, and some processes let the requester choose the approver.
+When a step's approver is an [approval group](../process-design/approval-groups.md), any member can act on it, so one of them first picks it up to make it theirs. This stops two approvers working on the same step. A request admin can instead hand the step to a chosen member, and on some steps the requester chooses the approver.
+
+No system role permission is needed: what you can do depends on your role on the request. See [Roles](../concepts/roles.md).
+
+Open the request from **Requests**. The pick-up buttons sit in the current step's header on the **Details** tab; the other actions are in the **Actions** menu above the request's cards.
 
 ## Pick up a step
 
-Steps waiting in your groups' queues are under **Pick** in the [requests list](requests-list.md).
+While a step waits for an approver, each member of its approval group sees **Pickup** in the step's header. Select it. The step is now yours, and only you can act on it; see [Approve or decline a step](decide-on-a-step.md).
 
-1. Open the request.
-2. On the current step in the **Details** tab, select **Pickup**.
+If another member picks it up first, your pick-up is refused and the step shows them as its approver.
 
-The step is now yours: it moves to **Make An Action** and the other members no longer see it under **Pick**. To decide on it, see [Approve or decline a step](decide-on-a-step.md).
+When the step's approver is a single user rather than a group, the step goes straight to that user and there is nothing to pick up. See [Step approver](../process-design/step-approver.md).
 
-If someone else picked the step a moment before you, your pickup fails. Refresh the list.
+A step whose group or approver was deactivated, deleted or removed for any other reason shows **Incident - no approver** instead of **Pickup**. Nobody can pick it up until a request admin solves it. See [Steps without an approver](incidents.md).
 
-## Release a step you picked
+## Release a step you picked up
 
-If you can't handle a step you picked, release it so another member can.
+Release a step when you can't handle it, so another member of the group can pick it up.
 
-1. Open the request.
-2. Select **Unpick-Up** on the current step.
-3. Confirm.
+1. In the step's header, select **Unpick-Up**.
+2. Select **Unpick** to confirm.
 
-The step goes back to the group's queue.
+The step waits to be picked up again. Its approvers are worked out again from the approval group, so anyone who joined or left the group since the step started is taken into account.
 
-You can't release a step on which you're the named approver, for example when the process or the requester chose you specifically.
+**Unpick-Up** isn't offered when the step was given to you by name: because you are the step's single approver, or because the requester chose you.
 
-## Assign a step to someone
+## Assign a step to an approver
 
-As a request admin, you can give a waiting step to one member of its approval group. Steps you can assign are under **Assign** in the requests list.
+As a request admin, you can hand a waiting step to one member of its approval group, for example to spread the work evenly.
 
-1. Open the request.
-2. Select **Actions** > **Assign**.
-3. In **Select User From Approval Group**, select the person.
-4. Select **Save**.
+1. Select **Actions** > **Assign**.
+2. In **Select User From Approval Group**, choose the approver.
+3. Select **Save**.
 
-The step waits for that person to accept it, and shows under **Assigned By You** in your list. You can only assign a step while it waits in the queue, before anyone picks it up.
+The list shows the people who can currently approve the step. **Assign** is offered only while nobody has picked up the step, only when its approver is a group, and not on requests you raised yourself.
 
-If people joined or left the approval group after the request reached the step, select **Actions** > **Refresh Current Approver Group** to update who can pick it up.
+The step then waits for the chosen approver's answer. Nobody else can pick it up in the meantime.
 
 ## Accept or decline an assignment
 
-Steps assigned to you are under **Assigned To You** in the requests list.
+When a request admin assigns a step to you, the request's **Details** tab shows that it was assigned to you, with two buttons:
 
-1. Open the request.
-2. On the current step, select **Accept** or **Decline**.
+- **Accept** makes the step yours, as if you had picked it up. You can release it later with **Unpick-Up**.
+- **Decline** puts the step back in the queue, where any member of the group can pick it up.
 
-When you accept, the step is yours to decide on, as if you had picked it up. When you decline, it goes back to the group's queue.
+## Choose the approver for your request
 
-## Choose the approver as the requester
+On some steps, the process lets the requester choose who approves; see [Requester actions](../process-design/step-requester-actions.md). You can also choose before you submit; see [Submit a request](new-request-submit.md#choose-the-approver-of-a-step).
 
-Some steps let the requester choose their approver. You can do this when you [submit the request](new-request-submit.md), or later, while the step waits in the queue:
+1. While the step waits for an approver, select **Actions** > **Assign Approver**.
+2. In **Choose Approver group**, choose one of the groups the process allows for this step.
+3. Optionally, choose one of its members in **Choose Approver**.
+4. Select **Save**.
 
-1. Open the request.
-2. Select **Actions** > **Assign Approver**.
-3. In **Choose Approver group**, select a group, and optionally in **Choose Approver**, select one person.
-4. Save.
+If you choose a person, the step goes straight to them, and they can't release it. If you choose only a group, it replaces the step's approval group, and its members can pick up the step.
 
-When you choose a person, the step goes straight to them. When you choose only a group, the step waits in that group's queue.
+**Assign Approver** disappears once someone has picked up the step.
 
 ## Related topics
 
 - [Approve or decline a step](decide-on-a-step.md)
-- [Requests list](requests-list.md)
+- [Step approver](../process-design/step-approver.md)
+- [Requester actions](../process-design/step-requester-actions.md)
 - [Approval groups](../process-design/approval-groups.md)
 - [Request admin groups](../process-design/request-admin-groups.md)
 - [Steps without an approver](incidents.md)
+- [Roles](../concepts/roles.md)

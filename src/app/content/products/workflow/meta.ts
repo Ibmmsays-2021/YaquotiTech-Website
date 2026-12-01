@@ -23,4 +23,5 @@ export const workflowMeta: ProductMeta = {
     width: 132,
     height: 36,
   },
+  tryUrl: 'https://workflow-qa.azurewebsites.net/',
 };

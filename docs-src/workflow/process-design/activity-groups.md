@@ -4,7 +4,7 @@
 
 An activity group is the set of people a step activity is for, for example who receives the email or notification a step sends. Its rules can point at people in the request, such as the requester or the step's approvers, so one group serves every request. See [Step activities](step-activities.md).
 
-Activity groups are created, edited and deactivated like every kind of group, with the same **Group** permission; see [User groups](user-groups.md). This page covers what is different.
+Your system role needs the **Group** permissions. Activity groups are created, edited and deactivated like every kind of group; see [User groups](user-groups.md). This page covers what is different.
 
 To open them, go to **Configuration** > **Process Groups** > **Activity Groups**.
 

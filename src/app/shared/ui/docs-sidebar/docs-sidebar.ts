@@ -1,7 +1,9 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   afterNextRender,
+  afterRenderEffect,
   computed,
   inject,
   input,
@@ -204,7 +206,7 @@ let uid = 0;
     }
     .tree {
       display: grid;
-      gap: 1px;
+      gap: 4px;
       margin-block-start: 8px;
     }
     .group,
@@ -213,7 +215,7 @@ let uid = 0;
       align-items: flex-start;
       gap: var(--row-gap);
       width: 100%;
-      padding: 6px var(--row-pad);
+      padding: 8px var(--row-pad);
       border: 0;
       border-radius: var(--radius-sm);
       background: transparent;
@@ -265,7 +267,7 @@ let uid = 0;
     /* Level 2: a group's modules, on a tree line under the group icon. */
     .modules {
       display: grid;
-      gap: 1px;
+      gap: 4px;
       margin: 1px 0 6px;
       margin-inline-start: calc(var(--row-pad) + var(--row-ico) / 2);
       padding-inline-start: calc(var(--row-ico) / 2 + var(--row-gap) - var(--row-pad) - 1px);
@@ -302,7 +304,7 @@ let uid = 0;
       flex: none;
       width: 26px;
       height: 26px;
-      margin-block-start: 3px;
+      margin-block-start: 5px;
       border: 0;
       border-radius: var(--radius-sm);
       background: transparent;
@@ -328,7 +330,7 @@ let uid = 0;
     }
     .pages {
       display: grid;
-      gap: 1px;
+      gap: 4px;
       margin: 2px 0 8px;
       margin-inline-start: 18px;
       padding-inline-start: 10px;
@@ -345,7 +347,7 @@ let uid = 0;
     }
     .page {
       display: block;
-      padding: 5px 10px;
+      padding: 7px 10px;
       border-radius: var(--radius-sm);
       color: var(--text-muted);
       font-size: 0.8125rem;
@@ -487,12 +489,20 @@ export class DocsSidebar {
   protected readonly anyMatch = computed(() => this.groups().some((g) => g.items.length > 0));
 
   private readonly doc = inject(DOCUMENT);
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
 
   constructor() {
     // The filter lives in the URL (?filter=…) so a filtered list can be shared or restored.
     afterNextRender(() => {
       const q = new URLSearchParams(this.doc.location?.search ?? '').get('filter');
       if (q) this.query.set(q);
+    });
+    // The sidebar scrolls on its own: bring the current page's row into view on every page.
+    afterRenderEffect(() => {
+      const row = this.host.querySelector(`a[href="${this.path()}"]`)?.getBoundingClientRect();
+      const box = this.host.getBoundingClientRect();
+      if (!row || (row.top >= box.top && row.bottom <= box.bottom)) return;
+      this.host.scrollTop += row.top - box.top - box.height / 3;
     });
   }
 

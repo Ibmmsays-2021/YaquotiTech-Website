@@ -1,45 +1,54 @@
 # Cancel or reopen a request
 
-> 📷 Screenshot needed: a request's details page with the **Actions** menu open, showing **Cancel**
+> 📷 Screenshot needed: a request's **Actions** menu open, showing **Cancel** in red, with the request's status card visible above the tabs
 
-A request can be cancelled by its requester or by the approver working on it. A requester who cancels their own request can change their mind and reopen it.
+Cancelling ends a request before it is completed. The requester can cancel at the steps where the process allows it, and an approver can cancel at their own step. A requester who cancelled by mistake can reopen the request, and it starts again from the first approval step.
+
+No system role permission is needed: what you can do depends on your role on the request and on the step's settings. See [Roles](../concepts/roles.md), [Requester actions](../process-design/step-requester-actions.md) and [Approver actions](../process-design/step-approver-actions.md).
+
+Open the request from **Requests**. A cancelled request shows the **Cancelled** status; see [Request and step statuses](../concepts/statuses.md).
 
 ## Cancel your request
 
-As the requester, you can cancel a request while it's in progress, when its current step allows it.
+As the requester, you can cancel while the request is at a step that allows it.
 
-1. Open the request.
-2. Select **Actions** > **Cancel**.
-3. Confirm.
+1. Select **Actions** > **Cancel**.
+2. Select **Confirm**.
 
-The request's status becomes **Cancelled | Requester**, and it moves to **Closed** in your [requests list](requests-list.md). Any sub-requests raised from it are cancelled too.
+This also works when nobody is left to act on the current step, so you aren't stuck waiting; see [Steps without an approver](incidents.md). When a request was raised on someone else's behalf, that person is its requester.
 
-If **Cancel** isn't in the menu, the current step doesn't let requesters cancel. Contact the request admin. See [Requester actions](../process-design/step-requester-actions.md).
+A sub-request that an approver asked you to raise can't be cancelled by you.
 
-You can't cancel a sub-request that you raised from your own request. See [Sub-requests](sub-requests.md).
+> ⚠️ **Cancelling also cancels the sub-requests raised from the current step.** Their own sub-requests are cancelled with them. If the cancelled request is itself a sub-request, the step that raised it stops waiting for it. See [Sub-requests](sub-requests.md).
 
-## Cancel a request as an approver
+The process's cancel step then runs its activities, for example a cancellation email. See [Step activities](../process-design/step-activities.md).
 
-An approver cancels from the step they've picked, with a reason. See [Approve or decline a step](decide-on-a-step.md).
+## Cancel a request at your step
 
-The request's status becomes **Cancelled | Approver**, and its sub-requests are cancelled too.
+As the approver who picked up the step, you can cancel the request from the step itself, unless the step has a not-approve button instead; see [Not approve the step](decide-on-a-step.md#not-approve-the-step).
 
-## Reopen a request
+1. Below the step's fields, select the cancel button. It is named on the step, *Cancel* unless changed.
+2. Enter the **Reason for Cancel**.
+3. Select **Submit Cancel**.
+4. If the step asks for it, confirm with a one-time password.
 
-You can reopen a request that you cancelled yourself.
+Every required item of the step's check list must be ticked first. The reason is recorded on the step, and what you typed in the step's fields isn't saved. As when the requester cancels, the sub-requests raised from the step are cancelled too, and the cancel step's activities run.
 
-1. Open the request.
-2. Select **Actions** > **Reopen**.
+If the requester is a customer, a second box asks for a **Customer Cancellation Note**, which is required. The customer sees that note, not your reason. See [Customer portal: track a request](customer-portal-inquiry.md).
 
-The request starts again from its first approval step, and its status returns to **Processing**. Its due date is recalculated: it gets the same working time it had at the start, counted from now.
+> ⚠️ **A request cancelled by an approver can't be reopened.** Only a request the requester cancelled can be reopened.
 
-> ℹ️ **A reopened request goes through every step again.** Approvals given before you cancelled don't count. Each step's approver decides again.
+## Reopen a cancelled request
 
-A request cancelled by an approver can't be reopened. Raise a new request instead. See [Submit a request](new-request-submit.md).
+As the requester, you can reopen a request you cancelled yourself. Select **Actions** > **Reopen**. It happens at once, without a confirmation.
+
+> ℹ️ **A reopened request starts again from the first approval step.** Every approval step waits to be acted on again, as if newly submitted, and the request gets the same working time again, counted from the moment you reopen it. What you submitted is kept.
 
 ## Related topics
 
-- [Approve or decline a step](decide-on-a-step.md)
-- [Request and step statuses](../concepts/statuses.md)
 - [Requester actions](../process-design/step-requester-actions.md)
-- [Request history](request-history.md)
+- [Approver actions](../process-design/step-approver-actions.md)
+- [Approve or decline a step](decide-on-a-step.md)
+- [Sub-requests](sub-requests.md)
+- [Steps without an approver](incidents.md)
+- [Request and step statuses](../concepts/statuses.md)

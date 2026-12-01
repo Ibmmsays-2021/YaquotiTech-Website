@@ -1,7 +1,7 @@
-// Two services side by side, divided by a hairline — no boxes.
+// The services side by side, divided by hairlines — no boxes.
 .services {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   border-block-start: 1px solid var(--border);
 }
 
@@ -10,11 +10,18 @@
   flex-direction: column;
   gap: 12px;
   padding-block: 32px;
-  padding-inline: 0 clamp(24px, 4vw, 56px);
+  padding-inline: clamp(20px, 2.6vw, 40px);
   min-width: 0;
 
+  &:first-child {
+    padding-inline-start: 0;
+  }
+
+  &:last-child {
+    padding-inline-end: 0;
+  }
+
   & + & {
-    padding-inline: clamp(24px, 4vw, 56px) 0;
     border-inline-start: 1px solid var(--border);
   }
 
@@ -97,9 +104,17 @@
 }
 
 @media (max-width: 900px) {
+  .services {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service,
   .service + .service {
     padding-inline: 0;
     border-inline-start: 0;
+  }
+
+  .service + .service {
     border-block-start: 1px solid var(--border);
   }
 }

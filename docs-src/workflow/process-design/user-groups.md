@@ -17,13 +17,6 @@ To open them, go to **Configuration** > **Process Groups**, then select **User G
 5. Optionally, select **Preview** to see who the rules match.
 6. Select **Submit**.
 
-| Field | Details |
-|---|---|
-| **Group Name** | Required. 2 to 30 characters, with no space at the start or end. Must be unique among groups of the same kind, ignoring capitals. |
-| **Description** | Optional. 3 to 80 characters. |
-| Rules | At least one, up to 14. No two rules can be the same. |
-| **Value** for **Contains** | 1 to 50 characters, with no Arabic letters. |
-
 The **Filter Group** says what a rule looks at: **Department**, **Site**, **Region**, **Position**, **Position Level** or **Vendor Category**; a role (**Department Role**, **Site Role**, **Regional Role**, **Organizational Role** or **System Role**); or a single **User**. These come from your [organization structure](../administration/organization-structure.md), [positions](../administration/positions.md), [vendors](../administration/vendors.md) and [users](../administration/users.md). Role filters offer only **Is**. A user group can use these operators:
 
 | Operator | Who it matches |

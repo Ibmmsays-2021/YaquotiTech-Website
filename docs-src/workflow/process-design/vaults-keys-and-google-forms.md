@@ -4,7 +4,7 @@
 
 Three settings connect Yaquoti to other systems. Integration vaults keep the passwords and keys your integrations sign in with. Integration keys let another system work in Yaquoti. Google Forms lets people raise a request by filling in a Google form.
 
-Vaults and keys need the **Developer Space** permissions; Google Forms needs the **Google Forms Settings** permissions. See [System roles](../administration/system-roles.md).
+Your system role needs the **Developer Space** permissions for vaults and keys, and the **Google Forms Settings** permissions for Google Forms. See [System roles](../administration/system-roles.md).
 
 To open them, go to **Configuration** > **Developer Space** > **Integration Vaults**, **Integration Keys** or **Google Forms**.
 
@@ -17,13 +17,9 @@ Keep passwords and keys in a vault so that they're entered once and don't appear
 3. For each value, select **Add** and enter its **Name** and **Value**. Turn on **Mask value** for anything secret.
 4. Select **Save Credential**.
 
-| Field | Details |
-|---|---|
-| **Credential Name** | Required. 3 to 50 characters. Must be unique. |
-| **Description** | Optional. 2 to 100 characters. |
-| Variable **Name** | Required. 3 to 50 characters. Must be unique within the credential. |
-| **Value** | Up to 500 characters. |
-| **Mask value** | Hides the value on screen. People who can open the vault can still show and copy it in **Details**. |
+Each credential needs its own name, and so does each variable inside it.
+
+> ℹ️ **Mask value only hides the value on screen.** People who can open the vault can still show and copy it in **Details**.
 
 To use a value, open an integration and select the plus sign next to a header or param value, then choose the credential and the variable. See [Integration factories](integrations.md).
 
@@ -39,18 +35,13 @@ An integration key lets another system, such as a company portal, work in Yaquot
 4. Choose **Never Expires** or **Set Expiration Date**.
 5. Select **Generate Key**.
 
-| Field | Details |
-|---|---|
-| **Key Name** | Required. 2 to 50 characters, in English. Must be unique. Can't be changed later. |
-| **Description** | Optional. 2 to 100 characters. |
-| **Assigned Role** | Required. |
-| **Expiration Date** | Required with **Set Expiration Date**. After this date the key is refused. |
+The **Key Name** must be unique and can't be changed later. After its expiration date, the key is refused.
 
-Give the key to the other system's administrator. To see or copy it later, open the key's options menu and select **Details**. **Edit** changes the role, description and expiry.
+Give the key to the other system's administrator. To see or copy it later, open the key's **Options** menu and select **Details**. **Edit** changes the role, description and expiry.
 
 > ⚠️ **Deleting a key can't be undone.** If the other system still needs access, create a new key and give it to them.
 
-A deleted key is refused from then on. [TO VERIFY: a deleted key is refused straight away]
+A deleted key is refused from then on.
 
 ## Connect Google Forms
 
@@ -63,8 +54,8 @@ Your IT team first creates a Google sign-in client for Yaquoti in Google Cloud C
 
 | Field | Details |
 |---|---|
-| **Client ID**, **Client Secret** | Required. 10 to 500 characters. From Google Cloud Console. |
-| **Template FormId** | Required. 10 to 500 characters. The Google form copied for every process. To accept files, add file-upload questions to it with the same titles as the process's file fields; otherwise its file questions are removed. |
+| **Client ID**, **Client Secret** | The sign-in client your IT team created in Google Cloud Console. |
+| **Template FormId** | The Google form copied for every process. To accept files, add file-upload questions to it with the same titles as the process's file fields; otherwise its file questions are removed. |
 
 **Authenticate with Google** is available only once the configuration is saved with no unsaved changes. **Need help?** downloads a step-by-step configuration guide.
 

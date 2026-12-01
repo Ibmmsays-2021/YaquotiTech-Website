@@ -33,7 +33,7 @@ const ORDER: readonly RoadmapStatus[] = ['dev', 'planned', 'exploring'];
       />
     </app-hero>
     <section class="section section--tight">
-      <div class="container columns">
+      <div class="container columns" [class.single]="columns().length === 1">
         @if (!columns().length) {
           <p class="empty">{{ i18n.t(ui.common.nothingYet) }}</p>
         }
@@ -65,6 +65,14 @@ const ORDER: readonly RoadmapStatus[] = ['dev', 'planned', 'exploring'];
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 24px;
       align-items: start;
+    }
+    /* One status only: its items fill the page in two columns. */
+    .columns.single {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .single ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(32px, 5vw, 64px);
     }
     h2 {
       display: flex;
@@ -109,6 +117,7 @@ const ORDER: readonly RoadmapStatus[] = ['dev', 'planned', 'exploring'];
       font-size: 0.9375rem;
     }
     @media (max-width: 900px) {
+      .single ul,
       .columns {
         grid-template-columns: 1fr;
       }

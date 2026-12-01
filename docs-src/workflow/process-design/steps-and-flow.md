@@ -11,7 +11,7 @@ Every request passes through its process's steps in order, from the requester's 
 | **Complete** | After the last approval step | The activities that run when a request is completed |
 | **Cancel** | Always last | The activities that run when a request is cancelled |
 
-To change steps, your system role needs the **Update Process** permission. See [System roles](../administration/system-roles.md).
+To change steps, your system role needs the **Process** > **Update** permission. See [System roles](../administration/system-roles.md).
 
 To open it, go to **Configuration** > **Process Management** > **Service Catalog**, open the category, the sub category and the process, and select the **Steps** tab.
 
@@ -24,12 +24,6 @@ A new process starts with **Submit**, one approval step called *First Step*, **C
 3. Choose an **Approval Group** or a single **Approver**. See [Step approver](step-approver.md).
 4. Select **Submit**.
 
-| Field | Details |
-|---|---|
-| **Step Name** | Required. 2 to 30 characters. Must be unique within the process. |
-| **Description** | Optional. 2 to 100 characters. |
-| **Approval Group** or **Approver** | One of the two is required. The list shows only the approval groups assigned to the process. See [Assign groups to a process](process-groups-tab.md). |
-
 The new step becomes the last approval step, just before **Complete**. It starts with an SLA of 8 hours; change it on its **SLA** tab.
 
 ## Set up a step
@@ -40,7 +34,7 @@ Select a step in the list to open its tabs. Each tab saves on its own with its *
 - **Approver Actions**: [Step approver](step-approver.md) and [Approver actions](step-approver-actions.md).
 - **Requester Actions**: [Requester actions](step-requester-actions.md).
 - **Admin Actions**: [Admin actions](step-admin-actions.md).
-- **Activities** and **SLA**: [Step activities](step-activities.md) and [Step SLA](step-sla.md). Escalation is set here; there is no separate escalation step.
+- **Activities** and **SLA**: [Step activities](step-activities.md) and [Step SLA](step-sla.md). 
 - **Form Builder** and **Allowed Fields**: [Form builder](step-form-builder.md) and [Allowed fields](step-allowed-fields.md).
 - **Check List** and **Logic**: [Check list](step-check-list.md) and [Logic and automation](step-logic-and-automation.md).
 
@@ -55,13 +49,11 @@ Select a step in the list to open its tabs. Each tab saves on its own with its *
 3. On an approval step, optionally change the labels under **Step Action Buttons**.
 4. Select **Update**.
 
-The name follows the same rules as when you add a step. An approval step has three pairs of labels. **Approve Name**, **Not Approve Name** and **Cancel Name** are the buttons the approver sees; each has a matching past-tense name that records the outcome in the [request's history](../requests/request-history.md). They start as *Approve* / *Approved*, *Not Approve* / *Not Approved* and *Cancel* / *Cancelled*. Each label is required, 2 to 20 characters.
+An approval step has three pairs of labels. **Approve Name**, **Not Approve Name** and **Cancel Name** are the buttons the approver sees; each has a matching past-tense name that records the outcome in the [request's history](../requests/request-history.md). They start as *Approve* / *Approved*, *Not Approve* / *Not Approved* and *Cancel* / *Cancelled*.
 
 The approver sees either the not-approve button or the cancel button, depending on **Can Decline**. See [Approver actions](step-approver-actions.md).
 
 ## Reorder steps
-
-Approval steps run one after another, in the order of the list; a process can't have parallel steps. Instead, on a request in a [dynamic process](process-basic.md), the approver can split the current step into sequential or parallel sub steps. See [Dynamic actions](../requests/dynamic-actions.md).
 
 Drag an approval step by its handle to a new place in the list. The new order is saved at once.
 
@@ -79,5 +71,4 @@ Drag an approval step by its handle to a new place in the list. The new order is
 - [Create a process](process-basic.md)
 - [Step approver](step-approver.md)
 - [Assign groups to a process](process-groups-tab.md)
-- [Dynamic actions](../requests/dynamic-actions.md)
 - [Step SLA](step-sla.md)

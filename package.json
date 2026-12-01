@@ -4,8 +4,8 @@
   "scripts": {
     "ng": "ng",
     "guides": "node scripts/guides.mjs",
-    "start": "node scripts/guides.mjs && ng serve",
-    "build": "node scripts/guides.mjs && ng build && node scripts/sitemap.mjs",
+    "start": "node scripts/guides.mjs && node scripts/use-cases.mjs && ng serve",
+    "build": "node scripts/guides.mjs && node scripts/use-cases.mjs && ng build && node scripts/sitemap.mjs",
     "build:dev": "ng build --configuration development",
     "watch": "ng build --watch --configuration development",
     "lint": "ng lint",

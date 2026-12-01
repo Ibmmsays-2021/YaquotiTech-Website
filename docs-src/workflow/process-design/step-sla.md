@@ -4,7 +4,7 @@
 
 A step's SLA is the time its approvers have to act on a request. You set it per approval step, and you can have the step escalated to another approval group, or reminders sent, when part of that time has passed. How the deadline and escalation look on a request, and how request admins stop and restart it, is explained in [Request deadlines and escalation](../requests/request-sla.md).
 
-To change the SLA, your system role needs the **Update Process** permission. See [System roles](../administration/system-roles.md).
+To change the SLA, your system role needs the **Process** > **Update** permission. See [System roles](../administration/system-roles.md).
 
 To open it, go to **Configuration** > **Process Management** > **Service Catalog**, open the category, the sub category and the process, select the **Steps** tab, and select an approval step. The time is on the **SLA** tab; escalation and reminders are under **SLA Activities** on the **Activities** tab. **Submit**, **Complete** and **Cancel** have no SLA.
 
@@ -14,11 +14,7 @@ To open it, go to **Configuration** > **Process Management** > **Service Catalog
 2. Under **Resolve With (SLA)**, enter **Business Days**, **Hours** and **Mins**.
 3. Select **Update**.
 
-| Field | Details |
-|---|---|
-| **Business Days** | 0 to 365. One business day is one full working day of the process site's working hours, not 24 hours. |
-| **Hours** | 0 to 24. |
-| **Mins** | 0 to 60. |
+> ℹ️ **A business day isn't 24 hours.** It's one full working day of the process site's working hours.
 
 At least one of the three must be more than 0. A new step starts with 8 hours.
 
@@ -38,8 +34,8 @@ Escalation moves a request to another approval group when the step has used a sh
 
 | Field | Details |
 |---|---|
-| **Escalated at %** | Required. 30 to 100, starts at 51. The share of the step's SLA, counted from when the request reached the step. |
-| **Select Approver Groups** | Required. One approval group. Lists only the approval groups assigned to the process. See [Assign groups to a process](process-groups-tab.md). |
+| **Escalated at %** | The share of the step's SLA, from 30 to 100, counted from when the request reached the step. |
+| **Select Approver Groups** | The approval group that takes over. Lists only the approval groups assigned to the process. See [Assign groups to a process](process-groups-tab.md). |
 
 > ⚠️ **Escalation takes the request away from its current approver.** At that point the group's members become the step's approvers and the request waits for one of them to [pick it up](../requests/pick-up-and-assign.md). A step that is already finished isn't escalated.
 
@@ -48,7 +44,7 @@ Escalation moves a request to another approval group when the step has used a sh
 SLA notifications send an activity template to activity groups when the step has used a share of its SLA, for example a reminder to the approvers at 50%.
 
 1. On the **Activities** tab, go to **SLA Activities** > **SLA Notifications** and select **Add**.
-2. Enter **Notify at %**: 30 to 100, starts at 51.
+2. Enter **Notify at %**, the share of the SLA, from 30 to 100.
 3. Choose the **Activity Type** and the **Activity Template**.
 4. Choose one or more groups in **Select Activity Groups**.
 5. Select **Update**.

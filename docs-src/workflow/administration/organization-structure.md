@@ -1,60 +1,48 @@
 # Organization structure
 
-> 📷 Screenshot needed: **Configuration** > **Organization** > **Sites**, with the **Assign Departments to** panel open for one site
+> 📷 Screenshot needed: **Configuration** > **Organization** > **Sites**, with a region chosen in **Select Region**, several sites listed, and one row's **Options** menu open showing **Details**, **Edit** and **Assign Department**
 
-The organization structure tells Yaquoti Workflow where each person works. Every user belongs to a site and a department, and groups, approvers and deadlines can depend on them. The structure has three levels:
+The organization structure records where people work. Every employee belongs to a site and a department, and each site belongs to a region:
 
-| Level | Example |
-|---|---|
-| **Region** | Western Region |
-| **Site** | Jeddah Head Office |
-| **Department** | Finance |
+- **Region**: a country where your organization works, such as *Saudi Arabia*. Create one region for each country.
+- **Site**: an office or branch in that country, such as *Riyadh office*.
+- **Department**: a team that works at one or more sites, such as *Finance*.
 
-A region holds sites. Departments are defined once and then assigned to the sites that have them.
+A region's time zone and a site's working hours and holidays decide how deadlines are counted; see [Holidays and working hours](working-time.md). Group rules can match people by region, site or department; see [User groups](../process-design/user-groups.md).
 
 To manage the structure, your system role needs the **Organizations**, **Regions**, **Sites** and **Departments** permissions. See [System roles](system-roles.md).
 
-Everything is under **Configuration** > **Organization**.
+To open it, go to **Configuration** > **Organization**, then select **Organization Details**, **Regions**, **Sites** or **Departments**.
 
-## Edit the organization details
+## Update the organization details
 
-The organization's name, logos and contact details appear on the sign-in page and across the system.
-
-1. Open **Organization Details** and select **Edit**.
-2. Change the **Name**, **About** text, logos, address or contact information.
+1. Open **Organization Details**.
+2. Change the fields you need.
 3. Select **Save**.
 
-| Field | Details |
-|---|---|
-| **Name** | Required. 2 to 100 characters. |
-| **Main Logo** | PNG or JPG, 1 MB at most. Best at 962 × 263 pixels. |
-| **Fav Icon** | ICO, PNG or JPG, 1 MB at most. Best at 16 × 16 pixels. The small icon in the browser tab. |
+The **Main Logo** and the **Fav Icon**, the small icon on the browser tab, can each be up to 1 MB.
+
+> ℹ️ **Choosing a logo saves the whole page.** Under **Main Logo** or **Fav Icon**, select **Edit** and choose the image: it's saved straight away, together with any other changes on the page. If another field isn't valid, the image isn't saved either.
 
 ## Create a region
 
+Create one region for each country where your organization has sites.
+
 1. Open **Regions** and select **New**.
-2. Enter a **Region Name** and choose its **Time Zone**.
-3. Optionally, add a **Region Description** and the people who hold its **Regional Roles**.
+2. Enter a unique **Region Name**, such as the country's name, and optionally a **Region Description**.
+3. Choose the country's **Time Zone**.
 4. Select **Submit**.
 
-| Field | Details |
-|---|---|
-| **Region Name** | Required. 2 to 50 characters. Must be unique, ignoring capitals, including inactive regions. |
-| **Time Zone** | Required. Working hours and holidays of the region's sites are counted on this clock. |
-
-> ℹ️ **A new region starts inactive.** Turn on its switch in the list before you add sites to it or use it elsewhere.
+> ⚠️ **The time zone affects working hours and request SLA.** See [Holidays and working hours](working-time.md) and [Step SLA](../process-design/step-sla.md).
 
 ## Create a site
 
-1. Open **Sites** and select **New**.
-2. Enter a **Site Name** and choose its **Region Name**, **Time Zone** and **Country**.
-3. Optionally, add a description, an address, contact details and the people who hold its **Site Roles**.
+1. Open **Sites**, choose the region in **Select Region**, and select **New**.
+2. Enter a **Site Name**, and optionally a **Site Description**.
+3. Check the **Region Name**.
 4. Select **Submit**.
 
-| Field | Details |
-|---|---|
-| **Site Name** | Required. 2 to 50 characters. Must be unique within its region. |
-| **Email** | Required. 5 to 50 characters. |
+> ℹ️ **A site's region can't be changed after it's created.** Check that you chose the right region before you submit.
 
 ## Create a department
 
@@ -62,35 +50,38 @@ The organization's name, logos and contact details appear on the sign-in page an
 2. Enter a **Department Name**, and optionally a **Department Description**.
 3. Select **Submit**.
 
-The **Department Name** is required, 2 to 50 characters, and must be unique across the organization.
-
-> ℹ️ **A new department starts inactive.** Turn on its switch in the list, then assign it to sites.
+To use a new department, assign it to the sites where it works.
 
 ## Assign departments to a site
 
-1. In **Sites**, open the site's **Options** menu and select **Assign Department**.
-2. Select the departments the site has.
-3. For each one, optionally choose its **Department Head** at this site.
-4. Select **Submit**.
+A department exists at a site only once you assign it there. Each site's department can have a department head, whom approval groups can point at as the requester's department head; see [Approval groups](../process-design/approval-groups.md).
 
-Clearing a department removes it from that site only.
+1. Open **Sites** and choose the region.
+2. Open the site's **Options** menu and select **Assign Department**.
+3. Tick each department that works at the site.
+4. Optionally, choose its **Department Head**. Only people in that department at that site are listed.
+5. Select **Submit**.
 
-## Edit, deactivate or activate a region, site or department
+Clearing a tick removes the department from the site, together with its department head.
 
-To edit one, open its **Options** menu and select **Edit**. Inactive items can't be edited. To deactivate or activate one, use the switch in its row.
+## Edit a region, site or department
 
-You can't deactivate:
+Open the row's **Options** menu and select **Edit**, change the fields, and select **Submit**. An inactive item can't be edited. The edit panel also lists the item's regional, site or department roles, where you choose who holds each one; see [Organization roles](organization-roles.md). To see an item without changing it, select **Details** instead.
 
-- a region that still has sites,
-- a site or a department that still has users. Move the users first; see [Users](users.md).
+## Deactivate or activate a region, site or department
 
-> ⚠️ **Deactivating takes the item out of groups and organization roles.** Group rules that select users by this region, site or department stop matching. For a region or site, so do the people holding its organization roles. Activating it turns them back on. See [User groups](../process-design/user-groups.md).
+Use the switch on the row. While an item is inactive, group rules that name it stop counting; they count again when you activate it.
 
-> ℹ️ **Deactivating a department also removes it from every site.** Activating it again doesn't restore those links. Assign it to its sites again.
+> ⚠️ **You can't deactivate a region, site or department that's still in use.** First move its users to another site or department; see [Users](users.md). A region also needs all its sites deactivated first.
+
+> ⚠️ **Deactivating a department removes it from every site.** Activating it again doesn't put it back: assign it to each site again, with its department head.
+
+You can't activate a site while another active site in the same region has its name.
 
 ## Related topics
 
-- [Organization roles](organization-roles.md)
 - [Holidays and working hours](working-time.md)
+- [Organization roles](organization-roles.md)
 - [Users](users.md)
 - [User groups](../process-design/user-groups.md)
+- [Approval groups](../process-design/approval-groups.md)

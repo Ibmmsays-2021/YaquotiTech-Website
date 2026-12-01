@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A new laptop, from request to delivery · Yaquoti Workflow use case</title>
+<meta name="description" content="Follow one everyday IT request, a new laptop, through Yaquoti Workflow and see what the process does at every step.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: InterLocal; src: url("assets/Inter-roman.var.woff2") format("woff2"); font-weight: 100 900; }
+:root {
+  --ink: #13233A; --ink-2: #33455E; --muted: #5E6E82;
+  --mist: #EEF2F6; --line: #D7DEE6; --white: #FFFFFF;
+  --teal: #0B7A6B; --teal-soft: #E2F1EE; --teal-light: #6FD3C2;
+  --amber: #B7791F; --amber-soft: #FBF1DC;
+  --red: #B42318; --red-soft: #FDECEA;
+  --violet: #5B4BB7; --violet-soft: #EEEBFA;
+  --sans: "IBM Plex Sans", InterLocal, "Segoe UI", system-ui, sans-serif;
+  --cond: "IBM Plex Sans Condensed", "IBM Plex Sans", InterLocal, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--white); -webkit-font-smoothing: antialiased; }
+a:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+h1, h2 { font-family: var(--cond); font-weight: 700; letter-spacing: -.01em; margin: 0; }
+h1 { font-size: clamp(44px, 6.4vw, 80px); line-height: .96; }
+h2 { font-size: clamp(32px, 4.2vw, 48px); line-height: 1.02; }
+h3 { font-size: 22px; line-height: 1.25; font-weight: 600; margin: 0 0 10px; }
+p { font-size: 17px; line-height: 1.65; color: var(--ink-2); margin: 0 0 14px; max-width: 60ch; }
+.kicker { font-size: 15px; font-weight: 600; color: var(--teal); margin: 0 0 14px; }
+
+/* top */
+.top { padding: 22px 0; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; }
+.top img { height: 40px; display: block; }
+.link { color: var(--ink); font-weight: 600; font-size: 15px; text-decoration: none; border-bottom: 2px solid var(--teal); padding-bottom: 2px; }
+
+/* hero */
+.hero { background: var(--mist); padding: 64px 0 72px; }
+.hero p.intro { font-size: 20px; margin-top: 24px; max-width: 46ch; }
+.tracker { margin-top: 48px; background: var(--white); border-radius: 18px; box-shadow: 0 24px 50px -30px rgba(19,35,58,.35), 0 0 0 1px var(--line); padding: 26px 28px 24px; }
+.tracker-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.tracker-head .t { font-size: 19px; font-weight: 600; }
+.tracker-head .s { font-size: 14px; color: var(--muted); }
+.tracker-head .done { font-size: 13.5px; font-weight: 600; color: var(--teal); background: var(--teal-soft); padding: 4px 12px; border-radius: 999px; }
+.stages { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(8, 1fr); }
+.stages li { position: relative; text-align: center; font-size: 13.5px; line-height: 1.3; color: var(--ink-2); padding: 0 4px; }
+.stages li::before { content: ""; position: absolute; top: 13px; left: -50%; width: 100%; height: 3px; background: var(--teal); z-index: 0; }
+.stages li:first-child::before { display: none; }
+.stages .dot { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin: 0 auto 10px; border-radius: 50%; background: var(--teal); color: #fff; font-size: 13px; font-weight: 700; }
+
+/* before */
+.before { padding: 88px 0 24px; }
+.before-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.before ul { list-style: none; margin: 0; padding: 0; }
+.before li { padding: 14px 0; border-top: 1px solid var(--line); font-size: 16.5px; line-height: 1.5; color: var(--ink-2); }
+.before li b { color: var(--ink); font-weight: 600; }
+
+/* journey */
+.journey { padding: 72px 0 40px; }
+.journey > .wrap > p { margin-top: 18px; }
+.chapters { margin-top: 48px; }
+.ch { display: grid; grid-template-columns: 64px 1fr 1fr; gap: 0 40px; position: relative; padding-bottom: 64px; align-items: start; }
+.ch .rail { align-self: stretch; }
+.ch .rail { position: relative; display: flex; justify-content: center; }
+.ch .rail::after { content: ""; position: absolute; top: 52px; bottom: -12px; width: 2px; background: var(--line); }
+.ch:last-child .rail::after { display: none; }
+.ch .num { width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--cond); font-weight: 700; font-size: 24px; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
+.ch .num.ok { background: var(--teal); }
+.ch .txt { padding-top: 8px; }
+.ch .txt p { font-size: 16.5px; }
+.feature { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--teal); background: var(--teal-soft); padding: 6px 12px; border-radius: 8px; }
+.feature svg { width: 15px; height: 15px; }
+
+/* step illustrations: small screens from the product */
+.ui { border: 1px solid var(--line); border-radius: 14px; background: var(--white); box-shadow: 0 18px 40px -30px rgba(19,35,58,.35); overflow: hidden; font-size: 14.5px; }
+.ui-h { padding: 12px 16px; background: var(--mist); display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; color: var(--muted); }
+.ui-h b { color: var(--ink); font-weight: 600; }
+.ui-b { padding: 16px; display: grid; gap: 12px; }
+.fld label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+.fld div { border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; color: var(--ink); }
+.fld.req label::after { content: " *"; color: var(--red); }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.pill { font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.p-ok { background: var(--teal-soft); color: var(--teal); }
+.p-wait { background: var(--amber-soft); color: var(--amber); }
+.p-sys { background: var(--violet-soft); color: var(--violet); }
+.p-late { background: var(--red-soft); color: var(--red); }
+.p-ink { background: var(--mist); color: var(--ink-2); }
+.person { display: flex; align-items: center; gap: 12px; }
+.av { width: 38px; height: 38px; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none; }
+.av.t { background: var(--teal); }
+.sub { font-size: 13px; color: var(--muted); }
+.btns { display: flex; gap: 8px; }
+.btn-ui { font-size: 13.5px; font-weight: 600; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--line); color: var(--ink); background: var(--white); }
+.btn-ui.pri { background: var(--teal); border-color: var(--teal); color: #fff; }
+.msg { border-left: 3px solid var(--amber); background: var(--amber-soft); padding: 10px 12px; border-radius: 0 8px 8px 0; color: var(--ink-2); }
+.rule-plain { border: 1px dashed #B9B0E8; background: var(--violet-soft); border-radius: 10px; padding: 12px 14px; color: var(--ink-2); line-height: 1.5; }
+.rule-plain b { color: var(--violet); }
+.q li { list-style: none; }
+.qlist { margin: 0; padding: 0; display: grid; gap: 8px; }
+.qlist li { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 1px solid var(--mist); border-radius: 8px; padding: 9px 12px; }
+.qlist li.me { border-color: var(--teal); background: var(--teal-soft); }
+.bar { height: 10px; border-radius: 5px; background: var(--mist); overflow: hidden; display: flex; }
+.bar i { display: block; height: 100%; }
+.hist { margin: 0; padding: 0; display: grid; gap: 0; }
+.hist li { list-style: none; display: grid; grid-template-columns: 74px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--mist); font-size: 13.5px; }
+.hist li span:first-child { color: var(--muted); }
+
+/* at a glance */
+.glance { background: var(--ink); color: #fff; padding: 88px 0; }
+.glance h2 { color: #fff; }
+.glance p { color: #C6D0DC; margin-top: 16px; }
+.glance .kicker { color: var(--teal-light); }
+.flow { margin-top: 44px; display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+.flow .box { flex: 1 1 0; min-width: 120px; background: #1A2E4A; border: 1px solid #2D4361; border-radius: 12px; padding: 14px 14px 16px; }
+.flow .box b { display: block; font-size: 15.5px; margin-bottom: 4px; }
+.flow .box span { font-size: 13px; color: #9FB0C4; line-height: 1.45; display: block; }
+.flow .box.auto { border-color: #6C5FD0; }
+.flow .box.auto b { color: #C9C1FF; }
+.flow .box.end { border-color: var(--teal); }
+.flow .box.end b { color: var(--teal-light); }
+.flow .arr { align-self: center; color: #5E7593; font-size: 20px; }
+.flow-notes { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 14.5px; color: #C6D0DC; }
+.flow-notes span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; vertical-align: 0; }
+.flow-notes .n1::before { background: #F0C670; }
+.flow-notes .n2::before { background: #6C5FD0; }
+.flow-notes .n3::before { background: #F59A8E; }
+
+/* gains */
+.gains { padding: 96px 0; }
+.gain-grid { margin-top: 36px; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 32px; }
+.gain-grid div { border-top: 2px solid var(--ink); padding-top: 18px; }
+.gain-grid h3 { font-size: 18px; margin-bottom: 6px; }
+.gain-grid p { font-size: 15px; color: var(--muted); margin: 0; }
+
+.cta { padding: 0 0 96px; }
+.cta-box { display: flex; justify-content: space-between; align-items: center; gap: 32px; background: var(--mist); border-radius: 20px; padding: 40px 44px; }
+.cta-box h2 { font-size: clamp(28px, 3.6vw, 40px); }
+.cta-box p { margin: 8px 0 0; }
+.btn { display: inline-block; flex: none; background: var(--teal); color: #fff; font-weight: 600; font-size: 16px; text-decoration: none; padding: 16px 28px; border-radius: 10px; }
+footer { border-top: 1px solid var(--line); padding: 22px 0 28px; font-size: 13.5px; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .wrap { padding: 0 20px; }
+  .hero { padding: 36px 0 52px; }
+  .stages { grid-template-columns: repeat(4, 1fr); row-gap: 18px; }
+  .stages li:nth-child(5)::before { display: none; }
+  .before-grid { grid-template-columns: 1fr; gap: 24px; }
+  .ch { grid-template-columns: 44px 1fr; gap: 0 16px; padding-bottom: 48px; }
+  .ch .num { width: 40px; height: 40px; font-size: 19px; }
+  .ch .rail { grid-row: span 2; }
+  .ch .rail::after { top: 40px; }
+  .ch .txt { padding-top: 4px; }
+  .ch .ui { grid-column: 2; margin-top: 16px; }
+  .flow { flex-direction: column; }
+  .flow .arr { transform: rotate(90deg); }
+  .gain-grid { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+  .cta-box { flex-direction: column; align-items: flex-start; padding: 28px; }
+}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <img src="assets/logo.png" alt="Yaquoti Workflow">
+  <a class="link" href="#demo">Book a demo</a>
+</div></div>
+
+<!-- 1. HERO -->
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">IT and help desk use case</p>
+    <h1>“I need a new laptop.”<br>From request to delivery.</h1>
+    <p class="intro">Follow one everyday request through Yaquoti, step by step, and see what the process does for the employee, the manager and the IT team at every stage.</p>
+
+    <div class="tracker" aria-label="Ahmed's laptop request, all eight stages complete">
+      <div class="tracker-head">
+        <div><div class="t">New laptop · Ahmed, Marketing</div><div class="s">Request IT-0482, Riyadh office</div></div>
+        <span class="done">Completed</span>
+      </div>
+      <ol class="stages">
+        <li><span class="dot">1</span>Asked</li>
+        <li><span class="dot">2</span>Sent to manager</li>
+        <li><span class="dot">3</span>Detail added</li>
+        <li><span class="dot">4</span>Budget approved</li>
+        <li><span class="dot">5</span>Picked up by IT</li>
+        <li><span class="dot">6</span>Ordered</li>
+        <li><span class="dot">7</span>Escalated</li>
+        <li><span class="dot">8</span>Delivered</li>
+      </ol>
+    </div>
+  </div>
+</header>
+
+<!-- 2. BEFORE -->
+<section class="before">
+  <div class="wrap before-grid">
+    <div>
+      <p class="kicker">Before Yaquoti</p>
+      <h2>A simple request that took weeks, and nobody knew why.</h2>
+    </div>
+    <ul>
+      <li><b>Asked by email.</b> The details IT needed were never in the first message.</li>
+      <li><b>Approvals chased by phone.</b> Managers and finance forgot, and nobody reminded them.</li>
+      <li><b>No owner, no status.</b> The employee had no idea who had the request, or where it was stuck.</li>
+      <li><b>Delays found too late.</b> When stock ran out, the request sat quietly until someone complained.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3. THE JOURNEY -->
+<section class="journey">
+  <div class="wrap">
+    <p class="kicker">The journey, step by step</p>
+    <h2>One request. Eight steps. Nothing forgotten.</h2>
+    <p>Ahmed works in marketing in the Riyadh office. His laptop is four years old. Here is what happens after he asks for a new one.</p>
+
+    <div class="chapters">
+
+      <!-- 1 -->
+      <div class="ch">
+        <div class="rail"><span class="num">1</span></div>
+        <div class="txt">
+          <h3>Ahmed asks, once, in the right place</h3>
+          <p>He opens the IT catalog, picks <i>New laptop</i> and fills in a short form. The form asks exactly what IT needs, and won't submit until the required details are there. No email, no guessing.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 6h6M5 9h4"/></svg>Service catalog and smart forms</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>New laptop</b><span>IT catalog › Hardware</span></div>
+          <div class="ui-b">
+            <div class="fld req"><label>Laptop type</label><div>Standard business laptop</div></div>
+            <div class="fld req"><label>Reason</label><div>Current laptop is 4 years old and slow</div></div>
+            <div class="row"><span class="sub">Ahmed · Marketing · Riyadh</span><span class="btn-ui pri">Submit request</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="ch">
+        <div class="rail"><span class="num">2</span></div>
+        <div class="txt">
+          <h3>It goes straight to his manager</h3>
+          <p>Nobody forwards anything. Yaquoti knows Ahmed reports to Sara, so the approval goes to her automatically, and she gets a notification.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h7M8 5l3 3-3 3"/><circle cx="13" cy="8" r="1"/></svg>Smart routing</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>Waiting for your approval</b><span>Notification</span></div>
+          <div class="ui-b">
+            <div class="person"><span class="av">S</span><div><b>Sara</b>, Marketing manager<div class="sub">Chosen automatically: Ahmed's direct manager</div></div></div>
+            <div class="row"><span>New laptop · Ahmed</span><span class="pill p-wait">Your turn</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="ch">
+        <div class="rail"><span class="num">3</span></div>
+        <div class="txt">
+          <h3>One detail is missing, so Sara sends it back</h3>
+          <p>Design software needs a more powerful model, so Sara wants to know what Ahmed uses before she approves. She sends the request back to him with a note. He adds the answer and it returns to her. The deadline clock pauses while it's with Ahmed, so nobody is blamed for the wait.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 10 2 6l4-4"/><path d="M2 6h8a4 4 0 0 1 0 8H8"/></svg>Send back for correction</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>Sent back to you</b><span>From Sara</span></div>
+          <div class="ui-b">
+            <div class="msg">Do you use any design software? It decides the model.</div>
+            <div class="fld req"><label>Software you use</label><div>Office and the CRM, no design software</div></div>
+            <div class="row"><span class="pill p-ink">Deadline paused</span><span class="btn-ui pri">Send back to Sara</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="ch">
+        <div class="rail"><span class="num">4</span></div>
+        <div class="txt">
+          <h3>The budget check approves itself</h3>
+          <p>Sara approves. The next step is finance, but a rule set up by the IT team checks the request first: standard laptops are within budget, so they're approved automatically. Ahmed's is standard, so finance never has to look at it.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 1 3 9h5l-1 6 6-8H8l1-6z"/></svg>Automation rules</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>Finance approval</b><span>Step 2 of the process</span></div>
+          <div class="ui-b">
+            <div class="rule-plain"><b>Rule:</b> if the laptop type is <i>Standard</i>, approve automatically. Otherwise, send it to the finance team.</div>
+            <div class="row"><span>Laptop type: Standard</span><span class="pill p-sys">Approved by rule</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="ch">
+        <div class="rail"><span class="num">5</span></div>
+        <div class="txt">
+          <h3>The Riyadh IT team picks it up</h3>
+          <p>The request lands in the hardware queue of the IT team at Ahmed's office. Khalid picks it up, and from that moment everyone, Ahmed included, can see who owns it and where it stands.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4h12M2 8h12M2 12h8"/></svg>Team queues and tracking</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>IT hardware queue · Riyadh</b><span>4 waiting</span></div>
+          <div class="ui-b">
+            <ul class="qlist">
+              <li class="me"><span>New laptop · Ahmed</span><span class="pill p-ok">Khalid · on it</span></li>
+              <li><span>Monitor · Noura</span><span class="pill p-ink">Waiting</span></li>
+              <li><span>Docking station · Fahad</span><span class="pill p-ink">Waiting</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="ch">
+        <div class="rail"><span class="num">6</span></div>
+        <div class="txt">
+          <h3>Not in stock, so Procurement is brought in</h3>
+          <p>The model Ahmed needs is out of stock. From the request, Khalid raises a linked purchase request for Procurement. Ahmed's request waits for it, and can't be closed until the laptop is bought.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><rect x="1.5" y="2" width="6" height="5" rx="1"/><rect x="8.5" y="9" width="6" height="5" rx="1"/><path d="M4.5 7v4.5h4"/></svg>Linked requests</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>New laptop · Ahmed</b><span>Linked requests</span></div>
+          <div class="ui-b">
+            <div class="row"><span>Purchase laptop · Procurement</span><span class="pill p-wait">In progress</span></div>
+            <div class="row"><span class="sub">Ahmed's request</span><span class="pill p-ink">Waiting for purchase</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="ch">
+        <div class="rail"><span class="num">7</span></div>
+        <div class="txt">
+          <h3>Procurement runs late, and it escalates itself</h3>
+          <p>Each step has a deadline counted in working days, so weekends and holidays don't count. When the purchase uses most of its time, the procurement team is alerted. When it's due, it moves to the procurement lead, who places the order the same day.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="9" r="5.5"/><path d="M8 6.5V9l1.8 1.2M6 1.5h4"/></svg>Deadlines and escalation</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>Purchase laptop</b><span>Deadline: 3 working days</span></div>
+          <div class="ui-b">
+            <div class="bar"><i style="width:62%;background:var(--teal)"></i><i style="width:24%;background:#E5B45C"></i><i style="width:14%;background:#E88A7E"></i></div>
+            <div class="row"><span class="sub">Day 2 · procurement team alerted</span><span class="pill p-wait">Due soon</span></div>
+            <div class="row"><span class="sub">Day 3 · moved to procurement lead</span><span class="pill p-late">Escalated</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="ch">
+        <div class="rail"><span class="num ok">8</span></div>
+        <div class="txt">
+          <h3>Delivered, and everything is on record</h3>
+          <p>The laptop arrives, Khalid sets it up and completes the request. Ahmed and Sara are notified. The full history (who did what, and when) stays with the request, and it counts in the IT team's reports on volume and speed.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Notifications, history and reports</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>History</b><span class="pill p-ok">Completed</span></div>
+          <div class="ui-b">
+            <ul class="hist">
+              <li><span>Sun 09:10</span><span>Ahmed raised the request</span></li>
+              <li><span>Sun 11:30</span><span>Sara sent it back for a detail</span></li>
+              <li><span>Sun 12:05</span><span>Sara approved</span></li>
+              <li><span>Sun 12:05</span><span>Approved by rule: standard laptop</span></li>
+              <li><span>Sun 13:20</span><span>Khalid picked it up</span></li>
+              <li><span>Mon 09:00</span><span>Purchase request raised</span></li>
+              <li><span>Wed 15:40</span><span>Escalated to procurement lead</span></li>
+              <li><span>Sun 10:15</span><span>Completed, Ahmed notified</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 4. AT A GLANCE -->
+<section class="glance">
+  <div class="wrap">
+    <p class="kicker">The process at a glance</p>
+    <h2>Designed once by IT. Followed by every request.</h2>
+    <p>The IT team built this process in Yaquoti without code. Every laptop request now follows it, with the same checks and the same speed.</p>
+    <div class="flow" role="list">
+      <div class="box" role="listitem"><b>Ask</b><span>Catalog and form</span></div><span class="arr" aria-hidden="true">›</span>
+      <div class="box" role="listitem"><b>Manager</b><span>Found automatically; can send back</span></div><span class="arr" aria-hidden="true">›</span>
+      <div class="box auto" role="listitem"><b>Finance</b><span>Standard laptops approved by rule</span></div><span class="arr" aria-hidden="true">›</span>
+      <div class="box" role="listitem"><b>IT team</b><span>Queue at the employee's office</span></div><span class="arr" aria-hidden="true">›</span>
+      <div class="box" role="listitem"><b>Procurement</b><span>Only if not in stock</span></div><span class="arr" aria-hidden="true">›</span>
+      <div class="box end" role="listitem"><b>Delivered</b><span>Notified and recorded</span></div>
+    </div>
+    <div class="flow-notes"><span class="n1">Every step has a working-days deadline</span><span class="n2">Rules act on their own</span><span class="n3">Late steps escalate</span></div>
+  </div>
+</section>
+
+<!-- 5. GAINS -->
+<section class="gains">
+  <div class="wrap">
+    <p class="kicker">What the company gains</p>
+    <h2>Every request handled the same, good way.</h2>
+    <div class="gain-grid">
+      <div><h3>Employees</h3><p>Ask once, see the status any time, and get what they need sooner.</p></div>
+      <div><h3>Managers</h3><p>Approve only what needs them, with the full picture in front of them.</p></div>
+      <div><h3>The IT team</h3><p>A clear queue, complete details from the start, and less chasing.</p></div>
+      <div><h3>Leadership</h3><p>Deadlines that are kept, and a history and reports for every request.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="demo">
+  <div class="wrap"><div class="cta-box">
+    <div><h2>Which request would you put on this path first?</h2><p>See this process built around your own teams and approval rules.</p></div>
+    <a class="btn" href="#">Book a demo</a>
+  </div></div>
+</section>
+
+<footer><div class="wrap">Yaquoti Workflow. An illustrative use case: names, amounts and times are examples, and each organization sets up its own steps and rules.</div></footer>
+</body>
+</html>

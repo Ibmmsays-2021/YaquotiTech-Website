@@ -23,10 +23,10 @@ To open it, go to **Configuration** > **Process Management** > **Service Catalog
 
 | Field | Details |
 |---|---|
-| **Category Name** | Required. 2 to 50 characters. Must be unique in the catalog. |
-| **Initials** | Required. Up to 3 characters, shown on the card when there is no image. |
-| **Description** | Optional. Up to 100 characters. |
-| Image | Optional. PNG or JPG, 1 MB at most. |
+| **Category Name** | The name requesters see on the category's card, such as *Human Resources*. No two categories can share a name. |
+| **Initials** | Up to three letters shown on the card in place of an image, such as *HR*. |
+| **Description** | A short line under the name that tells requesters what the category covers. |
+| Image | A picture for the card, shown instead of the initials. Use a PNG or JPG of 1 MB or less. |
 
 ## Create a sub category
 
@@ -35,7 +35,7 @@ To open it, go to **Configuration** > **Process Management** > **Service Catalog
 3. Enter a **Sub Category Name**, and optionally a description and an image.
 4. Select **Submit**.
 
-The fields follow the same rules as a category's. A sub category name only needs to be unique within its category, so two categories can each have a *General* sub category.
+The fields mean the same as a category's. A sub category name only needs to be unique within its category, so two categories can each have a *General* sub category.
 
 Next, [create the processes](process-basic.md) inside the sub category.
 
@@ -53,9 +53,9 @@ Deactivate a category to take all its services out of use for a while, for examp
 
 > ⚠️ **Deactivating a category puts every process in it on hold.** Requesters can't raise requests for any of them until they're released. The card shows **Inactive** and can't be opened.
 
-> ℹ️ **Activating a category doesn't release all its processes.** It releases only one static and one dynamic process from its first sub category. Release the others one by one. See [Hold or release a process](process-lifecycle.md).
+> ℹ️ **Activating a category doesn't release all its processes.** It releases at most two, from its first sub category. Release the others one by one. See [Hold or release a process](process-lifecycle.md).
 
-If your licence's limit on active categories has been reached, you can't activate another one. Contact your system administrator. See [Licence and version](../administration/system-information.md).
+If your license's limit on active categories has been reached, you can't activate another one. Contact your system administrator. See [License and version](../administration/system-information.md).
 
 Sub categories can't be deactivated. To stop a sub category's services, hold its processes.
 
@@ -64,7 +64,7 @@ Sub categories can't be deactivated. To stop a sub category's services, hold its
 1. Open the card's menu and select **Delete**.
 2. Confirm.
 
-> ⚠️ **Deleting removes everything under it, and can't be undone.** Deleting a category also deletes all its sub categories and their processes. If any of those processes has a request still in progress, nothing is deleted. Deactivate the category or hold the processes instead.
+> ⚠️ **Deleting can't be undone.** Deleting a category removes all its sub categories and processes; deleting a sub category removes its processes. If any of those processes has a request in progress, the delete is refused. Finish or cancel those requests first. To stop a category being used without losing it, deactivate it instead.
 
 ## Related topics
 

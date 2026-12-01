@@ -1,14 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  computed,
-  inject,
-  input,
-  output,
-  signal,
-} from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { I18n } from '../../../core/i18n';
 import type { Release, ReleaseTag } from '../../../content/types';
 import { ui } from '../../../content/ui';
@@ -32,7 +22,7 @@ const PREVIEW = 2;
 
 /**
  * One release on the timeline: version and date beside a node on the spine, the summary,
- * a copy-link button, and its changes grouped by category (filtered, collapsible).
+ * and its changes grouped by category (filtered, collapsible).
  */
 @Component({
   selector: 'app-release-note',
@@ -48,12 +38,6 @@ const PREVIEW = 2;
     <article class="entry" [attr.aria-labelledby]="id() + '-title'">
       <div class="head">
         <p class="summary">{{ i18n.t(release().title) }}</p>
-        <button type="button" class="permalink" (click)="copyLink()">
-          {{ i18n.t(copied() ? ui.ref.linkCopied : ui.ref.copyLink) }}
-        </button>
-        <span class="visually-hidden" aria-live="polite">{{
-          copied() ? i18n.t(ui.ref.linkCopied) : ''
-        }}</span>
       </div>
 
       <div class="groups" [id]="id() + '-details'">
@@ -92,7 +76,6 @@ export class ReleaseNote {
   protected readonly ui = ui;
   protected readonly tone = RELEASE_TONE;
   protected readonly preview = PREVIEW;
-  private readonly doc = inject(DOCUMENT);
 
   readonly release = input.required<Release>();
   /** Categories to show; empty = all. */
@@ -101,8 +84,6 @@ export class ReleaseNote {
   readonly toggled = output<void>();
 
   protected readonly id = computed(() => releaseId(this.release()));
-  protected readonly copied = signal(false);
-  private timer: ReturnType<typeof setTimeout> | undefined;
 
   /** Changes grouped by category, in a fixed order, after the filter. */
   private readonly groups = computed(() => {
@@ -135,24 +116,4 @@ export class ReleaseNote {
       timeZone: 'UTC',
     }).format(new Date(`${this.release().date}T00:00:00Z`)),
   );
-
-  constructor() {
-    inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
-  }
-
-  /** Copies a link to this release and puts its anchor in the address bar. */
-  protected async copyLink(): Promise<void> {
-    const win = this.doc.defaultView;
-    if (!win) return;
-    const url = `${win.location.origin}${win.location.pathname}#${this.id()}`;
-    try {
-      await win.navigator.clipboard.writeText(url);
-      win.history.replaceState(win.history.state, '', `${win.location.pathname}#${this.id()}`);
-      this.copied.set(true);
-      clearTimeout(this.timer);
-      this.timer = setTimeout(() => this.copied.set(false), 1800);
-    } catch {
-      this.copied.set(false);
-    }
-  }
 }

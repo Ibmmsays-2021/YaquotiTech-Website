@@ -12,81 +12,100 @@ import { Hero } from '../../shared/ui/hero/hero';
 import { SectionHeader } from '../../shared/ui/section-header/section-header';
 import { Button } from '../../shared/ui/button/button';
 import { CtaBand } from '../../shared/ui/cta-band';
+import { CustomizationPage } from './customization-page';
+import { IntegrationPage } from './integration-page';
 import { NotFoundPage } from './not-found-page';
 
 @Component({
   selector: 'app-service-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Hero, Breadcrumbs, SectionHeader, Card, FeatureList, Button, CtaBand, NotFoundPage],
+  imports: [
+    Hero,
+    Breadcrumbs,
+    SectionHeader,
+    Card,
+    FeatureList,
+    Button,
+    CtaBand,
+    CustomizationPage,
+    IntegrationPage,
+    NotFoundPage,
+  ],
   template: `
     @if (service(); as s) {
-      <app-hero [heading]="i18n.t(s.title)" [lead]="i18n.t(s.lead)">
-        <app-breadcrumbs
-          [items]="[
-            { label: i18n.t(ui.nav.home), link: i18n.link() },
-            { label: i18n.t(ui.nav.services), link: i18n.link('services') },
-            { label: i18n.t(s.title) },
-          ]"
-        />
-        <ng-container ngProjectAs="[heroAction]">
-          <button
-            type="button"
-            appButton="primary"
-            (click)="contact.open({ topic: s.id, intent: 'project' })"
-          >
-            {{ i18n.t(ui.nav.getInTouch) }}
-          </button>
-        </ng-container>
-      </app-hero>
-
-      <section class="section" aria-labelledby="h-cover">
-        <div class="container">
-          <app-section-header headingId="h-cover" [heading]="i18n.t(s.coverHead)" />
-          <div class="grid grid--3">
-            @for (c of s.cover; track $index) {
-              <app-card
-                variant="plain"
-                [icon]="c.icon"
-                [heading]="i18n.t(c.title)"
-                [desc]="i18n.t(c.desc)"
-              />
-            }
-          </div>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="h-phases">
-        <div class="container">
-          <app-section-header headingId="h-phases" [heading]="i18n.t(s.phasesHead)" />
-          <ol class="phases" role="list">
-            @for (ph of s.phases; track $index; let i = $index) {
-              <li>
-                <span class="n">{{ i + 1 }}</span>
-                <h3>{{ i18n.t(ph.title) }}</h3>
-                <p>{{ i18n.t(ph.desc) }}</p>
-              </li>
-            }
-          </ol>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="h-deliver">
-        <div class="container two">
-          <app-section-header
-            headingId="h-deliver"
-            [heading]="i18n.t(s.deliversHead)"
-            [desc]="i18n.t(s.summary)"
+      @if (s.custom; as custom) {
+        <app-customization-page [service]="s" [custom]="custom" />
+      } @else if (s.integration; as words) {
+        <app-integration-page [service]="s" [words]="words" />
+      } @else {
+        <app-hero [heading]="i18n.t(s.title)" [lead]="i18n.t(s.lead)">
+          <app-breadcrumbs
+            [items]="[
+              { label: i18n.t(ui.nav.home), link: i18n.link() },
+              { label: i18n.t(ui.nav.services), link: i18n.link('services') },
+              { label: i18n.t(s.title) },
+            ]"
           />
-          <app-feature-list [items]="i18n.t(s.delivers)" />
-        </div>
-      </section>
+          <ng-container ngProjectAs="[heroAction]">
+            <button
+              type="button"
+              appButton="primary"
+              (click)="contact.open({ topic: s.id, intent: 'project' })"
+            >
+              {{ i18n.t(ui.nav.getInTouch) }}
+            </button>
+          </ng-container>
+        </app-hero>
 
-      <app-cta-band
-        [heading]="i18n.t(home.cta.title)"
-        [desc]="i18n.t(home.cta.desc)"
-        [topic]="s.id"
-        intent="project"
-      />
+        <section class="section" aria-labelledby="h-cover">
+          <div class="container">
+            <app-section-header headingId="h-cover" [heading]="i18n.t(s.coverHead)" />
+            <div class="grid grid--3">
+              @for (c of s.cover; track $index) {
+                <app-card
+                  variant="plain"
+                  [icon]="c.icon"
+                  [heading]="i18n.t(c.title)"
+                  [desc]="i18n.t(c.desc)"
+                />
+              }
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="h-phases">
+          <div class="container">
+            <app-section-header headingId="h-phases" [heading]="i18n.t(s.phasesHead)" />
+            <ol class="phases" role="list">
+              @for (ph of s.phases; track $index; let i = $index) {
+                <li>
+                  <span class="n">{{ i + 1 }}</span>
+                  <h3>{{ i18n.t(ph.title) }}</h3>
+                  <p>{{ i18n.t(ph.desc) }}</p>
+                </li>
+              }
+            </ol>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="h-deliver">
+          <div class="container two">
+            <app-section-header
+              headingId="h-deliver"
+              [heading]="i18n.t(s.deliversHead)"
+              [desc]="i18n.t(s.summary)"
+            />
+            <app-feature-list [items]="i18n.t(s.delivers)" />
+          </div>
+        </section>
+
+        <app-cta-band
+          [heading]="i18n.t(home.cta.title)"
+          [desc]="i18n.t(home.cta.desc)"
+          [topic]="s.id"
+          intent="project"
+        />
+      }
     } @else {
       <app-not-found-page />
     }
