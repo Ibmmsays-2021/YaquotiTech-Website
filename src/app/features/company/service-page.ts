@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input } f
 import { ContactDialogService } from '../../core/contact/contact-dialog';
 import { I18n } from '../../core/i18n';
 import { Seo } from '../../core/seo';
+import { service } from '../../core/structured-data';
 import { home } from '../../content/company';
 import { serviceById } from '../../content/services';
 import { ui } from '../../content/ui';
@@ -12,6 +13,7 @@ import { Hero } from '../../shared/ui/hero/hero';
 import { SectionHeader } from '../../shared/ui/section-header/section-header';
 import { Button } from '../../shared/ui/button/button';
 import { CtaBand } from '../../shared/ui/cta-band';
+import { ConsultationPage } from './consultation-page';
 import { CustomizationPage } from './customization-page';
 import { IntegrationPage } from './integration-page';
 import { NotFoundPage } from './not-found-page';
@@ -27,6 +29,7 @@ import { NotFoundPage } from './not-found-page';
     FeatureList,
     Button,
     CtaBand,
+    ConsultationPage,
     CustomizationPage,
     IntegrationPage,
     NotFoundPage,
@@ -37,6 +40,8 @@ import { NotFoundPage } from './not-found-page';
         <app-customization-page [service]="s" [custom]="custom" />
       } @else if (s.integration; as words) {
         <app-integration-page [service]="s" [words]="words" />
+      } @else if (s.consultation; as words) {
+        <app-consultation-page [service]="s" [words]="words" />
       } @else {
         <app-hero [heading]="i18n.t(s.title)" [lead]="i18n.t(s.lead)">
           <app-breadcrumbs
@@ -167,9 +172,17 @@ export class ServicePage implements OnInit {
     this.seo.set(
       s
         ? {
-            title: this.i18n.t(s.title),
-            description: this.i18n.t(s.summary),
+            title: this.i18n.t(s.seoTitle),
+            description: this.i18n.t(s.seoDescription),
             path: `services/${s.id}`,
+            image: `/assets/share/${s.id}.jpg`,
+            jsonLd: [
+              service(
+                this.i18n.t(s.title),
+                this.i18n.link(`services/${s.id}`),
+                this.i18n.t(s.seoDescription),
+              ),
+            ],
           }
         : {
             title: this.i18n.t(ui.common.notFound),

@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier Registration | Yaquoti Workflow Use Case</title>
+<meta name="description" content="How Yaquoti Workflow qualifies suppliers: self-registration on category-specific forms, company checks with the business registry, risk-based parallel reviews, and creation in the ERP.">
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --surface-2: #f1f3f9;
+    --ink: #0f172a;
+    --muted: #4b5563;
+    --line: #e3e6ef;
+    --connector: #b9c0d4;
+    --primary: #4f46e5;
+    --primary-ink: #ffffff;
+    --primary-soft: #eef0ff;
+    --approval: #4f46e5;   --approval-bg: #eef0ff;
+    --automation: #b45309; --automation-bg: #fff4dc;
+    --integration: #0f766e;--integration-bg: #d9f7f1;
+    --notify: #be185d;     --notify-bg: #fde7f1;
+    --no: #b91c1c;
+    --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 6px 20px rgba(15, 23, 42, .06);
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b0f1a; --surface: #131a2a; --surface-2: #182036; --ink: #e8ebf4; --muted: #a3acc2; --line: #263049;
+      --connector: #3a4563;
+      --primary: #8b8cf8; --primary-ink: #0b0f1a; --primary-soft: #1e2347;
+      --approval: #a5a6fb; --approval-bg: #23285a;
+      --automation: #fbbf5a; --automation-bg: #3a2a0e;
+      --integration: #5eead4; --integration-bg: #0f3330;
+      --notify: #f9a8d4; --notify-bg: #3d1730;
+      --no: #fca5a5;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b0f1a; --surface: #131a2a; --surface-2: #182036; --ink: #e8ebf4; --muted: #a3acc2; --line: #263049;
+    --connector: #3a4563;
+    --primary: #8b8cf8; --primary-ink: #0b0f1a; --primary-soft: #1e2347;
+    --approval: #a5a6fb; --approval-bg: #23285a;
+    --automation: #fbbf5a; --automation-bg: #3a2a0e;
+    --integration: #5eead4; --integration-bg: #0f3330;
+    --notify: #f9a8d4; --notify-bg: #3d1730;
+    --no: #fca5a5;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  section { padding: 56px 0; }
+  h1, h2, h3 { line-height: 1.2; margin: 0; letter-spacing: -0.01em; }
+  h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+  p { margin: 0; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .08em; color: var(--primary);
+  }
+  .section-head { max-width: 720px; margin-bottom: 28px; }
+  .section-head h2 { margin-top: 8px; }
+  .section-head p { color: var(--muted); margin-top: 10px; }
+  .flush-top { padding-top: 0; }
+
+  /* Hero */
+  .hero {
+    padding: 72px 0 56px;
+    background:
+      radial-gradient(900px 400px at 85% -10%, var(--primary-soft), transparent 70%),
+      radial-gradient(600px 300px at -10% 110%, var(--integration-bg), transparent 70%);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 14px 0 16px; max-width: 820px; }
+  .hero .lead { font-size: 1.15rem; color: var(--muted); max-width: 720px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .chip {
+    font-size: .85rem; font-weight: 500; padding: 6px 12px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--line); color: var(--ink);
+  }
+
+  /* Challenge / objective */
+  .two-col { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: stretch; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 28px;
+  }
+  .card h3 { font-size: 1.15rem; margin-bottom: 14px; }
+  .pain-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .pain-list li { display: flex; gap: 12px; color: var(--muted); }
+  .pain-list li::before {
+    content: ""; flex: 0 0 8px; height: 8px; margin-top: 9px; border-radius: 50%; background: var(--no);
+  }
+  .objective { background: var(--primary); color: var(--primary-ink); border: 0; }
+  .objective h3 { color: inherit; }
+  .objective p { opacity: .92; }
+  .objective p + p { margin-top: 12px; }
+
+  /* Flow */
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 28px; font-size: .9rem; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .legend i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+
+  ol.flow { list-style: none; margin: 0 auto; padding: 0; max-width: 560px; }
+  .step {
+    position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 16px 12px; box-shadow: var(--shadow);
+  }
+  .step + .step { margin-top: 30px; }
+  .step + .step::before, .vline::before {
+    content: ""; position: absolute; left: 50%; width: 2px; background: var(--connector); transform: translateX(-50%);
+  }
+  .step + .step::before { top: -30px; height: 22px; }
+  .step + .step::after, .vline::after {
+    content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+    border: 6px solid transparent; border-top-color: var(--connector); border-bottom: 0;
+  }
+  .step + .step::after { top: -10px; }
+  .step-title { font-weight: 600; font-size: .98rem; display: flex; gap: 8px; }
+  .step-title b { flex: none; color: var(--muted); font-weight: 600; font-size: .8rem; min-width: 1.4em; padding-top: 2px; }
+  .step-text { color: var(--muted); font-size: .88rem; margin-top: 4px; padding-left: calc(1.4em + 8px); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .step .tags { padding-left: calc(1.4em + 8px); }
+  .tag { font-size: .72rem; font-weight: 600; padding: 3px 8px; border-radius: 6px; letter-spacing: .01em; }
+  .t-approval { color: var(--approval); background: var(--approval-bg); }
+  .t-automation { color: var(--automation); background: var(--automation-bg); }
+  .t-integration { color: var(--integration); background: var(--integration-bg); }
+  .t-notify { color: var(--notify); background: var(--notify-bg); }
+  .step.join { border: 2px dashed var(--automation); }
+  /* Fixed colours: the dark-mode --primary is too light to carry white text. */
+  .step.finale { border: 0; color: #ffffff; background: linear-gradient(120deg, #4f46e5, #0f766e); }
+  .step.finale .step-title b, .step.finale .step-text { color: inherit; opacity: .92; }
+  .step.finale .tag { background: rgba(255,255,255,.18); color: inherit; }
+
+  .vline { position: relative; height: 30px; }
+  .vline::before { top: 0; height: 22px; }
+  .vline::after { top: 20px; }
+
+  /* Fan-out / fan-in */
+  .fan { display: block; width: 100%; height: 56px; }
+  .fan path { fill: none; stroke: var(--connector); stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .fan-mobile { display: none; }
+
+  .parallel {
+    border: 2px solid var(--primary); border-radius: 18px; padding: 20px;
+    background: linear-gradient(180deg, var(--primary-soft), transparent 140px), var(--surface-2);
+  }
+  .parallel-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-bottom: 18px;
+  }
+  .parallel-head h3 { font-size: 1.05rem; display: flex; align-items: center; gap: 10px; }
+  .parallel-head .count {
+    background: var(--primary); color: var(--primary-ink); border-radius: 999px; font-size: .8rem; font-weight: 700;
+    padding: 3px 10px; white-space: nowrap;
+  }
+  .parallel-head p { color: var(--muted); font-size: .88rem; max-width: 520px; }
+  .tracks { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .track {
+    flex: 0 1 calc(25% - 11px); min-width: 0;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px;
+    box-shadow: var(--shadow); display: flex; flex-direction: column;
+  }
+  .track-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .track-head .icon {
+    width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; flex: none;
+    background: var(--primary-soft); color: var(--primary);
+  }
+  .track-head h4 { margin: 0; font-size: .95rem; line-height: 1.25; }
+  .track-head small { display: block; color: var(--muted); font-size: .75rem; font-weight: 500; }
+  .track p { color: var(--muted); font-size: .86rem; }
+  .track .tags { margin-top: auto; padding-top: 12px; }
+  .more {
+    margin-top: 16px; text-align: center; font-size: .88rem; color: var(--muted);
+    border-top: 1px dashed var(--line); padding-top: 14px;
+  }
+  .more strong { color: var(--ink); }
+
+  /* Features */
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .feature { padding: 22px; }
+  .feature .tag { display: inline-block; margin-bottom: 12px; }
+  .feature h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .feature p { color: var(--muted); font-size: .93rem; }
+  .feature .ref { display: block; margin-top: 10px; font-size: .8rem; color: var(--muted); font-weight: 600; }
+
+  /* Impact */
+  .impact { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface);
+    border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .impact th, .impact td { text-align: left; padding: 14px 18px; vertical-align: top; border-bottom: 1px solid var(--line); }
+  .impact tr:last-child td { border-bottom: 0; }
+  .impact thead th { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--surface-2); }
+  .impact thead th:last-child { color: var(--primary); }
+  .impact td:first-child { font-weight: 600; width: 22%; }
+  .impact td:nth-child(2) { color: var(--muted); }
+  .impact td:last-child { font-weight: 500; }
+
+  /* Who benefits */
+  .people { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .person { padding: 22px; }
+  .person .icon {
+    width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+    background: var(--primary-soft); color: var(--primary); margin-bottom: 14px;
+  }
+  .person h3 { font-size: 1rem; margin-bottom: 6px; }
+  .person p { color: var(--muted); font-size: .92rem; }
+
+  /* CTA */
+  .cta { text-align: center; padding: 64px 0 72px; }
+  .cta h2 { margin-bottom: 10px; }
+  .cta p { color: var(--muted); max-width: 620px; margin: 0 auto 24px; }
+  .btn {
+    display: inline-block; background: var(--primary); color: var(--primary-ink); text-decoration: none;
+    font-weight: 600; padding: 12px 22px; border-radius: 10px;
+  }
+  .btn:hover { filter: brightness(1.08); }
+
+  @media (max-width: 960px) {
+    .track { flex-basis: calc(50% - 7px); }
+    .features { grid-template-columns: repeat(2, 1fr); }
+    .people { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    section { padding: 40px 0; }
+    .hero { padding: 48px 0 40px; }
+    .two-col, .features, .people { grid-template-columns: 1fr; }
+    .fan { display: none; }
+    .fan-mobile { display: block; }
+    .parallel { padding: 16px; }
+    .impact thead { display: none; }
+    .impact, .impact tbody, .impact tr, .impact td { display: block; width: 100%; }
+    .impact tr { border-bottom: 1px solid var(--line); padding: 14px 16px; }
+    .impact tr:last-child { border-bottom: 0; }
+    .impact td { border: 0; padding: 2px 0; }
+    .impact td:first-child { width: 100%; margin-bottom: 4px; }
+    .impact td:nth-child(2)::before { content: "Before: "; font-weight: 600; }
+    .impact td:last-child::before { content: "With Yaquoti Workflow: "; font-weight: 600; color: var(--primary); }
+  }
+  @media (max-width: 560px) {
+    .track { flex-basis: 100%; }
+  }
+
+  /* Internal mobility additions */
+  :root { --no-bg: #fdeaea; --yes: #15803d; --yes-bg: #e3f6e9; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --no-bg: #3b1616; --yes: #86efac; --yes-bg: #12301d; }
+  }
+  :root[data-theme="dark"] { --no-bg: #3b1616; --yes: #86efac; --yes-bg: #12301d; }
+
+  .entries { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  .entry { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .entry ol.flow { max-width: none; }
+  .entry-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .entry-badge {
+    width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; flex: none;
+    background: var(--primary); color: var(--primary-ink); font-weight: 700; font-size: .9rem;
+  }
+  .entry-head h3 { font-size: 1rem; }
+  .entry-head small { display: block; color: var(--muted); font-size: .8rem; font-weight: 500; }
+  .merge-label {
+    text-align: center; font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--muted); margin: -4px 0 6px;
+  }
+
+  .step.decision { border: 2px dashed var(--automation); }
+  .outcomes { display: grid; gap: 8px; margin-top: 12px; padding-left: calc(1.4em + 8px); }
+  .outcome { display: flex; gap: 8px; align-items: flex-start; font-size: .85rem; border-radius: 8px; padding: 8px 10px; }
+  .outcome strong { flex: none; }
+  .outcome.no { background: var(--no-bg); color: var(--no); }
+  .outcome.yes { background: var(--yes-bg); color: var(--yes); }
+  .outcome.alt { background: var(--approval-bg); color: var(--approval); }
+
+  .tracks.three .track { flex-basis: calc(33.333% - 10px); }
+  @media (max-width: 960px) { .tracks.three .track { flex-basis: calc(50% - 7px); } }
+  @media (max-width: 720px) { .entries { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .tracks.three .track { flex-basis: 100%; } }
+
+  /* Healthcare additions */
+  ol.flow.wide { max-width: 660px; }
+  .vline:not(.fan-mobile) { margin: 0 auto; }
+
+  .watch {
+    border: 2px solid var(--integration); border-radius: 18px; padding: 20px;
+    background: linear-gradient(180deg, var(--integration-bg), transparent 140px), var(--surface-2);
+  }
+  .watch .watch-count { background: var(--integration); }
+  .milestones {
+    list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    counter-reset: none;
+  }
+  .milestone {
+    position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column;
+  }
+  .milestone + .milestone::before {
+    content: ""; position: absolute; left: -14px; top: 26px; width: 14px; height: 2px; background: var(--connector);
+  }
+  .milestone .when {
+    align-self: flex-start; font-size: .78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+    background: var(--integration-bg); color: var(--integration); margin-bottom: 10px;
+  }
+  .milestone.alert .when { background: var(--no-bg); color: var(--no); }
+  .milestone h4 { margin: 0 0 6px; font-size: .98rem; }
+  .milestone p { color: var(--muted); font-size: .88rem; }
+  .milestone .tags { margin-top: auto; padding-top: 12px; }
+
+  @media (max-width: 720px) {
+    .milestones { grid-template-columns: 1fr; }
+    .milestone + .milestone::before { left: 50%; top: -14px; width: 2px; height: 14px; }
+  }
+
+  /* Supply chain additions */
+  .phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
+  .phase { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .phase ol.flow { max-width: none; }
+  .phase-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .phase-num {
+    width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; flex: none;
+    background: var(--primary); color: var(--primary-ink); font-weight: 700; font-size: .9rem;
+  }
+  .phase-head h3 { font-size: 1rem; }
+  .phase-head small { display: block; color: var(--muted); font-size: .8rem; font-weight: 500; }
+  .phase-arrow { display: none; }
+
+  .only {
+    display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase;
+    color: var(--automation); background: var(--automation-bg); border-radius: 6px; padding: 2px 7px; margin-bottom: 8px;
+  }
+  .track.conditional { border-style: dashed; border-color: var(--automation); }
+
+  @media (max-width: 960px) { .phases { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Use case &middot; Supply Chain</span>
+    <h1>Supplier registration: qualified before the first order</h1>
+    <p class="lead">Suppliers register themselves on the Yaquoti Workflow portal, using a form made for their category. Their company details are verified with the business registry, the right teams qualify them in parallel, and accepted suppliers are ready to receive orders, with no email or spreadsheets involved.</p>
+    <div class="chips" aria-label="Features in this use case">
+      <span class="chip">Supplier self-registration</span>
+      <span class="chip">Category-specific forms</span>
+      <span class="chip">Business registry integration</span>
+      <span class="chip">Category admin teams</span>
+      <span class="chip">Conditional parallel reviews</span>
+      <span class="chip">ERP integration</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap two-col">
+      <div class="card">
+        <h3>The challenge</h3>
+        <ul class="pain-list">
+          <li>Suppliers send company documents by email, in different formats and with gaps.</li>
+          <li>Procurement checks registration and tax numbers by hand.</li>
+          <li>Finance and compliance reviews happen on the side, if they happen at all.</li>
+          <li>An unqualified supplier can still slip into a purchase.</li>
+          <li>Supplier details are typed into the ERP again, with errors in bank details.</li>
+        </ul>
+      </div>
+      <div class="card objective">
+        <h3>The objective</h3>
+        <p>Build a supplier base that is verified, qualified and ready to trade, without procurement chasing documents.</p>
+        <p>Suppliers do the data entry themselves. Checks run automatically, and every category is reviewed by the people who know it best.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="flush-top">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>The supplier registration flow in Yaquoti Workflow</h2>
+        <p>From self-registration to a qualified supplier in the ERP. Each step shows the capability doing the work.</p>
+      </div>
+
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:var(--approval)"></i>Approval &amp; routing</span>
+        <span><i style="background:var(--automation)"></i>Automation</span>
+        <span><i style="background:var(--integration)"></i>Integration</span>
+        <span><i style="background:var(--notify)"></i>Notification</span>
+      </div>
+
+      <ol class="flow wide">
+        <li class="step">
+          <div class="step-title"><b>01</b>The supplier registers on the portal</div>
+          <p class="step-text">They choose their category, such as IT hardware, construction or catering. No invitation and no email is needed.</p>
+          <div class="tags"><span class="tag t-approval">Supplier self-registration</span></div>
+        </li>
+        <li class="step">
+          <div class="step-title"><b>02</b>They complete their category's own form</div>
+          <p class="step-text">Each category asks for what matters to it: licences, certifications, insurance, references and bank details, with the documents attached.</p>
+          <div class="tags"><span class="tag t-approval">Category-specific form</span></div>
+        </li>
+        <li class="step decision">
+          <div class="step-title"><b>03</b>Is the company genuine?</div>
+          <p class="step-text">The commercial registration and tax number are verified with the national business registry.</p>
+          <div class="outcomes">
+            <div class="outcome no"><strong>No</strong><span>Declined automatically, and the supplier is told why.</span></div>
+            <div class="outcome yes"><strong>Yes</strong><span>Goes on to qualification.</span></div>
+          </div>
+          <div class="tags"><span class="tag t-integration">Registry integration</span><span class="tag t-automation">Automation rules</span><span class="tag t-notify">Email</span></div>
+        </li>
+      </ol>
+
+      <div class="vline fan-mobile" aria-hidden="true"></div>
+      <svg class="fan" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M50 0 V14 M16.7 30 V44 M50 30 V44 M83.3 30 V44 M50 14 C50 24 16.7 20 16.7 30 M50 14 C50 24 83.3 20 83.3 30"/>
+      </svg>
+
+      <div class="parallel">
+        <div class="parallel-head">
+          <h3><span class="count">Qualification</span>The right reviewers, at the same time</h3>
+          <p>The category's own team always reviews. For higher-risk categories, Finance and Compliance are added automatically and review in parallel.</p>
+        </div>
+        <div class="tracks three">
+          <div class="track">
+            <div class="track-head">
+              <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+              <h4>Category team<small>Always</small></h4>
+            </div>
+            <p>The category's admin team checks the capabilities, certifications and references, and accepts or rejects the supplier.</p>
+            <div class="tags"><span class="tag t-approval">Category admin group</span></div>
+          </div>
+          <div class="track conditional">
+            <span class="only">Higher-risk categories</span>
+            <div class="track-head">
+              <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></span>
+              <h4>Finance<small>Bank details</small></h4>
+            </div>
+            <p>The bank account is confirmed against the company's name before any payment can ever reach it.</p>
+            <div class="tags"><span class="tag t-automation">Conditional routing</span></div>
+          </div>
+          <div class="track conditional">
+            <span class="only">Higher-risk categories</span>
+            <div class="track-head">
+              <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              <h4>Compliance<small>Risk</small></h4>
+            </div>
+            <p>Sanctions, conflicts of interest and insurance cover reviewed.</p>
+            <div class="tags"><span class="tag t-automation">Conditional routing</span></div>
+          </div>
+        </div>
+      </div>
+
+      <svg class="fan" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M16.7 0 V14 M50 0 V14 M83.3 0 V14 M16.7 14 C16.7 24 50 20 50 30 M83.3 14 C83.3 24 50 20 50 30 M50 30 V44"/>
+      </svg>
+      <div class="vline fan-mobile" aria-hidden="true"></div>
+
+      <ol class="flow wide">
+        <li class="step">
+          <div class="step-title"><b>04</b>Accepted: the supplier gets portal access</div>
+          <p class="step-text">The supplier is notified and can sign in. They join their category's supplier group automatically.</p>
+          <div class="tags"><span class="tag t-approval">Supplier groups by category</span><span class="tag t-notify">Email</span></div>
+        </li>
+        <li class="step">
+          <div class="step-title"><b>05</b>Created in the ERP's supplier master</div>
+          <p class="step-text">The supplier's company and bank details go to the ERP exactly as they were verified. Nobody types them in again.</p>
+          <div class="tags"><span class="tag t-integration">ERP integration</span></div>
+        </li>
+        <li class="step finale">
+          <div class="step-title"><b>06</b>Ready to receive orders</div>
+          <p class="step-text">Purchase orders in the category can now go to the supplier, who confirms them in the portal.</p>
+          <div class="tags"><span class="tag">Supplier portal</span></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="flush-top">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Features in action</span>
+        <h2>What makes it work</h2>
+      </div>
+      <div class="features">
+        <div class="card feature">
+          <span class="tag t-approval">Supplier portal</span>
+          <h3>Suppliers do the data entry</h3>
+          <p>Suppliers register and submit their documents themselves, so procurement no longer collects files by email.</p>
+          <span class="ref">Step 01</span>
+        </div>
+        <div class="card feature">
+          <span class="tag t-approval">Vendor categories</span>
+          <h3>A form for every category</h3>
+          <p>Each category has its own registration form and its own admin team, so a caterer and a contractor are asked the right questions.</p>
+          <span class="ref">Steps 02 and qualification</span>
+        </div>
+        <div class="card feature">
+          <span class="tag t-integration">Integration</span>
+          <h3>Verified at the registry</h3>
+          <p>The commercial registration and tax number are checked with the business registry, and a fake company is stopped automatically.</p>
+          <span class="ref">Step 03</span>
+        </div>
+        <div class="card feature">
+          <span class="tag t-automation">Automation</span>
+          <h3>More checks only where the risk is</h3>
+          <p>Conditional routing adds Finance and Compliance for higher-risk categories, and they review in parallel with the category team.</p>
+          <span class="ref">Qualification</span>
+        </div>
+        <div class="card feature">
+          <span class="tag t-approval">Groups</span>
+          <h3>Grouped and ready to trade</h3>
+          <p>Accepted suppliers join their category's group automatically, so steps and orders can go to the right suppliers.</p>
+          <span class="ref">Steps 04 and 06</span>
+        </div>
+        <div class="card feature">
+          <span class="tag t-integration">Integration</span>
+          <h3>One supplier master</h3>
+          <p>The verified details are created in the ERP by integration, so the bank details that were checked are the ones that get paid.</p>
+          <span class="ref">Step 05</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="flush-top">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The impact</span>
+        <h2>Before and after</h2>
+      </div>
+      <table class="impact">
+        <thead>
+          <tr><th scope="col">Area</th><th scope="col">Before</th><th scope="col">With Yaquoti Workflow</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Registration</td><td>Documents arrive by email, incomplete.</td><td>Suppliers register themselves on a form made for their category.</td></tr>
+          <tr><td>Company checks</td><td>Registration and tax numbers checked by hand.</td><td>Verified automatically with the business registry.</td></tr>
+          <tr><td>Reviews</td><td>Finance and compliance consulted on the side.</td><td>Added automatically where the risk calls for it, in parallel.</td></tr>
+          <tr><td>Supplier master</td><td>Details re-typed into the ERP.</td><td>Created in the ERP exactly as verified.</td></tr>
+          <tr><td>Control</td><td>Unqualified suppliers can still be used.</td><td>Only accepted suppliers in the category can receive orders.</td></tr>
+          <tr><td>Audit</td><td>Approvals scattered across inboxes.</td><td>A full record of every check and decision for each supplier.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="flush-top">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Who benefits</span>
+        <h2>Better for everyone in the process</h2>
+      </div>
+      <div class="people">
+        <div class="card person">
+          <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></div>
+          <h3>Suppliers</h3>
+          <p>A clear way in, a form that asks only what's relevant, and a quick answer.</p>
+        </div>
+        <div class="card person">
+          <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h10M10 18h4"/></svg></div>
+          <h3>Procurement</h3>
+          <p>No document chasing. They review complete, verified registrations only.</p>
+        </div>
+        <div class="card person">
+          <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+          <h3>Finance</h3>
+          <p>Bank details confirmed before the first payment, and a clean supplier master.</p>
+        </div>
+        <div class="card person">
+          <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>Compliance</h3>
+          <p>Risk reviewed where it matters, with an audit trail for every supplier.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>See supplier registration in Yaquoti Workflow</h2>
+      <p>Every organization qualifies suppliers differently. We'll show you this flow built around your own categories, checks and systems.</p>
+      <a class="btn" href="#contact">Request a demo</a>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>

@@ -13,11 +13,11 @@ export const integrationPage: ServiceIntegration = {
   ),
   action: both('Tell us the problem'),
   kit: {
-    label: both('Compare the same work with human interaction and connected'),
-    from: both('Your first system'),
-    to: both('Your second system'),
+    label: both('Compare the same work with human interaction and integrated'),
+    from: both('HR system'),
+    to: both('Finance system'),
     byHand: both('Human interaction'),
-    connected: both('Connected'),
+    connected: both('Integrated'),
     manual: list(
       'Export the list',
       'Match it in a spreadsheet',

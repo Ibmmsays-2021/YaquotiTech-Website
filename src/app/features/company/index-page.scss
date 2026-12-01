@@ -1,0 +1,20 @@
+// The pages of all products and all services.
+.section.panels,
+.section.band,
+.section.top {
+  padding-block-start: clamp(40px, 5vw, 72px);
+}
+
+.section.band,
+.section.top {
+  padding-block-start: var(--section-y);
+}
+
+.band {
+  border-block: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.after {
+  padding-block-start: var(--section-y);
+}

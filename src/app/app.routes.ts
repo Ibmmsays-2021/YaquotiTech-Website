@@ -10,6 +10,11 @@ const home = () => import('./features/company/home-page').then((m) => m.HomePage
 const products = () => import('./features/company/products-page').then((m) => m.ProductsPage);
 const productOverview = () =>
   import('./features/company/product-overview-page').then((m) => m.ProductOverviewPage);
+// Products with one page: they load without the documentation of the others.
+const requestHub = () =>
+  import('./features/company/request-hub-page').then((m) => m.RequestHubPage);
+const migrationTool = () =>
+  import('./features/company/migration-page').then((m) => m.MigrationPage);
 const services = () => import('./features/company/services-page').then((m) => m.ServicesPage);
 const service = () => import('./features/company/service-page').then((m) => m.ServicePage);
 const about = () => import('./features/company/about-page').then((m) => m.AboutPage);
@@ -25,7 +30,10 @@ const useLang =
 
 /** Only known products get a product site; content is loaded lazily so it stays out of the main bundle. */
 const knownProduct: CanMatchFn = (_route, segments) =>
-  import('./content/products/catalog').then((m) => !!m.productMetaById(segments[1]?.path ?? ''));
+  import('./content/products/catalog').then((m) => {
+    const meta = m.productMetaById(segments[1]?.path ?? '');
+    return !!meta && !meta.onePage;
+  });
 
 /**
  * Old URLs from the previous site → new URLs. Prerendered as redirect pages; the same list is
@@ -33,10 +41,12 @@ const knownProduct: CanMatchFn = (_route, segments) =>
  */
 function legacyRedirects(lang: Lang): Routes {
   const to = (path: string) => `/${lang}/${path}`;
+  const hub = to('products/request-hub');
+  const migration = to('products/migration-tools');
   return [
     { path: 'solutions', pathMatch: 'full', redirectTo: to('products') },
     { path: 'solutions/workflow', pathMatch: 'full', redirectTo: to('products/workflow') },
-    { path: 'solutions/sdb', pathMatch: 'full', redirectTo: to('products/custom-portal-sdb') },
+    { path: 'solutions/sdb', pathMatch: 'full', redirectTo: hub },
     { path: 'docs', pathMatch: 'full', redirectTo: to('products') },
     { path: 'docs/workflow', pathMatch: 'full', redirectTo: to('systems/workflow/docs') },
     {
@@ -44,11 +54,11 @@ function legacyRedirects(lang: Lang): Routes {
       pathMatch: 'full',
       redirectTo: `/${lang}/systems/workflow/docs/:moduleId`,
     },
-    { path: 'docs/sdb', pathMatch: 'full', redirectTo: to('systems/custom-portal-sdb/docs') },
+    { path: 'docs/sdb', pathMatch: 'full', redirectTo: hub },
     {
       path: 'docs/sdb/:moduleId',
       pathMatch: 'full',
-      redirectTo: `/${lang}/systems/custom-portal-sdb/docs/:moduleId`,
+      redirectTo: hub,
     },
     {
       path: 'systems/workflow/demo',
@@ -58,14 +68,24 @@ function legacyRedirects(lang: Lang): Routes {
     {
       path: 'systems/sdb/demo',
       pathMatch: 'full',
-      redirectTo: to('contact?topic=custom-portal-sdb&intent=demo'),
+      redirectTo: to('contact?topic=request-hub&intent=demo'),
     },
-    { path: 'systems/sdb', pathMatch: 'full', redirectTo: to('systems/custom-portal-sdb') },
+    { path: 'systems/sdb', pathMatch: 'full', redirectTo: hub },
     {
       path: 'systems/sdb/:page',
       pathMatch: 'full',
-      redirectTo: `/${lang}/systems/custom-portal-sdb/:page`,
+      redirectTo: hub,
     },
+    // The product that the request hub replaced.
+    { path: 'products/custom-portal-sdb', pathMatch: 'full', redirectTo: hub },
+    { path: 'systems/custom-portal-sdb', pathMatch: 'full', redirectTo: hub },
+    { path: 'systems/custom-portal-sdb/:page', pathMatch: 'full', redirectTo: hub },
+    { path: 'systems/custom-portal-sdb/:page/:id', pathMatch: 'full', redirectTo: hub },
+    { path: 'systems/request-hub', pathMatch: 'full', redirectTo: hub },
+    // Off until its pages have real content.
+    { path: 'systems/migration-tools', pathMatch: 'full', redirectTo: migration },
+    { path: 'systems/migration-tools/:page', pathMatch: 'full', redirectTo: migration },
+    { path: 'systems/migration-tools/:page/:id', pathMatch: 'full', redirectTo: migration },
   ];
 }
 
@@ -142,6 +162,8 @@ function langTree(lang: Lang): Route {
         children: [
           { path: '', loadComponent: home },
           { path: 'products', loadComponent: products },
+          { path: 'products/request-hub', loadComponent: requestHub },
+          { path: 'products/migration-tools', loadComponent: migrationTool },
           { path: 'products/:productId', loadComponent: productOverview },
           { path: 'services', loadComponent: services },
           { path: 'services/:serviceId', loadComponent: service },

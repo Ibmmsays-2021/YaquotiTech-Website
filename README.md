@@ -62,7 +62,7 @@ The dialog then POSTs JSON there and shows "Thanks — we'll reply within 1 busi
 
 ## Routes
 
-| Company site | Product site (per product: `workflow`, `custom-portal-sdb`, `migration-tools`) |
+| Company site | Product site (`workflow`; `request-hub` and `migration-tools` have one page each, on the company site) |
 |---|---|
 | `/:lang` home | `/:lang/systems/:productId` home |
 | `/:lang/products` | `…/docs` · `…/docs/:moduleId` |
@@ -70,7 +70,7 @@ The dialog then POSTs JSON there and shows "Thanks — we'll reply within 1 busi
 | `/:lang/services` · `/:lang/services/:serviceId` | `…/pricing` · `…/apis` · `…/release-notes` |
 | `/:lang/about` · `/:lang/contact` (opens the dialog; accepts `?topic=&intent=`) | |
 
-`/` sends visitors to `/en` or `/ar` (saved choice, then browser language). Old URLs redirect: `/solutions/*` → `/products/*`, `/docs/<product>/*` → `/systems/<product>/docs/*`, `/solutions/sdb`, `/docs/sdb/*` and `/systems/sdb/*` → Custom Portal SDB (`custom-portal-sdb`), `/systems/*/demo` → `/contact?intent=demo`.
+`/` sends visitors to `/en` or `/ar` (saved choice, then browser language). Old URLs redirect: `/solutions/*` → `/products/*`, `/docs/<product>/*` → `/systems/<product>/docs/*`, `/solutions/sdb`, `/docs/sdb/*` and `/systems/sdb/*` → the request hub (`/products/request-hub`), `/systems/*/demo` → `/contact?intent=demo`.
 
 ## Design and quality notes
 
@@ -93,14 +93,11 @@ Search the code for `TODO` to find each one.
 | What | Where |
 |---|---|
 | Production domain | `src/app/core/config.ts` |
-| Home lead still says "Two products — Workflow and SDB" | `src/app/content/company.ts` (`home.lead`) |
-| About story calls SDB "our second solution" | `src/app/content/company.ts` (`about.story`) |
-| **Custom Portal SDB**: tagline, summary, capabilities, 7 docs modules, use cases, upcoming (ported from the old site's placeholder SDB text) | `src/app/content/products/custom-portal-sdb/meta.ts`, `product.ts` |
 | **Migration Tools**: all copy (tagline, summary, capabilities, use cases, upcoming) and its documentation modules | `src/app/content/products/migration-tools/meta.ts`, `product.ts` |
 | "Who it's for" for all three products | `src/app/content/placeholders.ts` → `audiencePlaceholder` (or a per-product `audience`) |
 | Pricing tiers, prices, comparison rows, pricing FAQ (all three products) | `src/app/content/products/*/pricing.ts`, `placeholders.ts` |
 | API reference: base URL, auth, endpoints, payloads (all three) | `src/app/content/products/*/api.ts` |
 | Release notes: versions, dates, notes (all three) | `src/app/content/products/*/releases.ts` |
 | Product screenshots (overview + product home use a framed placeholder) | `src/app/shared/ui/screenshot-placeholder.ts` |
-| Arabic product names to confirm: "ياقوتي Workflow", "البوابة المخصصة SDB", "أدوات الترحيل" | `meta.ts` of each product |
-| Logos for Custom Portal SDB and Migration Tools; SVG versions of all logos | `src/assets/logos/README.md` |
+| Arabic product names to confirm: "ياقوتي Workflow", "أدوات الترحيل" | `meta.ts` of each product |
+| Logos for Centralized Request Hub and SDP Migration Tool; SVG versions of all logos | `src/assets/logos/README.md` |

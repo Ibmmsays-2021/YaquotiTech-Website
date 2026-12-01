@@ -67,7 +67,7 @@ export class ContactDialogService {
         autoFocus: finePointer ? '#git-name' : 'dialog',
         restoreFocus: false,
         // A fixed width keeps CDK centring the panel; small screens get a full-screen sheet (base.scss).
-        width: '600px',
+        width: '1000px',
         maxWidth: 'calc(100vw - 32px)',
       });
       this.isOpen = true;

@@ -10,6 +10,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { flowPage } from './use-case-flow.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = join(root, 'docs-src', 'workflow', 'use-cases');
@@ -25,6 +26,12 @@ const PAGES = [
   ['campaign-brochure', 'marketing'],
   ['new-lead', 'sales'],
   ['quote-follow-up', 'sales'],
+  ['passport', 'government'],
+  ['business-licence', 'government'],
+  ['pre-authorization', 'healthcare'],
+  ['credentialing', 'healthcare'],
+  ['procure-to-pay', 'supply'],
+  ['supplier-registration', 'supply'],
 ];
 
 /** The help article behind a step's feature label. The words of the label stay as they are. */
@@ -63,7 +70,17 @@ const one = (html, re, what) => {
   return m[1];
 };
 
-const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', ldquo: '“', rdquo: '”', middot: '·' };
+const ENTITIES = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  ldquo: '“',
+  rdquo: '”',
+  lsquo: '‘',
+  rsquo: '’',
+  middot: '·',
+};
 const text = (html) =>
   html
     .replace(/<br\s*\/?>/g, '\n')
@@ -112,13 +129,38 @@ function restyle(html) {
 const pages = PAGES.map(([id, category]) => {
   const doc = readFileSync(join(src, `${id}.html`), 'utf8').replace(/\r\n/g, '\n');
   const body = doc.slice(doc.indexOf('<body')).replace(/<(script|style)[\s\S]*?<\/\1>/g, '');
+  const title = text(one(doc, /<title>([\s\S]*?)<\/title>/, `${id}: title`)).split(/ [·|] /)[0];
+  const cta = one(body, /<section class="cta"[^>]*>([\s\S]*?)<\/section>/, `${id}: cta`);
+  const callToAction = {
+    title: text(one(cta, /<h2>([\s\S]*?)<\/h2>/, `${id}: cta title`)),
+    desc: text(one(cta, /<p>([\s\S]*?)<\/p>/, `${id}: cta text`)),
+  };
+  if (body.includes('class="step-title"')) {
+    const flow = flowPage(id, body);
+    const lead = text(flow.lead);
+    return {
+      id,
+      category,
+      title,
+      // Two sentences, as these leads start with a short one.
+      desc: lead
+        .split(/(?<=\.)\s/)
+        .slice(0, 2)
+        .join(' '),
+      kicker: text(flow.kicker),
+      heading: text(one(body, /<h1>([\s\S]*?)<\/h1>/, `${id}: heading`)),
+      lead,
+      stages: flow.stages.map(text),
+      extra: flow.extra,
+      html: flow.html,
+      cta: callToAction,
+    };
+  }
   const hero = one(body, /<header class="hero">([\s\S]*?)<\/header>/, `${id}: hero`);
   const inner = one(hero, /<div class="wrap">([\s\S]*)<\/div>\s*$/, `${id}: hero content`);
   const leadEnd = /<p class="intro">[\s\S]*?<\/p>/.exec(inner);
-  const cta = one(body, /<section class="cta"[^>]*>([\s\S]*?)<\/section>/, `${id}: cta`);
   const start = body.indexOf('</header>', body.indexOf('<header class="hero">')) + 9;
   const html = restyle(body.slice(start, body.indexOf('<section class="cta"')));
-  const title = text(one(doc, /<title>([\s\S]*?)<\/title>/, `${id}: title`)).split(/ [·|] /)[0];
   const lead = text(leadEnd[0]);
   const footer = /<footer>([\s\S]*?)<\/footer>/.exec(body);
   return {
@@ -137,11 +179,7 @@ const pages = PAGES.map(([id, category]) => {
     /** The tracker of the example request. */
     extra: restyle(inner.slice(leadEnd.index + leadEnd[0].length)),
     html,
-    cta: {
-      title: text(one(cta, /<h2>([\s\S]*?)<\/h2>/, `${id}: cta title`)),
-      desc: text(one(cta, /<p>([\s\S]*?)<\/p>/, `${id}: cta text`)),
-      action: text(one(cta, /<a class="btn"[^>]*>([\s\S]*?)<\/a>/, `${id}: cta button`)),
-    },
+    cta: callToAction,
     ...(footer && { note: text(footer[1]) }),
   };
 });

@@ -15,7 +15,7 @@ import { ProductPageBase } from './product-page-base';
     <div class="actions">
       @if (product().tryUrl; as url) {
         <a appButton="primary" [href]="url" target="_blank" rel="noopener">{{
-          i18n.t(ui.nav.trySystem)
+          i18n.t(ui.nav.tryLive)
         }}</a>
       }
       <button
@@ -23,7 +23,7 @@ import { ProductPageBase } from './product-page-base';
         appButton="secondary"
         (click)="contact.open({ topic: product().id, intent: 'demo' })"
       >
-        {{ i18n.t(ui.common.requestDemo) }}
+        {{ i18n.t(ui.nav.getInTouch) }}
       </button>
     </div>
 

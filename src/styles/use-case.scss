@@ -79,7 +79,7 @@
 
   .u-stages {
     display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--n, 8), minmax(0, 1fr));
     margin-block-start: 26px;
 
     li {
@@ -94,8 +94,9 @@
       content: '';
       position: absolute;
       inset-block-start: 15px;
-      inset-inline-start: -50%;
-      width: 100%;
+      // From the edge of one dot to the edge of the next (a dot is 32px), never over a number.
+      inset-inline-start: calc(-50% + 22px);
+      width: calc(100% - 44px);
       border-block-start: 2px solid var(--color-primary);
     }
   }
@@ -599,6 +600,148 @@
     }
   }
 
+  // ---------- pages written as a flow (scripts/use-case-flow.mjs) ----------
+  .u-aim {
+    max-width: 48ch;
+    margin-block-start: 14px;
+  }
+
+  .u-before-grid > div > .u-kicker + ul {
+    margin-block-start: 4px;
+  }
+
+  .u-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .u-txt h3 + .u-tags {
+    margin-block-start: 12px;
+  }
+
+  .u-rule-plain > div + div {
+    margin-block-start: 6px;
+  }
+
+  .u-txt .u-kicker {
+    margin-block: 0 6px;
+    font-size: 0.9375rem;
+  }
+
+  .u-list {
+    display: grid;
+    gap: 8px;
+    margin-block-end: 14px;
+
+    li {
+      position: relative;
+      padding-inline-start: 18px;
+    }
+
+    li::before {
+      content: '';
+      position: absolute;
+      inset-block-start: 0.7em;
+      inset-inline-start: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary-400);
+    }
+
+    b {
+      color: var(--text);
+      font-weight: 600;
+    }
+  }
+
+  .u-qlist b {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .u-glance .u-box .u-ref {
+    margin-block-start: 12px;
+    color: var(--primary-300);
+    font-weight: 600;
+  }
+
+  // Before and after, in the ruled lines of "before"
+  .u-impact {
+    padding-block: var(--section-y) calc(var(--section-y) * 0.25);
+
+    table {
+      width: 100%;
+      margin-block-start: 28px;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 16px 24px 16px 0;
+      border-block-end: 1px solid var(--border);
+      color: var(--text-body);
+      font-weight: 400;
+      text-align: start;
+      vertical-align: top;
+    }
+
+    thead th {
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+    }
+
+    tbody th,
+    td:last-child {
+      color: var(--text);
+    }
+
+    tbody th {
+      width: 22%;
+      font-weight: 600;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .u-impact {
+      thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+
+      table,
+      tbody,
+      tr,
+      th,
+      td {
+        display: block;
+        width: auto;
+      }
+
+      tbody th {
+        padding-block: 16px 2px;
+        border: 0;
+      }
+
+      td {
+        padding-block: 4px;
+      }
+
+      td:nth-child(2) {
+        border: 0;
+        color: var(--text-muted);
+      }
+
+      td:last-child {
+        padding-block-end: 16px;
+      }
+    }
+  }
+
   @media (max-width: 1080px) {
     .u-gain-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -609,7 +752,7 @@
       row-gap: 22px;
     }
 
-    .u-stages li:nth-child(5)::before {
+    .u-stages li:nth-child(4n + 1)::before {
       display: none;
     }
 

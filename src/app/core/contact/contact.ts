@@ -37,14 +37,14 @@ export abstract class ContactService {
  */
 export const CONTACT_ENDPOINT = new InjectionToken<string>('CONTACT_ENDPOINT');
 
-/** Default: opens the visitor's email app with subject and body prefilled (the old site's behaviour). */
-@Injectable()
-export class MailtoContactService extends ContactService {
-  private readonly doc = inject(DOCUMENT);
-
-  send(m: ContactMessage): Promise<ContactResult> {
-    const subject = `${m.intentLabel} — ${m.topicLabel}`;
-    const body = [
+/** The message as plain text, for the email app and for copying. */
+export function messageText(m: ContactMessage): {
+  readonly subject: string;
+  readonly body: string;
+} {
+  return {
+    subject: `${m.intentLabel} — ${m.topicLabel}`,
+    body: [
       `Name: ${m.name}`,
       `Email: ${m.email}`,
       `Company: ${m.company || '-'}`,
@@ -54,7 +54,17 @@ export class MailtoContactService extends ContactService {
       `Page: ${m.page}`,
       '',
       m.message,
-    ].join('\n');
+    ].join('\n'),
+  };
+}
+
+/** Default: opens the visitor's email app with subject and body prefilled (the old site's behaviour). */
+@Injectable()
+export class MailtoContactService extends ContactService {
+  private readonly doc = inject(DOCUMENT);
+
+  send(m: ContactMessage): Promise<ContactResult> {
+    const { subject, body } = messageText(m);
     const url = `mailto:${brand.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     const win = this.doc.defaultView;
     if (!win) return Promise.reject(new Error('No window to open the email app from.'));

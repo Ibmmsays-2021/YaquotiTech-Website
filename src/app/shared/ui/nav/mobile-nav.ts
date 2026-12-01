@@ -122,11 +122,11 @@ export interface MobileNavData {
         @if (product) {
           @if (product.tryUrl; as url) {
             <a appButton="secondary" [href]="url" target="_blank" rel="noopener">{{
-              i18n.t(ui.nav.trySystem)
+              i18n.t(ui.nav.tryLive)
             }}</a>
           } @else {
             <button type="button" appButton="secondary" (click)="trySystem()">
-              {{ i18n.t(ui.nav.trySystem) }}
+              {{ i18n.t(ui.nav.tryLive) }}
             </button>
           }
         }

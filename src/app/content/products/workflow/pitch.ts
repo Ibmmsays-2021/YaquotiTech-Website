@@ -6,6 +6,7 @@ import type { ProductPitch } from '../../types';
 const both = (en: string) => ({ en, ar: en });
 
 export const pitch: ProductPitch = {
+  seoTitle: both('Yaquoti Workflow, the no-code workflow builder'),
   seoDescription: both(
     'One no-code workflow builder that fits every field of business, connects to your systems and automates the work. Tell us your process.',
   ),
@@ -16,6 +17,7 @@ export const pitch: ProductPitch = {
   action: both('Get in touch'),
   picture: {
     src: 'assets/screenshots/workflow-dashboard.jpg',
+    webp: [720, 1200, 1800],
     width: 2156,
     height: 1252,
     alt: both(

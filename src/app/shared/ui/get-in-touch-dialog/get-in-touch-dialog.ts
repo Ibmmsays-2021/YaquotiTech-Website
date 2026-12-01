@@ -2,7 +2,12 @@ import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ContactService, type ContactResult } from '../../../core/contact/contact';
+import {
+  ContactService,
+  messageText,
+  type ContactMessage,
+  type ContactResult,
+} from '../../../core/contact/contact';
 import { CONTACT_TOPICS, OTHER_TOPIC, isContactTopic } from '../../../core/contact/contact-topics';
 import {
   ContactDraft,
@@ -41,6 +46,8 @@ export class GetInTouchDialog {
 
   protected readonly state = signal<State>('idle');
   protected readonly submitted = signal(false);
+  protected readonly copied = signal(false);
+  private message: ContactMessage | null = null;
 
   // Typed reactive form (the brief asks for Reactive Forms). A closed dialog keeps its draft,
   // so nothing typed is lost; topic and intent always come from where the dialog was opened.
@@ -93,7 +100,7 @@ export class GetInTouchDialog {
     const topic = this.topics.find((t) => t.id === v.topic);
     this.state.set('sending');
     try {
-      const result = await this.contact.send({
+      this.message = {
         name: v.name.trim(),
         email: v.email.trim(),
         company: v.company.trim(),
@@ -105,10 +112,22 @@ export class GetInTouchDialog {
         message: v.message.trim(),
         lang: this.i18n.lang(),
         page: this.doc.location?.pathname ?? '',
-      });
-      this.state.set(result);
+      };
+      this.state.set(await this.contact.send(this.message));
     } catch {
       this.state.set('error');
+    }
+  }
+
+  /** For visitors whose email app did not open. */
+  protected async copy(): Promise<void> {
+    if (!this.message) return;
+    const { subject, body } = messageText(this.message);
+    try {
+      await this.doc.defaultView?.navigator.clipboard.writeText(`${subject}\n\n${body}`);
+      this.copied.set(true);
+    } catch {
+      // The browser refused; the address beside the button still works.
     }
   }
 

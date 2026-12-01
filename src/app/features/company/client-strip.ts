@@ -50,7 +50,7 @@ import { I18n } from '../../core/i18n';
     .track {
       display: flex;
       width: max-content;
-      animation: clients 128s linear infinite;
+      animation: clients 120s linear infinite;
     }
     .window:hover .track {
       animation-play-state: paused;
@@ -83,7 +83,7 @@ import { I18n } from '../../core/i18n';
         height: calc(var(--show) * 0.95);
       }
       .track {
-        animation-duration: 96s;
+        animation-duration: 92s;
       }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -110,5 +110,5 @@ export class ClientStrip {
   protected readonly i18n = inject(I18n);
   protected readonly clients = clients;
   /** An even number: the first half alone must be wider than the widest screen. */
-  protected readonly copies = [0, 1, 2, 3, 4, 5, 6, 7];
+  protected readonly copies = [0, 1, 2, 3];
 }

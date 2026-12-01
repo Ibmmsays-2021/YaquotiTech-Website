@@ -8,6 +8,10 @@ const list = (...en: readonly string[]) => ({ en, ar: en });
 
 export const customization: Service = {
   id: 'customization',
+  seoTitle: both('ServiceDesk Plus customization and branding'),
+  seoDescription: both(
+    'We turn ManageEngine ServiceDesk Plus, or any other portal, into your own brand: login, colours, fonts, dashboards and print, in Arabic and English.',
+  ),
   icon: 'palette',
   title: both('Customization'),
   summary: both('Your brand on ServiceDesk Plus, or any other portal your people use.'),

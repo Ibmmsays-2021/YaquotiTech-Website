@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { ContactDialogService } from '../../core/contact/contact-dialog';
 import { I18n } from '../../core/i18n';
 import { Seo } from '../../core/seo';
+import { software } from '../../core/structured-data';
 import { home } from '../../content/company';
 import { productById } from '../../content/products';
 import { ui } from '../../content/ui';
@@ -20,7 +21,7 @@ import { NotFoundPage } from './not-found-page';
 import { ProductInside } from './product-inside';
 import { ProductPitchSections } from './product-pitch';
 
-/** Product overview on the company site, with "Go to system →" into the product site. */
+/** Product overview on the company site, with a link into the product site. */
 @Component({
   selector: 'app-product-overview-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -43,6 +44,8 @@ import { ProductPitchSections } from './product-pitch';
   template: `
     @if (product(); as p) {
       <app-hero
+        class="big-name"
+        [icon]="p.pitch ? p.icon : undefined"
         [class.wide-aside]="!!p.pitch"
         [class.dotted]="!!p.pitch"
         [name]="p.pitch ? i18n.t(p.name) : ''"
@@ -70,11 +73,11 @@ import { ProductPitchSections } from './product-pitch';
               {{ i18n.t(pitch.action) }}
             </button>
             <a appButton="secondary" [routerLink]="i18n.link('systems/' + p.id)"
-              >{{ i18n.t(ui.common.goToSystem) }} <app-icon name="arrow" [size]="16"
+              >{{ i18n.t(ui.common.productSite) }} <app-icon name="arrow" [size]="16"
             /></a>
           } @else {
             <a appButton="primary" [routerLink]="i18n.link('systems/' + p.id)"
-              >{{ i18n.t(ui.common.goToSystem) }} <app-icon name="arrow" [size]="16"
+              >{{ i18n.t(ui.common.productSite) }} <app-icon name="arrow" [size]="16"
             /></a>
             <button type="button" appButton="secondary" (click)="contact.open({ topic: p.id })">
               {{ i18n.t(ui.nav.getInTouch) }}
@@ -266,10 +269,15 @@ export class ProductOverviewPage implements OnInit {
       });
       return;
     }
+    const t = this.i18n.t;
+    const description = t(p.pitch?.seoDescription ?? p.summary);
+    const image = `/assets/share/${p.id}.jpg`;
     this.seo.set({
-      title: this.i18n.t(p.name),
-      description: this.i18n.t(p.pitch?.seoDescription ?? p.summary),
+      title: t(p.pitch?.seoTitle ?? p.name),
+      description,
       path: `products/${p.id}`,
+      image,
+      jsonLd: [software(t(p.name), this.i18n.link(`products/${p.id}`), description, image)],
     });
   }
 }

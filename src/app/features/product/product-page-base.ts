@@ -36,6 +36,7 @@ export abstract class ProductPageBase {
       description,
       path: `systems/${this.productId()}${sub ? `/${sub}` : ''}`,
       jsonLd,
+      image: `/assets/share/${this.productId()}.jpg`,
     });
   }
 }

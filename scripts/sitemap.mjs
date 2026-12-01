@@ -52,6 +52,14 @@ writeFileSync(
 // ---- Azure Static Web Apps ----
 const swa = {
   routes: [
+    { route: '/', redirect: '/en', statusCode: 301 },
+    // Names of scripts and styles carry a hash, so they can be kept for good.
+    {
+      route: '/*.{js,css}',
+      headers: { 'Cache-Control': 'public, max-age=31536000, immutable' },
+    },
+    { route: '/fonts/*', headers: { 'Cache-Control': 'public, max-age=2592000' } },
+    { route: '/assets/*', headers: { 'Cache-Control': 'public, max-age=604800' } },
     ...redirects.flatMap(({ from, to }) => [
       { route: from, redirect: to, statusCode: 301 },
       { route: `${from}/index.html`, redirect: to, statusCode: 301 },
@@ -66,7 +74,7 @@ const swa = {
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
   },
-  mimeTypes: { '.woff2': 'font/woff2' },
+  mimeTypes: { '.woff2': 'font/woff2', '.webp': 'image/webp' },
 };
 writeFileSync(join(browser, 'staticwebapp.config.json'), JSON.stringify(swa, null, 2) + '\n');
 
@@ -80,6 +88,10 @@ const rules = redirects
         </rule>`,
   )
   .concat(
+    `        <rule name="root" stopProcessing="true">
+          <match url="^$" />
+          <action type="Redirect" url="/en" redirectType="Permanent" />
+        </rule>`,
     `        <rule name="retired-arabic-site" stopProcessing="true">
           <match url="^ar(/.*)?$" />
           <action type="Redirect" url="/en{R:1}" appendQueryString="true" redirectType="Permanent" />

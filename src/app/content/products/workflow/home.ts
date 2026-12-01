@@ -51,12 +51,14 @@ export const home: ProductHome = {
   screenshots: [
     {
       src: 'assets/screenshots/workflow-portal.jpg',
+      webp: [720, 1200, 1800],
       width: 1888,
       height: 1152,
       alt: both('The customer portal of Yaquoti Workflow, where people submit and track requests'),
     },
     {
       src: 'assets/screenshots/workflow-request.jpg',
+      webp: [720, 1200, 1800],
       width: 2100,
       height: 1358,
       alt: both(
@@ -67,6 +69,7 @@ export const home: ProductHome = {
   mobile: {
     picture: {
       src: 'assets/screenshots/workflow-mobile-home.jpg',
+      webp: [360, 640],
       width: 720,
       height: 1562,
       alt: both('The home screen of the Yaquoti Workflow mobile app: requests waiting for you'),

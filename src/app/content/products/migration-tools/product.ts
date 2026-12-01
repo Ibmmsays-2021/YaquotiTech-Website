@@ -1,39 +1,76 @@
-// Migration Tools.
-// TODO: real content — this whole product is PLACEHOLDER copy (there was no Migration Tools content in the
-// old site). Docs modules are empty, so its docs page shows "coming soon" until modules are added.
+// SDP Migration Tool. The capabilities and migration.ts are the company's own content.
+// TODO: real content — use cases, upcoming, pricing, api and releases are still PLACEHOLDER copy. Docs modules
+// are empty, so its docs page shows "coming soon" until modules are added.
 import { audiencePlaceholder } from '../../placeholders';
 import type { Product } from '../../types';
 import { api } from './api';
 import { migrationToolsMeta } from './meta';
+import { migration } from './migration';
 import { pricing } from './pricing';
 import { releases } from './releases';
+
+/** The site is English only: the Arabic slots repeat the English text. */
+const both = (en: string) => ({ en, ar: en });
 
 export const migrationTools: Product = {
   ...migrationToolsMeta,
   capabilities: [
     {
-      icon: 'plug',
-      title: { en: 'Connect old and new', ar: 'اربط القديم بالجديد' },
-      desc: {
-        en: 'Read from legacy databases and spreadsheets, write to your new system.',
-        ar: 'اقرأ من قواعد البيانات والجداول القديمة واكتب في نظامك الجديد.',
-      },
+      icon: 'paperclip',
+      title: both('Full attachment migration'),
+      desc: both(
+        'Documents, images, logs and any file type, attached to the exact ticket, note or conversation they belonged to.',
+      ),
+    },
+    {
+      icon: 'video',
+      title: both('Video migration'),
+      desc: both(
+        'Screen recordings and video evidence move with the record, not as a separate archive.',
+      ),
+    },
+    {
+      icon: 'message',
+      title: both('Complete conversation history'),
+      desc: both('Replies, notes, worklogs and inline images, in their original order.'),
+    },
+    {
+      icon: 'sliders',
+      title: both('Accurate field mapping'),
+      desc: both(
+        'Standard and custom fields, statuses, priorities, categories, technicians and groups mapped to your SDP setup.',
+      ),
+    },
+    {
+      icon: 'clock',
+      title: both('Original timestamps and ownership'),
+      desc: both(
+        'Created, updated and closed dates and the original requester and technician are preserved.',
+      ),
+    },
+    {
+      icon: 'link',
+      title: both('Relationships kept intact'),
+      desc: both('Links between requests, problems, changes, assets and users carry over.'),
     },
     {
       icon: 'check',
-      title: { en: 'Validate before you switch', ar: 'تحقّق قبل الانتقال' },
-      desc: {
-        en: 'Row counts, required fields and duplicates checked on every run.',
-        ar: 'عدد الصفوف والحقول الإلزامية والتكرارات تُفحص في كل تشغيل.',
-      },
+      title: both('Zero-leakage validation'),
+      desc: both(
+        'Record counts, file counts and spot checks compared between source and SDP after every run.',
+      ),
     },
     {
       icon: 'refresh',
-      title: { en: 'Roll back if needed', ar: 'تراجع عند الحاجة' },
-      desc: {
-        en: 'Every run can be returned to its starting point.',
-        ar: 'يمكن إعادة كل تشغيل إلى نقطة بدايته.',
-      },
+      title: both('Trial, full and delta runs'),
+      desc: both(
+        'Test on a sample, migrate everything, then catch up on records created during cutover.',
+      ),
+    },
+    {
+      icon: 'lock',
+      title: both('Secure transfer'),
+      desc: both('Data moves directly between your systems, under your control.'),
     },
   ],
   audience: audiencePlaceholder(migrationToolsMeta.name),
@@ -44,7 +81,7 @@ export const migrationTools: Product = {
   },
   useCases: {
     lead: {
-      en: 'Where teams use Migration Tools.',
+      en: 'Where teams use SDP Migration Tool.',
       ar: 'أين تستخدم الفرق أدوات الترحيل.',
     },
     items: [
@@ -80,7 +117,7 @@ export const migrationTools: Product = {
   },
   upcoming: {
     lead: {
-      en: 'What we are working on next for Migration Tools. Priorities may change as we learn from customers.',
+      en: 'What we are working on next for SDP Migration Tool. Priorities may change as we learn from customers.',
       ar: 'ما نعمل عليه لاحقًا في أدوات الترحيل. قد تتغير الأولويات بحسب ملاحظات العملاء.',
     },
     items: [
@@ -116,4 +153,5 @@ export const migrationTools: Product = {
   pricing,
   api,
   releases,
+  migration,
 };
