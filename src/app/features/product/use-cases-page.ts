@@ -6,11 +6,12 @@ import { Hero } from '../../shared/ui/hero/hero';
 import { CtaBand } from '../../shared/ui/cta-band';
 import { Icon } from '../../shared/ui/icon/icon';
 import { ProductPageBase } from './product-page-base';
+import { UseCaseIndex } from './use-case-index';
 
 @Component({
   selector: 'app-use-cases-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Hero, Breadcrumbs, FeatureList, CtaBand, Icon],
+  imports: [Hero, Breadcrumbs, FeatureList, CtaBand, Icon, UseCaseIndex],
   template: `
     @let p = product();
     <app-hero
@@ -25,14 +26,20 @@ import { ProductPageBase } from './product-page-base';
         ]"
       />
     </app-hero>
+    @if (p.useCases.stories) {
+      <app-use-case-index [product]="p" />
+    }
     <section class="section section--tight">
       <div class="container">
+        @if (p.useCases.stories) {
+          <h2 class="also">{{ i18n.t(ui.useCases.also) }}</h2>
+        }
         <ol role="list" class="cases">
           @for (u of p.useCases.items; track $index; let i = $index) {
             <li>
               <div class="head">
                 <span class="ico"><app-icon [name]="u.icon" [size]="20" /></span>
-                <h2>{{ i18n.t(u.title) }}</h2>
+                <h3>{{ i18n.t(u.title) }}</h3>
               </div>
               <p>{{ i18n.t(u.desc) }}</p>
               <app-feature-list [items]="i18n.t(u.outcomes)" />
@@ -66,12 +73,16 @@ import { ProductPageBase } from './product-page-base';
     .cases > li:last-child {
       border-block-end: 1px solid var(--border);
     }
+    .also {
+      margin-block-end: 24px;
+      font-size: 1.625rem;
+    }
     .head {
       display: flex;
       gap: 14px;
       align-items: flex-start;
     }
-    h2 {
+    h3 {
       font-size: 1.25rem;
     }
     .ico {

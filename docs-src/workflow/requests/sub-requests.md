@@ -1,64 +1,61 @@
 # Sub-requests
 
-> 📷 Screenshot needed: the **Create Sub-Request** window, with a process chosen in **Choose From Sub Process**, **Requested By** set to **Requester** and **Required** ticked
+> 📷 Screenshot needed: the current step's **Sub Requests** tab on a request, listing one started sub-request and one row **Waiting For Requester** marked **Required**, with the **Create Sub-Request** dialog open
 
-A sub-request is a request raised from a step of another request, for a related service. For example, a new-employee request can raise a laptop request from its IT step. The parent request can wait until the sub-request is finished.
+A sub-request is a request in another process, raised from a step of the current request, for example a purchase order raised from a project approval. The approver raises it, or asks the requester to raise it, and can make the step wait until it is finished.
 
-An approver can create sub-requests on a step that allows it, from the processes the step offers. See [Approver actions](../process-design/step-approver-actions.md).
+To raise sub-requests, you must have picked up the step, and the step must have **Approver can make another request** on. See [Approver actions](../process-design/step-approver-actions.md) and [Roles](../concepts/roles.md).
+
+Open the request from **Requests**. On the **Details** tab, the current step has its own **Sub Requests** tab; the request also has **Sub Requests** and **Sub Requests Report** tabs next to **Details**.
 
 ## Create a sub-request
 
-You need to have picked the step. See [Pick up and assign requests](pick-up-and-assign.md).
-
-1. Open the request. On the current step, open the **Sub Requests** tab and select **Create**.
-2. In **Choose From Sub Process**, select the process.
-3. Under **Requested By**, choose who fills in the sub-request: **Approver** (you) or **Requester**.
-4. If the requester fills it in, tick **Required** if the parent request must wait for it.
+1. On the current step, open the **Sub Requests** tab and select **Create**.
+2. In **Choose From Sub Process**, choose the process. The list shows the processes allowed on the step that are ready for requests and not on hold.
+3. Under **Requested By**, choose **Approver** to raise it yourself in the form that opens, or **Requester** to email the requester a link to raise it.
+4. For **Requester**, turn **Required** off if the step shouldn't wait for it. A sub-request you raise yourself is always required.
 5. Select **Create**.
 
-| Requested By | What happens |
-|---|---|
-| **Approver** | The sub-request form opens for you to fill in now. It's always required. |
-| **Requester** | The requester receives an email with a link to the sub-request form. The sub-request shows as **Waiting For Requester** until they submit it. |
+> ⚠️ **Don't ask a customer for a sub-request.** Customers use only the customer portal, so they can't open the link. If the sub-request is required, the step waits until you cancel it. Choose **Approver** and raise it yourself instead.
 
-You can't create a sub-request while the step's deadline is stopped, or from a process that is held or incomplete. You can't create a second sub-request of the same process while the first is unfinished.
+You can't ask the requester for the same process twice from one step while the first sub-request is still waiting or in progress. You can't create sub-requests while the step's deadline is stopped; see [Request deadlines and escalation](request-sla.md).
 
-## Fill in a sub-request
+> ⚠️ **A required sub-request holds the step.** Once it is raised, or as soon as it is asked of the requester, the step waits for it: nobody can approve, not approve or hold the step, and the step's deadline is paused. When every required sub-request is completed or cancelled, the step goes back to its approver and the deadline runs again.
 
-When an approver asks you for a sub-request, open the link in the email. The sub-request's form opens like a new request. See [Submit a request](new-request-submit.md).
+An optional sub-request never holds the step.
 
-You can submit each link once. The link works only for you, and stops working if the sub-request is cancelled.
+## Raise a sub-request you were asked for
 
-You can also find sub-requests in the **Sub Requests** tab of your request.
+As the requester, open the link in the email and fill in the request as usual. See [Submit a request](new-request-submit.md).
 
-## Required sub-requests
-
-> ℹ️ **A required sub-request pauses its parent step.** The step's deadline stops, and the approver can't approve until every required sub-request is completed or cancelled. The step shows under **Waiting Sub Request** in the approver's [requests list](requests-list.md). Once the last one closes, the deadline starts again.
-
-An optional sub-request doesn't hold the parent request, which can move on before the sub-request is finished.
+The link works only for you, only once, and not after the approver cancels the sub-request. You can't cancel the sub-request yourself once you have raised it.
 
 ## Cancel a sub-request
 
-The approver can cancel a sub-request from the **Sub Requests** tab of the current step: select **Cancel** on its row.
+On the current step's **Sub Requests** tab, select **Cancel** on the sub-request's row.
 
-Cancelling or completing the parent request affects its sub-requests:
+- A sub-request still **Waiting For Requester** is withdrawn, and its link stops working.
+- A sub-request already raised is cancelled, together with the sub-requests raised from it.
 
-- When the parent request is cancelled, every open sub-request is cancelled too, including their own sub-requests.
-- A requester can't cancel a sub-request they raised from their own request.
+Cancelling the parent request also cancels the sub-requests raised from its current step. See [Cancel or reopen a request](cancel-and-reopen.md).
 
-## Sub Requests and Sub Requests Report tabs
+## Follow a request's sub-requests
 
-| Tab | What it shows |
-|---|---|
-| **Sub Requests** | Every sub-request of this request, with its process, requester, step, status and due date. Select **View** to open one. The requester and request admins see it. |
-| **Sub Requests Report** | Counts of sub-requests: **Total Sub Requests**, **Created For CurrentStep**, **Created By You**, and for the **Whole Request**. Request admins see it. |
+The request's **Sub Requests** tab lists the sub-requests of every step, with their current step and status, for the requester and the request admins. Select **View** to open one. Rows still waiting for the requester show whether they are **Required** or **Optional**.
 
-A sub-request's own details page shows its **Parent Request** in the top cards. See [Request details](request-details.md).
+The **Sub Requests Report** tab, for request admins, summarizes them:
+
+- Choose **Whole Request** or one step at the top.
+- A chart counts the sub-requests by status. Select a status to open the **Sub Requests** tab filtered on it.
+- Three counts show all sub-requests, those raised from the current step, and those you created.
+
+What each status means is explained in [Request and step statuses](../concepts/statuses.md).
 
 ## Related topics
 
-- [Request details](request-details.md)
+- [Approver actions](../process-design/step-approver-actions.md)
 - [Approve or decline a step](decide-on-a-step.md)
 - [Submit a request](new-request-submit.md)
-- [Approver actions](../process-design/step-approver-actions.md)
-- [Request deadlines and escalation](request-sla.md)
+- [Cancel or reopen a request](cancel-and-reopen.md)
+- [Request details](request-details.md)
+- [Request and step statuses](../concepts/statuses.md)

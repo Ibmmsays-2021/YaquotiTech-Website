@@ -1,52 +1,67 @@
 # Sign in
 
-> 📷 Screenshot needed: the sign-in page, showing **Email or Username**, **Password**, **Login**, the Microsoft account button and the links under it
+> 📷 Screenshot needed: the **Sign In** page, showing the **Email or Username** and **Password** fields, the **Forgot password?** link, the **Login** button and the Microsoft account button, and the **Customer Portal**, **Verify Document** and **About** links at the bottom
 
-You sign in to Yaquoti Workflow with your email address or username and your password. If your organization uses Microsoft accounts, you can sign in with that account instead.
+Sign in to reach your requests, approvals and settings. Employees, vendors and customers all use the same page; where you land afterwards depends on who you are. If you don't have an account yet, see [Create an account](sign-up.md).
 
-## Sign in with your password
+No system role permission is needed. To open the page, go to your organization's Yaquoti address; any page you open while signed out also brings you here. The language menu at the top switches the page between English and Arabic, and your session starts in the language you chose.
+
+## Sign in with your email or username
 
 1. Enter your **Email or Username**.
 2. Enter your **Password**.
 3. Select **Login**.
 
-You land on the [Home page](../requests/home.md). Customers land on the customer portal instead; see [Customer portal: submit a request](../requests/customer-portal-new-request.md).
+Employees and vendors land on the [home page](../requests/home.md), and customers on the [customer portal](../requests/customer-portal-new-request.md). If you were sent to the sign-in page from another page, you go back to that page instead.
 
-> ⚠️ **Four wrong passwords in a row lock your account for 5 minutes.** Wait, then try again, or reset your password.
+If your organization signs you in through its Active Directory, enter your directory username and password here. The directory checks your password, so it's the one you use for your computer, and you change it there, not in Yaquoti. See [Active Directory](active-directory.md).
 
-If your account was added from your organization's directory, use your directory password. When the directory can't be reached, you can't sign in until it is back. See [Active Directory](active-directory.md).
+> ⚠️ **Four wrong passwords in a row lock your account for 5 minutes.** While it's locked, even the right password is refused. Wait 5 minutes and try again, or reset your password.
 
-## Sign in with a Microsoft account
+Your session lasts up to 8 hours. After that, sign in again.
 
-Select the Microsoft account button under **OR**, and sign in in the window that opens.
+## Sign in with your Microsoft account
 
-The first time you sign in this way, you may be asked to fill in your work details. See [Complete your account](complete-your-data.md).
+If your organization uses Microsoft accounts (Azure Active Directory):
 
-## Set your password the first time
+1. Select the button with the Microsoft logo, below **Login**.
+2. In the Microsoft window, choose your account and sign in.
 
-If an administrator created your account, you're asked to replace your temporary password the first time you sign in.
+This works only for Microsoft accounts that your administrators have added to Yaquoti; see [Active Directory](active-directory.md). The first time, you may be asked for your work details before you can continue.
 
-1. Enter the new **Password**.
+## Set your password the first time you sign in
+
+When an administrator creates your account, or when you sign up as a customer or are accepted as a vendor, you're emailed a temporary password. The first time you sign in with it, **Reset your password** opens before anything else.
+
+1. Enter a new **Password**.
 2. Enter it again in **Password (Confirm)**.
 3. Select **Reset**.
 
-| Field | Details |
-|---|---|
-| **Password** | 6 to 50 characters. At least one letter, one digit and one of `@ $ ! % * ? &`. Only letters, digits, those symbols and single spaces. |
-
-You can't open any other page until the password is set.
+You then continue to your home page or the customer portal. The password rules are in the note under the next task.
 
 ## Reset a forgotten password
 
-1. On the sign-in page, select **Forgot password**.
-2. Enter your **Email address** and send the request.
-3. Enter the **Verification Code (OTP)** you receive by email and select **Verify**.
-4. Enter a new **Password** twice and select **Submit**.
+1. On the sign-in page, select **Forgot password?**.
+2. Enter your **Email address** and select the send button.
+3. Enter the **Verification Code (OTP)** emailed to you, and select **Verify**.
+4. Enter a new **Password**, enter it again to confirm, and select **Submit**.
 
-The code is valid for 10 minutes. The new password follows the same rules as above.
+You go back to the sign-in page; sign in with your new password. An email confirms that your password was reset.
+
+> ℹ️ **Choose a password of at least 6 characters, with a letter, a digit and one of `@ $ ! % * ? &`.** Use only English letters, digits and those characters.
+
+The code is valid for 10 minutes, and there is no button to send it again. If it expires or doesn't arrive, open **Forgot password?** again and enter your email; the new code replaces the old one.
+
+> ℹ️ **Directory accounts can't be reset here.** If you sign in with an Active Directory or Microsoft account, change your password in your directory, or ask your IT department.
+
+## Verify a printed request
+
+Select **Verify Document** at the bottom of the sign-in page to check a printed request without signing in. See [Print or export a request](../requests/print-and-export.md).
 
 ## Related topics
 
 - [Create an account](sign-up.md)
-- [Complete your account](complete-your-data.md)
 - [Profile and settings](profile-and-settings.md)
+- [Active Directory](active-directory.md)
+- [Users](users.md)
+- [Customer portal: submit a request](../requests/customer-portal-new-request.md)

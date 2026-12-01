@@ -29,6 +29,14 @@ const guidePageParams = () =>
           .map((pg) => ({ productId: p.id, moduleId: m.id, pageId: pg.id })),
       ),
   );
+const endpointParams = () =>
+  PRODUCTS.flatMap((p) =>
+    p.api.groups.flatMap((g) => g.endpoints.map((e) => ({ productId: p.id, endpointId: e.id }))),
+  );
+const useCaseParams = () =>
+  PRODUCTS.flatMap((p) =>
+    (p.useCases.stories ?? []).map((s) => ({ productId: p.id, caseId: s.id })),
+  );
 const modulesOf = (id: string) => () =>
   (productById(id)?.docs.modules ?? []).map((m) => ({ moduleId: m.id }));
 
@@ -56,8 +64,10 @@ export const serverRoutes: ServerRoute[] = [
     pages(`${l}/not-found`),
     // product sites
     ...PRODUCT_PAGES.map((sub) => withParams(`${l}/systems/:productId${sub}`, productIds)),
+    withParams(`${l}/systems/:productId/use-cases/:caseId`, useCaseParams),
     withParams(`${l}/systems/:productId/docs/:moduleId`, moduleParams),
     withParams(`${l}/systems/:productId/docs/:moduleId/:pageId`, guidePageParams),
+    withParams(`${l}/systems/:productId/apis/:endpointId`, endpointParams),
     // old URLs (redirect pages)
     pages(`${l}/solutions`),
     pages(`${l}/solutions/workflow`),

@@ -1,69 +1,67 @@
 # Request deadlines and escalation
 
-> 📷 Screenshot needed: the **OLA** tab of a request, with one step past its **Deadline** and **Escalation Activated** shown
+> 📷 Screenshot needed: a request's **OLA** tab listing three steps, one with **Escalation Activated** showing **Yes** and a value under **Stopped Time**, with the **Actions** menu open above it showing **Run SLA**
 
-Every request and every step has a deadline, set by the process. If a step isn't finished in time, the process can escalate it to another group or take another action automatically. Deadlines count only working time, so nights, weekends and holidays don't use them up. See [Holidays and working hours](../administration/working-time.md).
+Every approval step has a set time to be resolved, its SLA, and every request has a deadline built from those times. Request admins follow each step's time on the **OLA** tab, a step that runs late can be escalated to another group, and the clock can be stopped while a step waits on something outside the approver's control.
 
-How long each step may take and what happens when it's late is set by the administrator. See [Step SLA](../process-design/step-sla.md).
+The times and escalation are set on each step; see [Step SLA](../process-design/step-sla.md). The **OLA** tab, **Stop SLA** and **Run SLA** are for the process's request admins; see [Roles](../concepts/roles.md). Open the request from **Requests**.
 
-## Due dates
+## Deadlines
 
-| Where | What it shows |
+| Deadline | How it's set |
 |---|---|
-| **Request Timing** card | The request's **Request Due Date** and whether it's **On track**, **Due soon** or **Overdue**. After the request closes, it shows **SLA met** or **Closed late**. |
-| **Step Due Date** | When the current step should be finished, in the step's details. |
-| **Due Date** column | The request's due date, in the [requests list](requests-list.md). |
+| Step | Starts when the request reaches the step and lasts the step's SLA time. |
+| Request | Starts when the request is submitted and lasts the total SLA time of all its steps. |
 
-A request submitted outside working hours waits, and its deadlines start at the next working time. See [Submit a request](new-request-submit.md).
+Both are counted in the working hours of the process's site and skip its holidays, so one business day is one working day, not 24 hours. See [Holidays and working hours](../administration/working-time.md).
 
-## Escalation
-
-When a step reaches the point set by the administrator, for example 80% of its time, it's escalated:
-
-- The step leaves whoever picked it and goes to the escalation group's queue.
-- The escalation group is notified, and the step shows under **From Escalation** in their [requests list](requests-list.md) and in the request admins' list.
-
-A process can also act when the whole request passes its due date: escalate it, notify people, close it or reject it. An escalated request shows the status **Escalated**, and a rejected one **Rejected**.
+When the request's deadline passes while it is still in progress, the request is marked as escalated and the change is recorded in its [history](request-history.md). Its approvers stay the same. See [Request and step statuses](../concepts/statuses.md).
 
 ## The OLA tab
 
-Request admins see the **OLA** tab, which shows the timing of each step:
+The tab lists every approval step of the request in order, including steps added while it was in progress.
 
 | Column | What it shows |
 |---|---|
-| **Start Time** and **End Time** | When the step started and finished. |
-| **Deadline** | When the step should have finished. |
-| **Time Used** | The working time the step took. |
-| **Stopped Time** | How long its deadline was stopped. |
-| **Time To Escalation** | How long before the step escalates. |
-| **Escalation Activated** | Whether the step was escalated, and to whom. |
-| **Deadline Achieved** | Whether the step finished on time. |
+| **Approval Group** | The step's approval group, or its single approver. |
+| **OLA Time** | The step's time to resolve. |
+| **Start Time** | When the request reached the step. For a step not reached yet, an estimate: the previous step's deadline. |
+| **End Time** | When the step was finished. |
+| **Stopped Time** | How long the step's SLA was stopped, in working time. |
+| **Deadline** | When the step is due. For a step not reached yet, an estimate. |
+| **Time Used** | The working time from start to end, without the stopped time. |
+| **Escalation Activated** | **Yes** once the step was escalated (hover over it to see when), **No** if it finished without, **Not Yet** while it is still open. |
+| **Deadline Achieved** | **Yes** if the step finished by its deadline, **No** if later, **Not Yet** while it is still open. |
 
-## Stop a step's deadline
+## Escalation
 
-As a request admin, you can stop the current step's deadline, for example while waiting for something outside the system. The step's settings must allow it.
+A step with escalation set is escalated when it has used the set share of its time, 30 to 100 % (51 % unless changed), counted from when the request reached the step. Its escalation group's members then become the step's approvers, receive an escalation email, and also get the step's SLA notifications.
 
-1. Open the request.
-2. Select **Actions** > **Stop SLA**.
-3. Enter the **Reason** and confirm.
+> ⚠️ **An escalated step leaves the approver who was working on it.** Whoever had picked it up or was assigned it loses it, and the request waits for a member of the escalation group to [pick it up](pick-up-and-assign.md).
 
-The step shows under **Stopped SLA** in its approvers' requests list. Planned escalations are cancelled.
+A step is escalated at most once, and not after it is finished. While its SLA is stopped, the escalation waits too.
 
-> ⚠️ **Nobody can act on a step while its deadline is stopped.** The approver can't approve, decline or hold it, and no sub-request can be created from it. Run the deadline again to continue.
+## Stop or run a step's SLA
 
-## Run a stopped deadline again
+Stop the SLA when a step waits on something outside the approver's control, for example a document from another organization, so that time doesn't count against the step. You can do it as a request admin at a step that allows it (see [Admin actions](../process-design/step-admin-actions.md)), while the request is in progress.
 
-1. Open the request.
-2. Select **Actions** > **Run SLA**.
+To stop it:
 
-The step goes back to the approver who had it, or to the group's queue if nobody had picked it. The request's and the step's due dates move later by the working time the deadline was stopped, and escalation is planned again.
+1. Select **Actions** > **Stop SLA**.
+2. Enter the **Reason**.
+3. Select **Confirm**.
 
-A required sub-request also stops its parent step's deadline until it's finished. See [Sub-requests](sub-requests.md).
+> ⚠️ **Stopping the SLA also stops the step.** Nobody can act on the step, not even the approver who picked it up, until a request admin runs the SLA again.
+
+To run it again, select **Actions** > **Run SLA** and confirm.
+
+The step goes back to whoever had picked it up or was assigned it; otherwise it waits to be picked up. The stopped working time is added to the step's deadline and to the request's, and the escalation goes on from the share of time already used. You can stop and run the SLA as often as needed; both are recorded in the request's history. A step's [logic rules](../process-design/step-logic-and-automation.md) can react the first time its SLA is stopped or run again.
 
 ## Related topics
 
 - [Step SLA](../process-design/step-sla.md)
+- [Admin actions](../process-design/step-admin-actions.md)
 - [Holidays and working hours](../administration/working-time.md)
-- [Request details](request-details.md)
-- [Requests list](requests-list.md)
+- [Pick up and assign requests](pick-up-and-assign.md)
+- [Request history](request-history.md)
 - [Request and step statuses](../concepts/statuses.md)

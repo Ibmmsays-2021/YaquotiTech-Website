@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A new lead, from target to qualified opportunity · Yaquoti Workflow use case</title>
+<meta name="description" content="Follow one new sales lead through Yaquoti Workflow and see how the process routes, qualifies and turns it into a real opportunity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: InterLocal; src: url("assets/Inter-roman.var.woff2") format("woff2"); font-weight: 100 900; }
+:root {
+  --ink: #13233A; --ink-2: #33455E; --muted: #5E6E82;
+  --mist: #EEF2F6; --line: #D7DEE6; --white: #FFFFFF;
+  --teal: #0B7A6B; --teal-soft: #E2F1EE; --teal-light: #6FD3C2;
+  --amber: #B7791F; --amber-soft: #FBF1DC;
+  --red: #B42318; --red-soft: #FDECEA;
+  --violet: #5B4BB7; --violet-soft: #EEEBFA;
+  --sans: "IBM Plex Sans", InterLocal, "Segoe UI", system-ui, sans-serif;
+  --cond: "IBM Plex Sans Condensed", "IBM Plex Sans", InterLocal, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--white); -webkit-font-smoothing: antialiased; }
+a:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+h1, h2 { font-family: var(--cond); font-weight: 700; letter-spacing: -.01em; margin: 0; }
+h1 { font-size: clamp(44px, 6.4vw, 80px); line-height: .96; }
+h2 { font-size: clamp(32px, 4.2vw, 48px); line-height: 1.02; }
+h3 { font-size: 22px; line-height: 1.25; font-weight: 600; margin: 0 0 10px; }
+p { font-size: 17px; line-height: 1.65; color: var(--ink-2); margin: 0 0 14px; max-width: 60ch; }
+.kicker { font-size: 15px; font-weight: 600; color: var(--teal); margin: 0 0 14px; }
+
+/* top */
+.top { padding: 22px 0; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; }
+.top img { height: 40px; display: block; }
+.link { color: var(--ink); font-weight: 600; font-size: 15px; text-decoration: none; border-bottom: 2px solid var(--teal); padding-bottom: 2px; }
+
+/* hero */
+.hero { background: var(--mist); padding: 64px 0 72px; }
+.hero p.intro { font-size: 20px; margin-top: 24px; max-width: 46ch; }
+.tracker { margin-top: 48px; background: var(--white); border-radius: 18px; box-shadow: 0 24px 50px -30px rgba(19,35,58,.35), 0 0 0 1px var(--line); padding: 26px 28px 24px; }
+.tracker-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.tracker-head .t { font-size: 19px; font-weight: 600; }
+.tracker-head .s { font-size: 14px; color: var(--muted); }
+.tracker-head .done { font-size: 13.5px; font-weight: 600; color: var(--teal); background: var(--teal-soft); padding: 4px 12px; border-radius: 999px; }
+.stages { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(8, 1fr); }
+.stages li { position: relative; text-align: center; font-size: 13.5px; line-height: 1.3; color: var(--ink-2); padding: 0 4px; }
+.stages li::before { content: ""; position: absolute; top: 13px; left: -50%; width: 100%; height: 3px; background: var(--teal); z-index: 0; }
+.stages li:first-child::before { display: none; }
+.stages .dot { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin: 0 auto 10px; border-radius: 50%; background: var(--teal); color: #fff; font-size: 13px; font-weight: 700; }
+
+/* before */
+.before { padding: 88px 0 24px; }
+.before-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.before ul { list-style: none; margin: 0; padding: 0; }
+.before li { padding: 14px 0; border-top: 1px solid var(--line); font-size: 16.5px; line-height: 1.5; color: var(--ink-2); }
+.before li b { color: var(--ink); font-weight: 600; }
+
+/* journey */
+.journey { padding: 72px 0 40px; }
+.journey > .wrap > p { margin-top: 18px; }
+.chapters { margin-top: 48px; }
+.ch { display: grid; grid-template-columns: 64px 1fr 1fr; gap: 0 40px; position: relative; padding-bottom: 64px; align-items: start; }
+.ch .rail { align-self: stretch; }
+.ch .rail { position: relative; display: flex; justify-content: center; }
+.ch .rail::after { content: ""; position: absolute; top: 52px; bottom: -12px; width: 2px; background: var(--line); }
+.ch:last-child .rail::after { display: none; }
+.ch .num { width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--cond); font-weight: 700; font-size: 24px; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
+.ch .num.ok { background: var(--teal); }
+.ch .txt { padding-top: 8px; }
+.ch .txt p { font-size: 16.5px; }
+.feature { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--teal); background: var(--teal-soft); padding: 6px 12px; border-radius: 8px; }
+.feature svg { width: 15px; height: 15px; }
+
+/* step illustrations: small screens from the product */
+.ui { border: 1px solid var(--line); border-radius: 14px; background: var(--white); box-shadow: 0 18px 40px -30px rgba(19,35,58,.35); overflow: hidden; font-size: 14.5px; }
+.ui-h { padding: 12px 16px; background: var(--mist); display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; color: var(--muted); }
+.ui-h b { color: var(--ink); font-weight: 600; }
+.ui-b { padding: 16px; display: grid; gap: 12px; }
+.fld label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+.fld div { border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; color: var(--ink); }
+.fld.req label::after { content: " *"; color: var(--red); }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.pill { font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.p-ok { background: var(--teal-soft); color: var(--teal); }
+.p-wait { background: var(--amber-soft); color: var(--amber); }
+.p-sys { background: var(--violet-soft); color: var(--violet); }
+.p-late { background: var(--red-soft); color: var(--red); }
+.p-ink { background: var(--mist); color: var(--ink-2); }
+.person { display: flex; align-items: center; gap: 12px; }
+.av { width: 38px; height: 38px; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none; }
+.av.t { background: var(--teal); }
+.sub { font-size: 13px; color: var(--muted); }
+.btns { display: flex; gap: 8px; }
+.btn-ui { font-size: 13.5px; font-weight: 600; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--line); color: var(--ink); background: var(--white); }
+.btn-ui.pri { background: var(--teal); border-color: var(--teal); color: #fff; }
+.msg { border-left: 3px solid var(--amber); background: var(--amber-soft); padding: 10px 12px; border-radius: 0 8px 8px 0; color: var(--ink-2); }
+.rule-plain { border: 1px dashed #B9B0E8; background: var(--violet-soft); border-radius: 10px; padding: 12px 14px; color: var(--ink-2); line-height: 1.5; }
+.rule-plain b { color: var(--violet); }
+.q li { list-style: none; }
+.qlist { margin: 0; padding: 0; display: grid; gap: 8px; }
+.qlist li { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 1px solid var(--mist); border-radius: 8px; padding: 9px 12px; }
+.qlist li.me { border-color: var(--teal); background: var(--teal-soft); }
+.bar { height: 10px; border-radius: 5px; background: var(--mist); overflow: hidden; display: flex; }
+.bar i { display: block; height: 100%; }
+.hist { margin: 0; padding: 0; display: grid; gap: 0; }
+.hist li { list-style: none; display: grid; grid-template-columns: 74px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--mist); font-size: 13.5px; }
+.hist li span:first-child { color: var(--muted); }
+
+/* at a glance */
+.glance { background: var(--ink); color: #fff; padding: 88px 0; }
+.glance h2 { color: #fff; }
+.glance p { color: #C6D0DC; margin-top: 16px; }
+.glance .kicker { color: var(--teal-light); }
+.flow { margin-top: 44px; display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+.flow .box { flex: 1 1 0; min-width: 120px; background: #1A2E4A; border: 1px solid #2D4361; border-radius: 12px; padding: 14px 14px 16px; }
+.flow .box b { display: block; font-size: 15.5px; margin-bottom: 4px; }
+.flow .box span { font-size: 13px; color: #9FB0C4; line-height: 1.45; display: block; }
+.flow .box.auto { border-color: #6C5FD0; }
+.flow .box.auto b { color: #C9C1FF; }
+.flow .box.end { border-color: var(--teal); }
+.flow .box.end b { color: var(--teal-light); }
+.flow .arr { align-self: center; color: #5E7593; font-size: 20px; }
+.flow-notes { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 14.5px; color: #C6D0DC; }
+.flow-notes span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; vertical-align: 0; }
+.flow-notes .n1::before { background: #F0C670; }
+.flow-notes .n2::before { background: #6C5FD0; }
+.flow-notes .n3::before { background: #F59A8E; }
+
+/* gains */
+.gains { padding: 96px 0; }
+.gain-grid { margin-top: 36px; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 32px; }
+.gain-grid div { border-top: 2px solid var(--ink); padding-top: 18px; }
+.gain-grid h3 { font-size: 18px; margin-bottom: 6px; }
+.gain-grid p { font-size: 15px; color: var(--muted); margin: 0; }
+
+.cta { padding: 0 0 96px; }
+.cta-box { display: flex; justify-content: space-between; align-items: center; gap: 32px; background: var(--mist); border-radius: 20px; padding: 40px 44px; }
+.cta-box h2 { font-size: clamp(28px, 3.6vw, 40px); }
+.cta-box p { margin: 8px 0 0; }
+.btn { display: inline-block; flex: none; background: var(--teal); color: #fff; font-weight: 600; font-size: 16px; text-decoration: none; padding: 16px 28px; border-radius: 10px; }
+footer { border-top: 1px solid var(--line); padding: 22px 0 28px; font-size: 13.5px; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .wrap { padding: 0 20px; }
+  .hero { padding: 36px 0 52px; }
+  .stages { grid-template-columns: repeat(4, 1fr); row-gap: 18px; }
+  .stages li:nth-child(5)::before { display: none; }
+  .before-grid { grid-template-columns: 1fr; gap: 24px; }
+  .ch { grid-template-columns: 44px 1fr; gap: 0 16px; padding-bottom: 48px; }
+  .ch .num { width: 40px; height: 40px; font-size: 19px; }
+  .ch .rail { grid-row: span 2; }
+  .ch .rail::after { top: 40px; }
+  .ch .txt { padding-top: 4px; }
+  .ch .ui { grid-column: 2; margin-top: 16px; }
+  .flow { flex-direction: column; }
+  .flow .arr { transform: rotate(90deg); }
+  .gain-grid { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+  .cta-box { flex-direction: column; align-items: flex-start; padding: 28px; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <img src="assets/logo.png" alt="Yaquoti Workflow">
+  <a class="link" href="#demo">Book a demo</a>
+</div></div>
+
+<!-- 1. HERO -->
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Sales use case: prospecting</p>
+    <h1>“This company could be our next customer.”<br>From target to opportunity.</h1>
+    <p class="intro">Follow one new lead through Yaquoti, step by step, and see how the process gets it to the right salesperson fast, checks it properly and turns it into a real opportunity.</p>
+
+    <div class="tracker" aria-label="Al-Noor Logistics lead, all eight stages complete">
+      <div class="tracker-head">
+        <div><div class="t">New lead · Al-Noor Logistics</div><div class="s">Request LEAD-0482, added by Layla, business development</div></div>
+        <span class="done">Completed</span>
+      </div>
+      <ol class="stages">
+        <li><span class="dot">1</span>Lead added</li>
+        <li><span class="dot">2</span>Routed</li>
+        <li><span class="dot">3</span>Picked up</li>
+        <li><span class="dot">4</span>Qualified</li>
+        <li><span class="dot">5</span>Checked</li>
+        <li><span class="dot">6</span>Approved</li>
+        <li><span class="dot">7</span>Demo booked</li>
+        <li><span class="dot">8</span>Opportunity</li>
+      </ol>
+    </div>
+  </div>
+</header>
+
+<!-- 2. BEFORE -->
+<section class="before">
+  <div class="wrap before-grid">
+    <div>
+      <p class="kicker">Before Yaquoti</p>
+      <h2>Good leads went cold before anyone called.</h2>
+    </div>
+    <ul>
+      <li><b>Leads lived in notebooks and spreadsheets.</b> Each salesperson kept their own list, and nobody saw the whole picture.</li>
+      <li><b>Two people called the same company.</b> And some companies were never called at all.</li>
+      <li><b>Hot leads waited days.</b> By the time someone called, the customer had already spoken to a competitor.</li>
+      <li><b>Managers couldn't answer simple questions.</b> Where do our best leads come from? Why do we lose the others?</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3. THE JOURNEY -->
+<section class="journey">
+  <div class="wrap">
+    <p class="kicker">The journey, step by step</p>
+    <h2>One lead. Eight steps. A real opportunity.</h2>
+    <p>Layla works in business development. At a logistics trade fair she meets the operations director of Al-Noor Logistics, a fast-growing company in Jeddah that is looking for a better way to manage its approvals.</p>
+
+    <div class="chapters">
+
+      <!-- 1 -->
+      <div class="ch">
+        <div class="rail"><span class="num">1</span></div>
+        <div class="txt">
+          <h3>Layla adds the lead in one short form</h3>
+          <p>Back at her desk, she opens the sales catalog and picks <i>New lead</i>. The form asks for what sales needs to act: the company, the contact person, the region, where the lead came from and a first idea of the deal size.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 6h6M5 9h4"/></svg>Service catalog and smart forms</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>New lead</b><span>Sales catalog</span></div>
+          <div class="ui-b">
+            <div class="fld req"><label>Company</label><div>Al-Noor Logistics</div></div>
+            <div class="fld req"><label>Region</label><div>Western region</div></div>
+            <div class="fld req"><label>Lead source</label><div>Trade fair</div></div>
+            <div class="row"><span class="sub">Contact: operations director</span><span class="btn-ui pri">Submit request</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="ch">
+        <div class="rail"><span class="num">2</span></div>
+        <div class="txt">
+          <h3>It goes straight to the right sales team</h3>
+          <p>A rule reads the region Layla chose and gives the lead to the Western region sales team. Nobody has to forward it, and a lead from Riyadh would go to the Central team in the same way.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h7M8 5l3 3-3 3"/><circle cx="13" cy="8" r="1"/></svg>Smart routing</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>Lead routing</b><span>Rule</span></div>
+          <div class="ui-b">
+            <div class="rule-plain"><b>Rule:</b> give the lead to the sales team of the region on the form.</div>
+            <div class="row"><span>Region: Western</span><span class="pill p-sys">Sent to Western team</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="ch">
+        <div class="rail"><span class="num">3</span></div>
+        <div class="txt">
+          <h3>One salesperson picks it up, within the hour</h3>
+          <p>The lead appears in the team's queue. Faisal picks it up, and it's his: nobody else on the team will call the same company. If nobody had picked it up within two hours, Tariq, the sales manager, would have been told.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4h12M2 8h12M2 12h8"/></svg>Team queues and pick up</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>Western team queue</b><span>3 new leads</span></div>
+          <div class="ui-b">
+            <div class="row"><span><b>Al-Noor Logistics</b> · trade fair</span><span class="btn-ui pri">Pick up</span></div>
+            <div class="row"><span class="sub">Picked up by Faisal after 40 minutes</span><span class="pill p-ok">Picked up</span></div>
+            <div class="rule-plain"><b>Rule:</b> if nobody picks up a lead within 2 hours, notify the sales manager.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="ch">
+        <div class="rail"><span class="num">4</span></div>
+        <div class="txt">
+          <h3>Faisal calls, and qualifies the lead on his step</h3>
+          <p>Faisal's step has its own form with the questions every salesperson should ask: is there a budget, who decides, what do they need, and when. He fills it in during the call and adds the estimated deal value.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V6z"/><path d="M9 2v4h4"/></svg>A form on every step</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>Qualification</b><span>Faisal's step</span></div>
+          <div class="ui-b">
+            <div class="fld req"><label>Qualified</label><div>Yes: budget approved this year</div></div>
+            <div class="fld req"><label>Decision maker</label><div>Operations director, with the CFO</div></div>
+            <div class="fld req"><label>Estimated value</label><div>180,000 SAR</div></div>
+            <div class="row"><span class="sub">Faisal · Western team</span><span class="btn-ui pri">Done</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="ch">
+        <div class="rail"><span class="num">5</span></div>
+        <div class="txt">
+          <h3>A rule decides what happens next</h3>
+          <p>Three outcomes, decided by the answers Faisal gave. A lead that isn't qualified is closed, and the reason is kept. A small deal moves on by itself. A deal above 100,000 SAR goes to the sales manager first, and this one does.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 1 3 9h5l-1 6 6-8H8l1-6z"/></svg>Automation rules</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>Manager review</b><span>Rule</span></div>
+          <div class="ui-b">
+            <div class="rule-plain"><b>If</b> not qualified, close the lead with the reason.<br><b>Else if</b> the value is above 100,000 SAR, give it to the sales manager.<br><b>Else</b> approve automatically.</div>
+            <div class="row"><span>Value: 180,000 SAR</span><span class="pill p-sys">Sent to Tariq</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="ch">
+        <div class="rail"><span class="num">6</span></div>
+        <div class="txt">
+          <h3>The manager approves it the same day</h3>
+          <p>Tariq has one business day to look at big deals, so promising leads never wait for a weekly meeting. He reads Faisal's answers, approves, and the lead becomes a priority for the team.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="9" r="5.5"/><path d="M8 6.5V9l1.8 1.2M6 1.5h4"/></svg>Deadlines and escalation</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>Manager review</b><span>Deadline: 1 business day</span></div>
+          <div class="ui-b">
+            <div class="person"><span class="av">T</span><div><b>Tariq</b>, sales manager<div class="sub">Al-Noor Logistics · 180,000 SAR</div></div></div>
+            <div class="bar"><i style="width:35%;background:var(--teal)"></i></div>
+            <div class="row"><span class="sub">Approved after 3 hours</span><span class="pill p-ok">On time</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="ch">
+        <div class="rail"><span class="num">7</span></div>
+        <div class="txt">
+          <h3>The demo is booked, and the CRM is updated</h3>
+          <p>On approval, a rule raises a demo request for the presales team, with the company, the contact and Faisal's notes already filled in. Another rule sends the new opportunity to the company's CRM, so nobody types it twice.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><rect x="1.5" y="2" width="6" height="5" rx="1"/><rect x="8.5" y="9" width="6" height="5" rx="1"/><path d="M4.5 7v4.5h4"/></svg>Linked requests and integrations</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>New lead · Al-Noor Logistics</b><span>Done by rule</span></div>
+          <div class="ui-b">
+            <div class="row"><span>Demo request · Presales team</span><span class="pill p-sys">Raised by rule</span></div>
+            <div class="row"><span>Opportunity · CRM</span><span class="pill p-ok">Sent</span></div>
+            <div class="row"><span class="sub">Filled in for presales</span><span>Company, contact, notes</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="ch">
+        <div class="rail"><span class="num ok">8</span></div>
+        <div class="txt">
+          <h3>A qualified opportunity, with its whole story</h3>
+          <p>Layla is notified that her lead became an opportunity. Everything that happened is on the request: who called, what the customer said and who approved. Every lead also counts in the reports, by source, by region and by how fast it was picked up.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 13V7M6 13V3M10 13V9M14 13H1"/></svg>Notifications, history and reports</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>History</b><span class="pill p-ok">Completed</span></div>
+          <div class="ui-b">
+            <ul class="hist">
+              <li><span>Day 1</span><span>Layla added the lead</span></li>
+              <li><span>Day 1</span><span>Sent to Western team by rule</span></li>
+              <li><span>Day 1</span><span>Faisal picked it up</span></li>
+              <li><span>Day 2</span><span>Faisal qualified it: 180,000 SAR</span></li>
+              <li><span>Day 2</span><span>Sent to Tariq by rule</span></li>
+              <li><span>Day 2</span><span>Tariq approved</span></li>
+              <li><span>Day 2</span><span>Demo raised, CRM updated by rule</span></li>
+              <li><span>Day 2</span><span>Completed, Layla notified</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 4. AT A GLANCE -->
+<section class="glance">
+  <div class="wrap">
+    <p class="kicker">The process at a glance</p>
+    <h2>Designed once by sales. Followed by every lead.</h2>
+    <p>The sales team built this process in Yaquoti without code. Every new lead now follows it, wherever it comes from.</p>
+    <div class="flow" role="list">
+      <div class="box" role="listitem"><b>New lead</b><span>Catalog and form</span></div><span class="arr" aria-hidden="true">›</span>
+      <div class="box auto" role="listitem"><b>Route</b><span>By region, automatically</span></div><span class="arr" aria-hidden="true">›</span>
+      <div class="box" role="listitem"><b>Qualify</b><span>Picked up and checked</span></div><span class="arr" aria-hidden="true">›</span>
+      <div class="box auto" role="listitem"><b>Decide</b><span>Close, approve or to manager</span></div><span class="arr" aria-hidden="true">›</span>
+      <div class="box auto" role="listitem"><b>Demo and CRM</b><span>Raised by rule</span></div><span class="arr" aria-hidden="true">›</span>
+      <div class="box end" role="listitem"><b>Opportunity</b><span>Notified and recorded</span></div>
+    </div>
+    <div class="flow-notes"><span class="n1">Every step has a business-days deadline</span><span class="n2">Rules act on their own</span><span class="n3">Waiting leads alert the manager</span></div>
+  </div>
+</section>
+
+<!-- 5. GAINS -->
+<section class="gains">
+  <div class="wrap">
+    <p class="kicker">What the company gains</p>
+    <h2>Every lead called, and called fast.</h2>
+    <div class="gain-grid">
+      <div><h3>Business development</h3><p>Hand over a lead in one form, and see what became of it.</p></div>
+      <div><h3>Salespeople</h3><p>Clear ownership, the right questions to ask, and no double calls.</p></div>
+      <div><h3>Sales managers</h3><p>Big deals reach them the same day, and slow leads don't go unnoticed.</p></div>
+      <div><h3>Leadership</h3><p>Reports on where good leads come from, how fast they're handled and why some are lost.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="demo">
+  <div class="wrap"><div class="cta-box">
+    <div><h2>How many of your leads are waiting right now?</h2><p>See this process built around your own regions, teams and qualification questions.</p></div>
+    <a class="btn" href="#">Book a demo</a>
+  </div></div>
+</section>
+
+<footer><div class="wrap">Yaquoti Workflow. An illustrative use case: names, companies, amounts and times are examples, and each organization sets up its own steps and rules. Sending data to a CRM needs an integration with that CRM.</div></footer>
+</body>
+</html>

@@ -17,15 +17,6 @@ To open them, go to **Configuration** > **Process Management** > **Service Catal
 5. Add the actions.
 6. Select **Save**.
 
-| Field | Details |
-|---|---|
-| **Rule Name** | Required. Up to 200 characters. Must be unique on the step. |
-| **Timing** | **On** runs the rule the moment the event happens. **Before** is possible only for **SLA due** and **Date field**. **After** runs it a set time later. |
-| **How Long** and **Unit** | Required for **Before** and **After**. A whole number of **Minutes**, **Hours** or **Days**. **% of the SLA** (1 to 100) is possible only for **After** a **Step started**. |
-| **Date Field** and **At Time (optional)** | For the **Date field** event: a Date / Time or Day field of the process form. The time is HH:mm, in the time of the process site. |
-| **Only If** | Optional. Checked when the rule is due; if it's no longer true, the rule doesn't run. For example, **The step is still not picked**. |
-| **Repeat Every** and **Maximum Times** | Optional, for **After** only. Minutes, hours or days, repeated 1 to 100 times. |
-
 | Event | Runs when |
 |---|---|
 | **Step started** | The request reaches this step. |

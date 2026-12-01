@@ -105,6 +105,11 @@ function langTree(lang: Lang): Route {
               import('./features/product/use-cases-page').then((m) => m.UseCasesPage),
           },
           {
+            path: 'use-cases/:caseId',
+            loadComponent: () =>
+              import('./features/product/use-case-page').then((m) => m.UseCasePage),
+          },
+          {
             path: 'upcoming',
             loadComponent: () =>
               import('./features/product/upcoming-page').then((m) => m.UpcomingPage),
@@ -117,6 +122,11 @@ function langTree(lang: Lang): Route {
           {
             path: 'apis',
             loadComponent: () => import('./features/product/apis-page').then((m) => m.ApisPage),
+          },
+          {
+            path: 'apis/:endpointId',
+            loadComponent: () =>
+              import('./features/product/api-endpoint-page').then((m) => m.ApiEndpointPage),
           },
           {
             path: 'release-notes',

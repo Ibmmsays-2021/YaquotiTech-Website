@@ -42,6 +42,25 @@ import { Button } from './button/button';
       background: var(--color-navy);
       color: color-mix(in srgb, var(--color-navy) 30%, white);
     }
+    :host(.dotted) .band {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+    :host(.dotted) .band::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--color-primary) 70%, transparent) 1.2px,
+        transparent 1.6px
+      );
+      background-size: 24px 24px;
+      mask-image: radial-gradient(ellipse 55% 120% at 100% 50%, #000, transparent 100%);
+      pointer-events: none;
+    }
     h2 {
       color: #fff;
       margin-block-end: 8px;

@@ -9,7 +9,7 @@ Allowed fields decide which fields from the process's other steps the people wor
 | The approvers of an approval step | The other steps' fields ticked on that step, next to the step's own form |
 | The person who submitted the request | The later steps' fields ticked on the **Submit** step |
 
-To change allowed fields, your system role needs the **Update Process** permission. See [System roles](../administration/system-roles.md).
+To change allowed fields, your system role needs the **Process** > **Update** permission. See [System roles](../administration/system-roles.md).
 
 To open them, go to **Configuration** > **Process Management** > **Service Catalog**, open the category, the sub category and the process, select the **Steps** tab, select the step and open **Allowed Fields**. **Complete** and **Cancel** have no allowed fields.
 
@@ -20,7 +20,7 @@ To open them, go to **Configuration** > **Process Management** > **Service Catal
 3. Under **Next Allowed Fields Steps**, do the same for the steps that come after it.
 4. Select **Update**.
 
-Each list shows only steps that have a form. Ticking a step or a layout such as a panel ticks every field inside it. [TO VERIFY: a data grid or edit grid from another step is shown when its row fields are ticked]
+Each list shows only steps that have a form. Ticking a step or a layout such as a panel ticks every field inside it.
 
 A new step starts with every field of the process ticked, so nothing is hidden until you untick it.
 

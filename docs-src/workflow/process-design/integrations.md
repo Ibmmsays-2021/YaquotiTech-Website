@@ -19,13 +19,10 @@ To open them, go to **Configuration** > **Developer Space** > **Integration Fact
 | Field | Details |
 |---|---|
 | Method | **GET**, **POST**, **PUT**, **Patch** or **DELETE**, as the other system expects. |
-| **Params**, **Headers** | Up to 10 rows each. Values typed into the URL after `?` appear in **Params**. Select the plus sign next to a value to insert a password or key from an [integration vault](vaults-keys-and-google-forms.md) instead of typing it. |
+| **Params**, **Headers** | What the call sends with the URL and in its headers. Values typed into the URL after `?` appear in **Params**. Select the plus sign next to a value to insert a password or key from an [integration vault](vaults-keys-and-google-forms.md) instead of typing it. |
 | **Authorization** | **No Auth**, **Basic Auth**, **Bearer Token** or **Api-Key**. |
 | **Body** | The data sent with the call, usually for **POST** and **PUT**. |
 | **Response Schema** | A sample of the answer. Its value names are what rule conditions and message variables can read. |
-| **Name** | Required. 3 to 50 characters. |
-| **Select Folder** | Required. |
-| **Description** | Optional. 3 to 250 characters. |
 
 To send a request's details, such as the request number or a form field, copy a variable from the variables panel into the URL, a param, a header or the body. It's replaced with the request's value each time the integration runs.
 
@@ -33,13 +30,13 @@ To send a request's details, such as the request number or a form field, copy a 
 
 ## Organize integrations in folders
 
-On **Saved Functions**, select **New** to create a folder. The **Folder Name** is required, 3 to 100 characters; the description is optional. To rename a folder, open its card's menu and select **Edit**. Open a folder to see its integrations.
+On **Saved Functions**, select **New** to create a folder, and enter a **Folder Name** and, optionally, a description. To rename a folder, open its card's menu and select **Edit**. Open a folder to see its integrations.
 
 > ⚠️ **Deleting a folder deletes every integration in it.** Rules that use them stop working, and an integration can't be moved to another folder first. Check what the folder holds before you delete it.
 
 ## Edit, run or delete an integration
 
-Open the folder and use the integration's options menu:
+Open the folder and use the integration's **Options** menu:
 
 - **Details** shows the call without changing it; select **Switch To Edit Mode** to change it.
 - **Edit** opens the call. Change it and select **Update**. The name, description and folder stay as they are.

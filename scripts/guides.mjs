@@ -17,7 +17,7 @@
 // parts are resolved after splitting, so a guide's "#anchor" links still land on the right page.
 //
 // Run: node scripts/guides.mjs   (also runs before `npm start` and `npm run build`)
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -37,7 +37,7 @@ const GROUPS = [
     label: 'Your workspace',
     section: 'requests',
     icon: 'compass',
-    pages: ['home', 'notifications', 'announcements'],
+    pages: ['home', 'notifications', 'announcements', 'concepts/roles', 'concepts/statuses'],
   },
   {
     label: 'Raise and follow requests',
@@ -63,7 +63,6 @@ const GROUPS = [
       'hold-for-correction',
       'cancel-and-reopen',
       'sub-requests',
-      'dynamic-actions',
       'request-sla',
       'incidents',
       'backup-approvals',
@@ -127,7 +126,7 @@ const GROUPS = [
     label: 'Your account',
     section: 'administration',
     icon: 'key',
-    pages: ['sign-in', 'sign-up', 'complete-your-data', 'profile-and-settings'],
+    pages: ['sign-in', 'sign-up', 'profile-and-settings'],
   },
   {
     label: 'Organization',
@@ -141,6 +140,9 @@ const GROUPS = [
     icon: 'shield',
     pages: [
       'users',
+      'employees',
+      'customers',
+      'google-form-users',
       'import-users',
       'additional-fields',
       'system-roles',
@@ -166,19 +168,31 @@ const GROUPS = [
     icon: 'sliders',
     pages: ['email-and-sms', 'localization', 'system-information'],
   },
+  {
+    label: 'Platform',
+    section: 'platform',
+    icon: 'hdd',
+    pages: ['architecture', 'deployment', 'mobile-app'],
+  },
 ];
 
 /** One entry per published page: an article is one page, not split by section. */
 const MODULES = GROUPS.flatMap((g) =>
-  g.pages.map((p) => ({
-    id: p,
-    file: `${g.section}/${p}.md`,
-    path: `${g.section}/${p}.md`,
-    article: true,
-    icon: g.icon,
-  })),
+  g.pages.map((p) => {
+    // A page from another section than its group's is listed with it: "concepts/roles".
+    const file = p.includes('/') ? `${p}.md` : `${g.section}/${p}.md`;
+    return { id: posix.basename(p), file, path: file, article: true, icon: g.icon };
+  }),
 );
 const BY_PATH = new Map(MODULES.map((m) => [m.path, m]));
+/** By file name: the workspace keeps some pages in folders the site doesn't have (users/employees.md). */
+const BY_FILE = new Map(MODULES.map((m) => [posix.basename(m.path), m]));
+/** The page's picture, named after the page: home.jpg. Without one, its place is shown as a box. */
+const SHOTS = 'assets/screenshots/docs';
+/** Show the "Screenshot needed" notes as boxes: the places where the pictures will go. */
+const SHOW_SCREENSHOTS = true;
+/** The lead under a page's title takes whole sentences up to this length; the rest follows as text. */
+const LEAD_LENGTH = 200;
 const FAQ_HEADING = 'Frequently asked questions';
 /** Replaced at render time with /<lang>/systems/workflow/docs, so links work in both languages. */
 const DOCS = '__DOCS__';
@@ -261,6 +275,9 @@ const taskGroupTitle = (title) => {
 
 // ---------- links ----------
 
+/** Linked articles that aren't on the site, with the pages that link to them. */
+const MISSING = new Map();
+
 function resolveLink(target, ctx) {
   if (/^(https?:|mailto:)/.test(target)) return { href: target, external: true };
   const [file, frag] = target.split('#');
@@ -271,8 +288,13 @@ function resolveLink(target, ctx) {
     const mod = MODULES.find((m) => m.id === frag && m.faq);
     return mod ? { href: `${DOCS}/${mod.id}#${slugify(FAQ_HEADING)}` } : null;
   }
-  const mod = BY_PATH.get(resolved);
-  if (!mod) return null; // a guide that isn't on the site: keep the words, drop the link
+  const mod = BY_PATH.get(resolved) ?? BY_FILE.get(posix.basename(resolved));
+  if (!mod) {
+    // A guide that isn't on the site: keep the words, drop the link.
+    const from = MISSING.get(file) ?? MISSING.set(file, new Set()).get(file);
+    from.add(ctx.id);
+    return null;
+  }
   return { href: `${DOCS}/${mod.id}${frag ? `#${frag}` : ''}` };
 }
 
@@ -325,12 +347,102 @@ function heading(level, raw, ctx) {
 function table(rows, ctx) {
   const [head, ...body] = rows.map(cells);
   const td = (c, tag) =>
-    `<${tag}${tag === 'th' ? ' scope="col"' : ''}>${inline(c, ctx) || '—'}</${tag}>`;
+    `<${tag}${tag === 'th' ? ' scope="col"' : ''}>${inline(c, ctx) || (tag === 'th' ? '' : '—')}</${tag}>`;
   const thead = head.some((c) => plain(c))
     ? `<thead><tr>${head.map((c) => td(c, 'th')).join('')}</tr></thead>`
     : '';
   const tbody = body.map((r) => `<tr>${r.map((c) => td(c, 'td')).join('')}</tr>`).join('');
   return `<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>${thead}<tbody>${tbody}</tbody></table></div>`;
+}
+
+/** Width and height of a JPEG, from its start-of-frame marker. */
+function jpegSize(file) {
+  const b = readFileSync(file);
+  for (let i = 2; i < b.length;) {
+    const marker = b[i + 1];
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker))
+      return { height: b.readUInt16BE(i + 5), width: b.readUInt16BE(i + 7) };
+    i += 2 + b.readUInt16BE(i + 2);
+  }
+  throw new Error(`${file}: not a JPEG`);
+}
+
+/** A screenshot in a Safari-style window, like app-browser-frame. Selecting it opens it in full size. */
+function windowShot(src, text) {
+  const { width, height } = jpegSize(join(root, 'public', src));
+  return (
+    '<figure class="window"><div class="window-bar" aria-hidden="true"><span class="window-lights"><i></i><i></i><i></i></span><span class="window-address">Yaquoti Workflow</span></div>' +
+    `<a href="/${src}" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="Enlarge the screenshot"><img src="/${src}" width="${width}" height="${height}" alt="${esc(text)}" loading="lazy"></a></figure>`
+  );
+}
+
+/**
+ * A diagram of ours: "![what it shows](figures/name.svg)" on a line of its own. The SVG goes into the
+ * page itself, so its classes take the site's colours (styles/guide-figures.scss).
+ */
+function diagram(alt, file, ctx) {
+  const path = join(src, posix.join(posix.dirname(ctx.path), file));
+  const svg = readFileSync(path, 'utf8')
+    .trim()
+    .replace(/<svg /, `<svg role="img" aria-label="${esc(alt)}" `);
+  const name = posix.basename(file, '.svg');
+  return `<figure class="diagram diagram-${name}" tabindex="0">${svg}</figure>`;
+}
+
+/**
+ * Pictures of the mobile app, each in a phone: a ```phones block with one
+ * "ios|android | picture | what it shows | platform | status" to a line. Styled in styles/phone.scss.
+ */
+function phones(lines) {
+  const items = lines
+    .filter((l) => l.trim())
+    .map((l) => l.split('|').map((x) => x.trim()))
+    .map(([frame, name, alt, platform, status]) => {
+      const file = `${SHOTS}/${name}.jpg`;
+      const { width, height } = jpegSize(join(root, 'public', file));
+      const soon = frame === 'ios' ? ' soon' : '';
+      return `<figure><span class="phone phone-${frame}"><span class="phone-body"><span class="phone-screen"><span class="phone-status" aria-hidden="true">9:41</span><img src="/${file}" width="${width}" height="${height}" alt="${esc(alt)}" loading="lazy"></span></span></span><figcaption><strong>${esc(platform)}</strong><span class="badge${soon}">${esc(status)}</span></figcaption></figure>`;
+    });
+  return `<div class="phones">${items.join('')}</div>`;
+}
+
+/** The stores' own marks, for the cards below. */
+const STORE_MARKS = {
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17l9.2-8.5z" fill="#00c3ff"/><path d="M13.2 12 4 20.5l12.3-6.8z" fill="#ff3a44"/><path d="M13.2 12 4 3.5l12.3 6.8z" fill="#00d26a"/><path d="M16.3 10.3 20 12.3l-3.7 2-3.1-2.3z" fill="#ffc107"/></svg>',
+  apple:
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.9C6.9 7.3 5.4 8.2 4.6 9.7c-1.7 2.9-.4 7.2 1.2 9.6.8 1.2 1.7 2.4 2.9 2.4s1.6-.8 3-.8 1.8.8 3 .8 2-1.2 2.8-2.3c.9-1.3 1.2-2.6 1.3-2.7-.1 0-2.4-.9-2.4-4.1zM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg>',
+};
+
+/**
+ * Where to get the app: a ```stores block with one
+ * "play|apple | store | phone | code (figures/name.svg) | what to do | link" to a line. Without a
+ * link, the store is shown as coming soon.
+ */
+function stores(lines, ctx) {
+  const items = lines
+    .filter((l) => l.trim())
+    .map((l) => l.split('|').map((x) => x.trim()))
+    .map(([mark, store, phone, code, text, url]) => {
+      const svg = readFileSync(join(src, posix.join(posix.dirname(ctx.path), code)), 'utf8').trim();
+      const qr = url
+        ? svg.replace(/<svg /, `<svg role="img" aria-label="QR code for ${esc(store)}" `)
+        : svg.replace(/<svg /, '<svg aria-hidden="true" ');
+      const label = `${STORE_MARKS[mark]}<span><small>${url ? 'Get it on' : 'Coming soon to'}</small>${esc(store)}</span>`;
+      const button = url
+        ? `<a class="store-button" href="${esc(url)}" target="_blank" rel="noopener">${label}</a>`
+        : `<span class="store-button">${label}</span>`;
+      return `<li class="store${url ? '' : ' soon'}"><div class="store-head">${STORE_MARKS[mark]}<strong>${esc(store)}</strong><span>${esc(phone)}</span></div><div class="store-body"><div class="store-code">${qr}</div><p>${esc(text)}</p>${button}</div></li>`;
+    });
+  return `<ul class="stores">${items.join('')}</ul>`;
+}
+
+/** Short points side by side: a ```cards block with one "Title | Text" to a line. */
+function cards(lines, ctx) {
+  const items = lines
+    .filter((l) => l.trim())
+    .map((l) => l.split('|').map((x) => inline(x.trim(), ctx)))
+    .map(([t, d]) => `<li><strong>${t}</strong><span>${d}</span></li>`);
+  return `<ul class="cards${items.length % 3 ? '' : ' by-three'}">${items.join('')}</ul>`;
 }
 
 function callout(lines, ctx) {
@@ -341,6 +453,13 @@ function callout(lines, ctx) {
   );
   if (shot) {
     const text = plain(shot[1]);
+    // A page's first picture is <id>.jpg, its second <id>-2.jpg, and so on.
+    const n = (ctx.shots ?? 0) + 1;
+    const src = `${SHOTS}/${ctx.id}${n > 1 ? `-${n}` : ''}.jpg`;
+    if (existsSync(join(root, 'public', src))) {
+      ctx.shots = n;
+      return windowShot(src, `${ctx.title}${n > 1 ? ` (${n})` : ''} in Yaquoti Workflow`);
+    }
     return `<figure class="shot" role="img" aria-label="${esc(text)}"><span class="shot-label">Screenshot</span><figcaption>${inline(shot[1], ctx)}</figcaption></figure>`;
   }
   const emoji = /^(ℹ️|⚠️|💡)\s*/.exec(first);
@@ -415,7 +534,16 @@ function blocks(lines, ctx) {
       const code = [];
       while (++i < lines.length && !/^\s*```/.test(lines[i])) code.push(lines[i]);
       // Mermaid needs a renderer the site doesn't ship; every diagram in the guides repeats a table next to it.
-      if (lang !== 'mermaid') html.push(`<pre><code>${esc(code.join('\n'))}</code></pre>`);
+      if (lang === 'cards') html.push(cards(code, ctx));
+      else if (lang === 'phones') html.push(phones(code));
+      else if (lang === 'stores') html.push(stores(code, ctx));
+      else if (lang !== 'mermaid') html.push(`<pre><code>${esc(code.join('\n'))}</code></pre>`);
+      continue;
+    }
+    const fig = /^!\[([^\]]+)\]\((figures\/[\w-]+\.svg)\)$/.exec(line.trim());
+    if (fig) {
+      flush();
+      html.push(diagram(fig[1], fig[2], ctx));
       continue;
     }
     const h = /^(#{1,4})\s+(.*)$/.exec(line);
@@ -515,6 +643,15 @@ function glossaryLines(md) {
   return keep.join('\n');
 }
 
+/** "Related topics" lists only pages that exist: an article that isn't published yet is left out. */
+function withoutDeadTopics(sec, ctx) {
+  if (!/^related topics$/i.test(plain(sec.title))) return sec.lines;
+  return sec.lines.filter((line) => {
+    const m = /^\s*[-*]\s+\[[^\]]+\]\(([^)\s]+)\)/.exec(line);
+    return !m || resolveLink(m[1], ctx);
+  });
+}
+
 function renderModule(mod) {
   let md = readFileSync(join(src, mod.file), 'utf8');
   if (mod.glossary) md = glossaryLines(md);
@@ -527,6 +664,7 @@ function renderModule(mod) {
   };
   const newCtx = (shift = 0, path = mod.path) => ({
     id: mod.id,
+    title,
     path,
     shift,
     toc: [],
@@ -546,25 +684,55 @@ function renderModule(mod) {
   const shots = [];
   while (intro.length && (!intro[0].trim() || /^>\s*📷/.test(intro[0].trim()))) {
     const line = intro.shift();
-    if (line.trim()) shots.push(line);
+    if (line.trim() && SHOW_SCREENSHOTS) shots.push(line);
   }
   const first = intro.findIndex((l) => l.trim());
   let summary = '';
-  if (first >= 0 && !/^[#>|\-*\d]/.test(intro[first].trim())) {
+  let leadMd = '';
+  // A paragraph: not a heading, quote, table or list (but it may open with **bold**).
+  if (first >= 0 && !/^([#>|\-\d]|\*(?!\*))/.test(intro[first].trim())) {
     let end = first;
     while (end < intro.length && intro[end].trim()) end++;
-    summary = plain(intro.slice(first, end).join(' '));
-    intro = intro.slice(end);
+    const sentences = intro
+      .slice(first, end)
+      .join(' ')
+      .split(/(?<=[.!?]['’)*]*)\s+(?=[A-Z*[])/);
+    const len = (k) => plain(sentences.slice(0, k).join(' ')).length;
+    let n = 1;
+    // A very short first sentence takes the next one with it, even a long one.
+    while (n < sentences.length && len(n + 1) <= (len(n) < 70 ? LEAD_LENGTH + 80 : LEAD_LENGTH))
+      n++;
+    // A sentence ending in ":" introduces the list after it, so it stays with that list.
+    if (n > 1 && sentences[n - 1].endsWith(':')) n--;
+    leadMd = sentences.slice(0, n).join(' ');
+    summary = plain(leadMd);
+    const rest = intro.slice(end);
+    // The screenshot box comes after the whole introduction, including a list or table that follows it.
+    let at = 0;
+    while (at < rest.length && !rest[at].trim()) at++;
+    if (at < rest.length && /^([|\-]|\*\s|\d+\.)/.test(rest[at].trim())) {
+      while (at < rest.length && rest[at].trim()) at++;
+    } else at = 0;
+    intro = [
+      sentences.slice(n).join(' '),
+      ...rest.slice(0, at),
+      '',
+      ...shots.splice(0),
+      '',
+      ...rest.slice(at),
+    ];
   }
   intro = [...shots, '', ...intro];
 
   // The glossary is looked up, not read through, and a help article is short: each is one page.
   if (mod.glossary || mod.article) {
     const ctx = newCtx();
-    const html = [blocks(intro, ctx), ...secs.map((s) => blocks(s.lines, ctx))]
+    const html = [blocks(intro, ctx), ...secs.map((s) => blocks(withoutDeadTopics(s, ctx), ctx))]
       .filter(Boolean)
       .join('\n');
-    const kind = mod.glossary ? 'glossary' : 'tasks';
+    // "How-to guide" for pages with numbered steps; the others explain something.
+    const steps = lines.some((l) => /^\d+\. /.test(l));
+    const kind = mod.glossary ? 'glossary' : steps ? 'tasks' : 'overview';
     const items = ctx.toc
       .filter((t) => t.level === 2 && !/^related topics$/i.test(t.label))
       .map((t) => t.label);
@@ -572,7 +740,20 @@ function renderModule(mod) {
       id: mod.id,
       title,
       summary,
-      pages: [{ id: '', kind, title, summary, items, toc: ctx.toc, anchors: ctx.anchors, html }],
+      pages: [
+        {
+          id: '',
+          kind,
+          title,
+          summary,
+          // The summary is plain text (cards, search engines); the page itself keeps the links.
+          ...(/\]\(/.test(leadMd) && { lead: inline(leadMd, ctx) }),
+          items,
+          toc: ctx.toc,
+          anchors: ctx.anchors,
+          html,
+        },
+      ],
     };
   }
 
@@ -736,7 +917,11 @@ writeFileSync(
     `export const GUIDES: Readonly<Record<string, GuideContent>> = {\n${body}\n};\n\n` +
     `/** Sidebar groups, in order: each lists its page ids and the icon its pages use. */\n` +
     `export const GUIDE_GROUPS: readonly { readonly label: string; readonly icon: IconName; readonly ids: readonly string[] }[] = ${JSON.stringify(
-      GROUPS.map((g) => ({ label: g.label, icon: g.icon, ids: g.pages })),
+      GROUPS.map((g) => ({
+        label: g.label,
+        icon: g.icon,
+        ids: g.pages.map((p) => posix.basename(p)),
+      })),
       null,
       2,
     )};\n`,
@@ -748,3 +933,6 @@ if (broken) {
   console.error(`${broken} link(s) point at an anchor that doesn't exist`);
   process.exitCode = 1;
 }
+
+for (const [file, from] of MISSING)
+  console.warn(`  ! not on the site: ${file}, linked from ${[...from].join(', ')}`);

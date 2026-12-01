@@ -31,7 +31,7 @@ The list shows only active groups of that kind that the process doesn't have yet
 
 ## Rename a group's link name
 
-Select **Rename Link** on the group's row, enter a name of up to 20 characters, and select **Confirm**. The link name is what the group is called inside this process only: in step approver and activity choices, and on its requests. The group itself keeps its name.
+Select **Rename Link** on the group's row, enter a name, and select **Confirm**. The link name is what the group is called inside this process only: in step approver and activity choices, and on its requests. The group itself keeps its name.
 
 ## Preview a group's members
 

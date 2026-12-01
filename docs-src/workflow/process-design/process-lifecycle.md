@@ -4,7 +4,7 @@
 
 Once a process is built, you manage it from its card in the process list: hold it to stop new requests for a while, move it, copy it, export it to another system, or delete it.
 
-Each action needs its own **Process** permission in your system role: **Hold**, **Move**, **Clone**, **Export**, **Import**, **Delete** or **Generate Google Form Link**. See [System roles](../administration/system-roles.md).
+Your system role needs the **Process** permission of each action: **Hold**, **Move**, **Clone**, **Export**, **Import**, **Delete** or **Generate Google Form Link**. See [System roles](../administration/system-roles.md).
 
 To open the process list, go to **Configuration** > **Process Management** > **Service Catalog**, then open the category and the sub category. Most actions are on a card's menu, under **Actions**.
 
@@ -29,11 +29,11 @@ Hold a process to stop new requests while you change it, or for a fixed period s
 
 To release a held process, select **Actions** > **UnHold**.
 
-With a period, the process is held from the start of the **From** date and released automatically at the start of the **To** date. The card shows both dates. Requests already raised carry on through their steps; users who have the request form open are told the process is no longer available. See [Submit a request](../requests/new-request-submit.md).
+With a period, the process is held from the start of the **From** date and released automatically at the start of the **To** date. The card shows both dates. Requests already raised carry on through their steps. Users who have the request form open when you hold the process may see a warning, and can't submit it. See [Submit a request](../requests/new-request-submit.md).
 
 > ⚠️ **Holding a process deletes its Google Form for good.** Anyone with the link can no longer submit through it. Generate a new link after you release the process.
 
-When you release a process, or its period ends, your licence's limit on active processes is checked. If the limit has been reached, the process stays held. See [Licence and version](../administration/system-information.md).
+When you release a process, or its period ends, your license's limit on active processes is checked. If the limit has been reached, the process stays held. See [License and version](../administration/system-information.md).
 
 ## Move a process to another sub category
 
@@ -51,7 +51,7 @@ Clone a process to build a similar one without starting from scratch.
 2. Optionally, change **Used as SubRequest Only**.
 3. Select **Confirm**.
 
-The copy is created in the same sub category with a number added to its title. It has the same steps, forms, approvers, groups, rules, template and settings, but no requests and no Google Form. A copy of a held process is also held, with no end date. If your licence's limit on processes has been reached, no copy is made.
+The copy is created in the same sub category with a number added to its title. It has the same steps, forms, approvers, groups, rules, template and settings, but no requests and no Google Form. A copy of a held process is also held, with no end date. If your license's limit on processes has been reached, no copy is made.
 
 ## Export a process
 
@@ -63,16 +63,16 @@ Open the card's menu and select **Actions** > **Export**. Your browser downloads
 2. Drop one or more exported JSON files on the dialog, or select it to choose them.
 3. Select **Confirm**.
 
-A report lists each file with its result; you also get a [notification](../requests/notifications.md) when the import finishes. An imported process keeps its settings, including **Used as SubRequest Only** and whether it was held, and uses the default site. A number is added to its title if the sub category already has one with the same title. A file is refused if your licence's limit on processes has been reached.
+A report lists each file with its result; you also get a [notification](../requests/notifications.md) when the import finishes. An imported process keeps its settings, including **Used as SubRequest Only** and whether it was held, and uses the default site. A number is added to its title if the sub category already has one with the same title. A file is refused if your license's limit on processes has been reached.
 
 > ⚠️ **An imported process has no groups, so it shows Invalid.** No one can request it until you assign its groups on the [Groups tab](process-groups-tab.md) and check that each step has an approver.
 
-Steps keep the approvers named in the file. [TO VERIFY: whether step approvers stay correct when the file comes from a different system]
+Steps keep the approvers named in the file.
 
 ## Work on several processes at once
 
 1. Select **Select**.
-2. Select the check box on up to four process cards.
+2. Select the checkbox on up to four process cards.
 3. Open **Actions** and select **Export**, **Clone**, **Delete** or **Move To**.
 4. Confirm if asked.
 

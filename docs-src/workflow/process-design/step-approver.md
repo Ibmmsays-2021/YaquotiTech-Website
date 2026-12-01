@@ -4,7 +4,7 @@
 
 Every approval step needs someone to act on it. Give it an approval group when several people can share the work, so any member can pick up a request; give it a single approver when only one person may act.
 
-To change the approver, your system role needs the **Update Process** permission; creating a group from the step also needs **Create Group**. See [System roles](../administration/system-roles.md).
+To change the approver, your system role needs the **Process** > **Update** permission; creating a group from the step also needs **Group** > **Create**. See [System roles](../administration/system-roles.md).
 
 You choose the approver when you [add a step](steps-and-flow.md). To change it later, go to **Configuration** > **Process Management** > **Service Catalog**, open the process and select the **Steps** tab.
 
@@ -21,7 +21,7 @@ You choose the approver when you [add a step](steps-and-flow.md). To change it l
 
 A step has either a group or one approver, never both: choosing one clears the other, and you can't save with neither. How approvers then pick up or are assigned work is explained in [Pick up and assign requests](../requests/pick-up-and-assign.md).
 
-A new approver applies to requests submitted afterwards. For a request already in progress, the approver can be changed on the request itself; see [Dynamic actions](../requests/dynamic-actions.md).
+A new approver applies only to requests submitted afterwards.
 
 > ℹ️ **A single approver turns off Requester Can Assign Approver.** Requesters can choose an approver only from groups, so saving a new single approver switches that option off for the step and clears its groups. See [Requester actions](step-requester-actions.md).
 

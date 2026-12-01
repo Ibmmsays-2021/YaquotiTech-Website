@@ -24,12 +24,18 @@ export abstract class ProductPageBase {
     return this.i18n.link(`systems/${this.productId()}${sub ? `/${sub}` : ''}`);
   }
 
-  protected setSeo(title: string | undefined, description: string, sub = ''): void {
+  protected setSeo(
+    title: string | undefined,
+    description: string,
+    sub = '',
+    jsonLd: readonly object[] = [],
+  ): void {
     const name = this.i18n.t(this.product().name);
     this.seo.set({
       title: title ? `${title} — ${name}` : name,
       description,
       path: `systems/${this.productId()}${sub ? `/${sub}` : ''}`,
+      jsonLd,
     });
   }
 }

@@ -1,39 +1,47 @@
 # Positions and position levels
 
-> 📷 Screenshot needed: **Configuration** > **User Management** > **Positions**, with the **Users with Position** panel open
+> 📷 Screenshot needed: **Configuration** > **User Management** > **Positions**, showing several positions with their switches, and the **Users with Position** panel open for one of them
 
-A position is a job title, such as *Accountant*. A position level is a grade, such as *Senior*. Every employee has one of each, and groups can select their members by them. See [User groups](../process-design/user-groups.md).
+Every employee has a position and a position level. Group rules can match either one, for example to have every *Manager* in the requester's department approve a step; see [User groups](../process-design/user-groups.md).
 
-To manage them, your system role needs the **Position** and **Position Level** permissions. See [System roles](system-roles.md).
+Your system role needs the **Position** and **Position Level** permissions. See [System roles](system-roles.md).
 
-Both are under **Configuration** > **User Management**: **Positions** and **Position Levels**.
+To open them, go to **Configuration** > **User Management**, then select **Positions** or **Position Levels**. The two screens work the same way.
+
+## Positions
+
+A position is an employee's job title, such as *HR Officer* or *Accountant*.
+
+## Position levels
+
+A position level is an employee's grade, independent of their job title, such as *Specialist*, *Supervisor* or *Manager*.
 
 ## Create a position or position level
 
-1. Open **Positions** or **Position Levels** and select **New**.
-2. Enter the **Position Name** or **Position Level Name**.
+1. Select **New**.
+2. Enter the **Position Name** or **Position Level Name**. It must be unique, ignoring capitals.
 3. Select **Submit**.
 
-The name is required, 2 to 20 characters, and must be unique.
+## Rename a position or position level
 
-## Edit a position or position level
+Open the row's **Options** menu and select **Edit**, change the name, and select **Submit**. Employees and group rules that use it keep it under the new name. An inactive one can't be edited.
 
-Open its **Options** menu and select **Edit**. Inactive ones can't be edited.
+## See who has a position or position level
 
-## See who has a position or level
-
-Open its **Options** menu and select **Preview Users**.
+Open the row's **Options** menu and select **Preview Users**. The panel lists the employees who have it, and you can open each one's record from there.
 
 ## Deactivate or activate a position or position level
 
-Use the switch in its row. Group rules based on it stop matching while it is inactive, and match again when you activate it.
+1. Use the switch on the row.
+2. Confirm.
 
-> ⚠️ **Deactivating a position removes it from every user who has it.** Those users have no position until you give them one again; activating the position doesn't restore it. See [Users](users.md).
+While one is inactive, it can't be chosen for employees, and group rules that name it stop counting until you activate it again.
 
-A position level can't be deactivated while any user has it. Move those users to another level first.
+> ⚠️ **Deactivating moves everyone who has it to Default.** A message asks you to confirm first. Each assigned employee's position or position level becomes *Default* straight away, and activating it again doesn't give it back. Check **Preview Users** first, and set the right value on those employees afterwards.
 
 ## Related topics
 
-- [Users](users.md)
-- [Organization structure](organization-structure.md)
+- [Employees](users/employees.md)
 - [User groups](../process-design/user-groups.md)
+- [Approval groups](../process-design/approval-groups.md)
+- [Organization structure](../administration/organization-structure.md)

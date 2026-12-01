@@ -4,7 +4,7 @@
 
 Admin actions decide what the process's [request admins](request-admin-groups.md) can do while a request is at a step. The tab has one option, **Can Stop SLA**: it lets request admins pause a request's deadline at this step and resume it later, so time spent waiting on something outside the approver's control doesn't count against the step.
 
-To change it, your system role needs the **Update Process** permission. See [System roles](../administration/system-roles.md).
+To change it, your system role needs the **Process** > **Update** permission. See [System roles](../administration/system-roles.md).
 
 To open it, go to **Configuration** > **Process Management** > **Service Catalog**, open the process, select the **Steps** tab, select an approval step and open **Admin Actions**.
 

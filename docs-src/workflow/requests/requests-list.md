@@ -1,73 +1,76 @@
 # Requests list
 
-> 📷 Screenshot needed: **Requests**, the filter list on the left with counts, and the table showing **Request ID**, **Process Name**, **Requester**, **Current Step** and **Request Status**
+> 📷 Screenshot needed: **Requests**, with the side lists showing counts (a red dot on **Make An Action**), the **Filter** panel open with **Request Content**, **From** and **To**, and the table with its default columns
 
-The requests list is where you find every request you're involved in: the ones you raised, the steps waiting for you, and the requests you administer. Each request appears once, at its current step.
+**Requests** gathers every request you have a part in: the ones you raised, the ones waiting for you, and the ones you manage. Side lists sort them by what you need to do, so you can start with the work that waits for you.
 
-To open it, select **Requests** in the top menu. Select a row to open the request. See [Request details](request-details.md).
+To open it, select **Requests** in the main menu. Select a row to open the request; see [Request details](request-details.md).
 
-## Filters
+## Side lists
 
-The list on the left sorts requests by what you need to do with them. Each filter shows how many requests it holds. Empty filters are hidden; turn on **Show All Filters** to see them.
+Each list shows how many requests it holds. Lists with nothing in them are hidden; turn on **Show All Filters** to see them all. What you are on a request decides the lists it appears in; see [Roles](../concepts/roles.md).
 
-| Filter | Shows requests where |
+| List | What it holds |
 |---|---|
-| **All** | You're involved in any of the ways below. |
-| **Pick** | A step is waiting in the queue of an approval group you're in. Pick it to work on it. See [Pick up and assign requests](pick-up-and-assign.md). |
-| **Assign** | A step of a request you administer is waiting in the queue, ready for you to assign. |
-| **Assigned To You** | A request admin assigned a step to you, and you haven't accepted or declined it yet. |
-| **Make An Action** | You've picked or accepted a step and it's waiting for your decision. See [Approve or decline a step](decide-on-a-step.md). |
-| **Make An Update** | An approver held a request for correction and is waiting for you to update it. See [Hold a request for correction](hold-for-correction.md). |
-| **Held By You** | You held a request for correction and it hasn't been updated yet. Once it's updated, it's back under **Make An Action**. |
-| **Stopped SLA** | The deadline of a step you approve has been stopped. See [Request deadlines and escalation](request-sla.md). |
-| **From Escalation** | A step you approve or administer is past its deadline and has been escalated. |
-| **Waiting Sub Request** | A step you approve is waiting for its required sub-requests to finish. See [Sub-requests](sub-requests.md). |
-| **Managed By You** | You're a request admin of the request. |
-| **Assigned By You** | You assigned one of its steps to someone. |
-| **My Requests** | You raised the request. |
-| **On My Behalf** | Someone raised the request in your name. |
-| **Closed** | A request you raised has finished: completed, rejected or cancelled. |
-| **Archive** | You took a decision on one of its steps. |
+| **All** | Every request that appears in any of the lists below. |
+| **Pick** | Steps waiting for an approver to pick them up, where you are one of the approvers. See [Pick up and assign requests](pick-up-and-assign.md). |
+| **Stopped SLA** | Steps you approve whose deadline is stopped. See [Request deadlines and escalation](request-sla.md). |
+| **Assigned To You** | Steps a request admin assigned to you, waiting for you to accept or decline. |
+| **Assign** | Waiting steps of requests you administer, which you can assign to an approver. |
+| **Make An Action** | Steps you picked up, waiting for your decision. A red dot shows when there are any. See [Approve or decline a step](decide-on-a-step.md). |
+| **Make An Update** | Requests held for correction back to you. An orange dot shows when there are any. See [Hold a request for correction](hold-for-correction.md). |
+| **Updated** | Requests you held for correction that have been corrected and wait for you. |
+| **Held By You** | Requests you held for correction that are still waiting for the correction. |
+| **Managed By You** | Requests you administer. |
+| **Assigned By You** | Requests in which you assigned a step to an approver. |
+| **From Escalation** | Escalated steps of requests you administer or approve. |
+| **My Requests** | Requests you submitted, including those you raised on behalf of someone else. |
+| **On My Behalf** | Requests someone else raised on your behalf. |
+| **Closed** | Requests you submitted that have finished or were cancelled. |
+| **Waiting Sub Request** | Steps you approve that wait for required sub-requests. See [Sub-requests](sub-requests.md). |
+| **Archive** | Requests in which you acted on an approval step. |
 
-> ℹ️ **Counts can lag behind by up to two minutes.** The list itself reloads within seconds when a request changes, and shows **Updates automatically** at the top. To reload now, select the refresh button.
+> ⚠️ **An escalated step moves to From Escalation.** Once a step is escalated, it leaves **Pick**, **Assign**, **Stopped SLA** and **Make An Action**, and stays in **From Escalation** until it's finished, even after someone picks it up. The escalation group and the request admins work on it from there. See [Request deadlines and escalation](request-sla.md).
 
-A step whose approver or approval group no longer exists doesn't appear in **Pick**. A request admin has to give it a new approver. See [Steps without an approver](incidents.md).
+> ℹ️ **A step that has no approver anymore moves to Incident Requests.** This happens when its approver or approval group is deactivated, deleted, or removed for any other reason. For more, see [Steps without an approver](incidents.md).
+
+> ℹ️ **The numbers next to the list names refresh every 2 minutes.** The list itself updates within a few seconds of a change, so for a short time a number may not match the list. For example, after you pick up a request, it leaves **Pick** right away, but the number next to **Pick** can take up to 2 minutes to go down.
 
 ## Columns
 
-| Column | What it shows |
-|---|---|
-| **Request ID** and **Request Code** | The request's number and code. Quote either when you contact someone about a request. |
-| **Process Name** | The service that was requested. |
-| **Requester** | The person the request is for. For a request raised on someone's behalf, this is that person. |
-| **Current Step** | The step the request is at now. |
-| **Request Status** | Where the request stands, for example **Processing** or **Completed**. See [Request and step statuses](../concepts/statuses.md). |
-| **Request Type** | **Manual** for a request raised on the form, **Bulk** for one imported from Excel, **Google Form** for one received from a Google Form. |
-| **Priority** | The process's priority: **Low**, **Normal**, **High** or **Emergency**. |
-| **Due Date** | When the whole request should be finished. |
-| **Conclusion** | The conclusion recorded on the request, if any. |
-| **Tags** | Your own tags on the request. Other people don't see your tags. |
+The table starts with **Request ID**, **Process Name**, **Requester**, **Request Status**, **Creation Date** and **Request Type**. You can add **Current Step**, **Priority**, **Due Date**, **Conclusion**, **Request Code** and **Tags**.
 
-To change which columns you see, use **Choose Columns** above the table.
+- **Requester** is the person the request is for. For a request raised on someone's behalf, that's them, not the person who submitted it.
+- **Request Type** is **Manual** for a request raised from the form, **Bulk** for one raised from an Excel file, or **Google Form** for one raised through a Google Form link.
+- **Tags** shows your own tags; see [Request details](request-details.md#additional-info).
 
-## Search for a request
+For what each status means, see [Request and step statuses](../concepts/statuses.md).
 
-1. Type or pick a value in the filter under a column heading, for example **Request ID** or **Request Status**.
-2. Press Enter.
+The newest requests come first. To sort by another column, select its heading: **Request ID**, **Process Name**, **Requester**, **Request Status**, **Creation Date**, **Due Date** or **Priority**. Select it again to reverse the order.
 
-To search the content of requests, select **Filter** and use these fields:
+## Filter the list
 
-| Field | Details |
-|---|---|
-| **Request Content** | Finds requests whose form values or notes contain the text. At least 3 characters. Fields you're not allowed to see aren't searched. |
-| **From** and **To** | Limit the list to requests created between these dates. |
+1. Select a side list.
+2. Type in the filter box under a column heading and press Enter. For **Request Status** and **Request Type**, choose one or more values instead.
+3. To search the content of requests or by creation date, select **Filter**, fill in **Request Content**, **From** or **To**, and select **Search**.
 
-The search applies to the filter you have selected on the left. To search all your requests, select **All** first.
+**Request Content** finds requests where the text appears in a form value you can see, or in a note left when a step was decided, cancelled or assigned. Type at least 3 characters; a shorter search finds nothing. The same goes for the **Tags** column filter.
+
+**Creation Date**, **Due Date** and **Priority** have no column filter. Select **Clear All** to remove every filter.
+
+When you open a request from a filtered list, **Previous Request** and **Next Request** move through that same list. See [Request details](request-details.md).
+
+## Choose the columns
+
+Open **Choose Columns** and tick the columns to show; at least one must stay. Drag a column heading to move it. Your choice lasts until you leave the page.
 
 ## Related topics
 
 - [Request details](request-details.md)
-- [Request and step statuses](../concepts/statuses.md)
-- [Pick up and assign requests](pick-up-and-assign.md)
 - [Submit a request](new-request-submit.md)
-- [Home page](home.md)
+- [Request and step statuses](../concepts/statuses.md)
+- [Roles](../concepts/roles.md)
+- [Pick up and assign requests](pick-up-and-assign.md)
+- [Approve or decline a step](decide-on-a-step.md)
+- [Request deadlines and escalation](request-sla.md)
+- [Steps without an approver](incidents.md)

@@ -1,150 +1,108 @@
-// TODO: real API reference — placeholder endpoints, base URL, parameters and payloads.
-import {
-  placeholderApiAuth,
-  placeholderApiErrors,
-  placeholderApiFormat,
-  placeholderApiVersioning,
-} from '../../placeholders';
-import type { ApiReference } from '../../types';
+// The Workflow REST API. URLs, fields and sample responses were taken from the backend
+// (Workflow-BETA) and checked against its running API; the IDs and names in them are made up.
+import type { ApiGroup, ApiReference } from '../../types';
+import { authentication } from './api/authentication';
+import { catalog } from './api/catalog';
+import { notifications } from './api/notifications';
+import { organization } from './api/organization';
+import { requests } from './api/requests';
+import { BASE_URL, both } from './api/shared';
+import { users } from './api/users';
+
+/** Publishes only these endpoints of a group. */
+const only = (group: ApiGroup, ...ids: readonly string[]): ApiGroup => ({
+  ...group,
+  endpoints: group.endpoints.filter((e) => ids.includes(e.id)),
+});
 
 export const api: ApiReference = {
-  overview: {
-    en: 'The Workflow REST API lets other systems start requests, act on them and read process data. All endpoints use JSON over HTTPS.',
-    ar: 'تتيح واجهة Workflow البرمجية للأنظمة الأخرى بدء الطلبات واتخاذ الإجراءات عليها وقراءة بيانات العمليات. تستخدم جميع النقاط JSON عبر HTTPS.',
-  },
-  baseUrl: 'https://api.yaquotitech.com/workflow/v1',
-  format: placeholderApiFormat,
-  versioning: placeholderApiVersioning,
-  auth: placeholderApiAuth,
-  authExample: `curl https://api.yaquotitech.com/workflow/v1/processes \\
-  -H "Authorization: Bearer <API_KEY>"`,
+  overview: both(
+    'The Workflow REST API lets other systems browse the service catalog, submit and read requests, and manage users.',
+  ),
+  baseUrl: BASE_URL,
+  format: both(
+    'JSON over HTTPS, UTF-8. Dates use ISO 8601 in UTC. Replace {your-domain} with the address of your system.',
+  ),
+  versioning: both('The URL has no version number. The API matches the release your system runs.'),
+  auth: both(
+    'Send an access token in the Authorization header to act as a user, or an integration key in the X-Api-Key header to act as another system. Get a token from Sign in. An administrator creates integration keys under Configuration > Developer Space > Integration Keys; the key’s system role decides what it may do. When both headers are sent, the token is used.',
+  ),
+  authExample: `# As a user
+curl '${BASE_URL}/UserProfile' \\
+  -H 'Authorization: Bearer <TOKEN>'
+
+# As another system
+curl '${BASE_URL}/UserProfile' \\
+  -H 'X-Api-Key: <INTEGRATION_KEY>'`,
+  headers: [
+    {
+      name: 'Authorization',
+      type: 'Bearer <TOKEN>',
+      required: false,
+      desc: both('The access token from Sign in. Required unless you send X-Api-Key.'),
+    },
+    {
+      name: 'X-Api-Key',
+      type: '<INTEGRATION_KEY>',
+      required: false,
+      desc: both('An integration key, instead of a token.'),
+    },
+    {
+      name: 'Content-Type',
+      type: 'application/json',
+      required: false,
+      desc: both('Required when the call has a JSON body.'),
+    },
+    {
+      name: 'Accept-Language',
+      type: 'en-US | ar',
+      required: false,
+      desc: both('The language of messages. Default en-US.'),
+    },
+    {
+      name: 'X-Time-Zone',
+      type: 'IANA time zone',
+      required: false,
+      desc: both('The caller’s time zone, such as Asia/Riyadh. Default UTC.'),
+    },
+  ],
   groups: [
-    {
-      id: 'processes',
-      title: { en: 'Processes', ar: 'العمليات' },
-      endpoints: [
-        {
-          id: 'list-processes',
-          method: 'GET',
-          path: '/processes',
-          title: { en: 'List processes', ar: 'عرض العمليات' },
-          summary: { en: 'List published processes.', ar: 'عرض العمليات المنشورة.' },
-          params: [
-            {
-              name: 'cursor',
-              type: 'string',
-              required: false,
-              desc: { en: 'Cursor from the previous page.', ar: 'المؤشر من الصفحة السابقة.' },
-            },
-            {
-              name: 'limit',
-              type: 'integer',
-              required: false,
-              desc: {
-                en: 'Items per page (1–100, default 20).',
-                ar: 'العناصر في كل صفحة (1–100، الافتراضي 20).',
-              },
-            },
-          ],
-          response: `{
-  "items": [
-    { "id": "proc_leave", "name": "Leave request", "version": 3, "published": true }
+    authentication,
+    catalog,
+    only(requests, 'submit-request', 'get-request'),
+    // Not published for now. To show them, import `approvals` from './api/approvals' and
+    // `bulkRequests` from './api/requests'.
+    // approvals,
+    // bulkRequests,
+    users,
+    organization,
+    only(notifications, 'list-notifications'),
   ],
-  "next": null
+  errors: {
+    overview: both(
+      'Errors carry a Message you can show to people and a TraceId to give to support; the TraceId is also in the X-Trace-Id header. A body that fails validation is answered with an errors object that names each field. Some business rules are answered with 500 instead of 400, so read the Message before you retry.',
+    ),
+    codes: [
+      { status: '400', meaning: both('The request isn’t valid, or a rule doesn’t allow it.') },
+      { status: '401', meaning: both('The token or key is missing, wrong or expired. No body.') },
+      { status: '402', meaning: both('The license has expired or its limit is reached.') },
+      {
+        status: '403',
+        meaning: both('The sign-in details are wrong, or the caller isn’t allowed to do this.'),
+      },
+      { status: '404', meaning: both('The item doesn’t exist.') },
+      {
+        status: '429',
+        meaning: both(
+          'Too many calls: more than 300 a minute, or 10 a minute for Sign in. Wait and try again.',
+        ),
+      },
+      { status: '500', meaning: both('A rule doesn’t allow the action, or the server failed.') },
+    ],
+    example: `{
+  "Success": false,
+  "Message": "Invalid username or password.",
+  "TraceId": "baa63d69c45c605f5bcafa6bb55b344b"
 }`,
-        },
-      ],
-    },
-    {
-      id: 'requests',
-      title: { en: 'Requests', ar: 'الطلبات' },
-      endpoints: [
-        {
-          id: 'create-request',
-          method: 'POST',
-          path: '/requests',
-          title: { en: 'Start a request', ar: 'بدء طلب' },
-          summary: {
-            en: 'Start a new request on a published process.',
-            ar: 'بدء طلب جديد على عملية منشورة.',
-          },
-          params: [
-            {
-              name: 'processId',
-              type: 'string',
-              required: true,
-              desc: { en: 'The published process to run.', ar: 'العملية المنشورة المراد تشغيلها.' },
-            },
-            {
-              name: 'fields',
-              type: 'object',
-              required: true,
-              desc: { en: 'Values for the process form fields.', ar: 'قيم حقول نموذج العملية.' },
-            },
-          ],
-          request: `{
-  "processId": "proc_leave",
-  "fields": { "from": "2026-12-01", "to": "2026-12-05", "reason": "Annual leave" }
-}`,
-          response: `{
-  "id": "req_10482",
-  "status": "in_progress",
-  "currentStep": "Line manager approval"
-}`,
-        },
-        {
-          id: 'get-request',
-          method: 'GET',
-          path: '/requests/{id}',
-          title: { en: 'Get a request', ar: 'جلب طلب' },
-          summary: {
-            en: 'Get a request with its status and activity history.',
-            ar: 'جلب طلب مع حالته وسجل نشاطه.',
-          },
-          params: [
-            {
-              name: 'id',
-              type: 'string',
-              required: true,
-              desc: { en: 'The request id, in the path.', ar: 'معرّف الطلب في المسار.' },
-            },
-          ],
-          response: `{
-  "id": "req_10482",
-  "status": "approved",
-  "history": [
-    { "at": "2026-11-20T09:12:00Z", "by": "a.hassan", "action": "approve" }
-  ]
-}`,
-        },
-        {
-          id: 'act-on-request',
-          method: 'POST',
-          path: '/requests/{id}/actions',
-          title: { en: 'Act on a request', ar: 'اتخاذ إجراء على طلب' },
-          summary: {
-            en: 'Approve, reject or return a request on behalf of a performer.',
-            ar: 'الموافقة على طلب أو رفضه أو إعادته نيابة عن المنفذ.',
-          },
-          params: [
-            {
-              name: 'action',
-              type: '"approve" | "reject" | "return"',
-              required: true,
-              desc: { en: 'What to do with the request.', ar: 'الإجراء المطلوب على الطلب.' },
-            },
-            {
-              name: 'comment',
-              type: 'string',
-              required: false,
-              desc: { en: 'Shown in the request history.', ar: 'يظهر في سجل الطلب.' },
-            },
-          ],
-          request: `{ "action": "approve", "comment": "Approved" }`,
-          response: `{ "id": "req_10482", "status": "approved" }`,
-        },
-      ],
-    },
-  ],
-  errors: placeholderApiErrors,
+  },
 };

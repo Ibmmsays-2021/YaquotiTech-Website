@@ -17,11 +17,7 @@ To open them, go to **Configuration** > **Activity Center** > **Activity Templat
 5. To add a request's details, select a variable in the variables panel to copy it, and paste it into the message.
 6. Select **Submit**.
 
-| Field | Details |
-|---|---|
-| **Activity Name** | Required. 3 to 50 characters, with no space at the start or end. Must be unique among the active templates of the same type. |
-| **Title**, **Subject** | Email only. Required. 3 to 50 characters each. |
-| Message | Required. At least 3 characters. |
+The **Activity Name** must be unique among the active templates of the same type.
 
 The variables panel offers details of the request (such as its number, code, status and link) and of the requester (such as name, email, position, site, department and [additional fields](../administration/additional-fields.md)). Choose a process to see the variables for its form fields, or an integration to use a value from its response; see [Integration factories](integrations.md). Each variable is replaced with the request's value when the message is sent.
 
@@ -29,7 +25,7 @@ The type can't be changed after the template is created. To send the same messag
 
 ## Edit a template
 
-Open the template's options menu and select **Edit**. To read it without changing it, select **Details**.
+Open the template's **Options** menu and select **Edit**. To read it without changing it, select **Details**.
 
 > ℹ️ **Changes don't reach requests already in progress.** A request copies its step activities' messages when it's raised, so a change applies to requests raised afterwards. A logic rule's **Send Notification** action is the exception: it always sends the template's current text.
 
@@ -39,7 +35,7 @@ Use the switch on the template's row. A deactivated template can't be opened or 
 
 > ⚠️ **Rules that use a deactivated template stop sending it.** A **Send Notification** action with a deactivated template sends nothing. Check the processes that use a template before you deactivate it.
 
-Replace it in the steps' activities as well. [TO VERIFY: what a step activity still set to a deactivated template sends on requests raised afterwards]
+Replace it in the steps' activities as well.
 
 If another active template of the same type has the same name, you can't activate the template. Rename one of them first.
 

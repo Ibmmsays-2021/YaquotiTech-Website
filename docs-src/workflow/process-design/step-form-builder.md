@@ -4,7 +4,7 @@
 
 Each step has its own form. The **Submit** step's form is the request form that requesters fill in when they [submit a request](../requests/new-request-submit.md); an approval step's form is filled in by the approver when they [act on the step](../requests/decide-on-a-step.md). **Complete** and **Cancel** have no form.
 
-To change a form, your system role needs the **Update Process** permission. See [System roles](../administration/system-roles.md).
+To change a form, your system role needs the **Process** > **Update** permission. See [System roles](../administration/system-roles.md).
 
 To open it, go to **Configuration** > **Process Management** > **Service Catalog**, open the category, the sub category and the process, select the **Steps** tab, select the step and open **Form Builder**. The form builder works on large screens only; on a smaller screen the tab shows a message instead.
 
@@ -39,7 +39,7 @@ When the requester must enter a list, such as several items or travellers, use *
 
 Drag **Upload** from the **File** group onto the form. In its settings you can limit the file types and the file size; the default maximum is 45 MB per file.
 
-Files are saved inside the request itself, not in a separate file store, so they stay with the request. Because a whole submission travels as one, it can carry only about 35 MB of files in total, whatever each **Upload** field allows. [TO VERIFY: the practical total of attached files per submission]
+Files are saved inside the request itself, not in a separate file store, so they stay with the request. Because a whole submission travels as one, it can carry only about 35 MB of files in total, whatever each **Upload** field allows.
 
 ## Make a field required or validate it
 

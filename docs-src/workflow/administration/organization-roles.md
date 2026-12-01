@@ -1,55 +1,62 @@
 # Organization roles
 
-> 📷 Screenshot needed: **Configuration** > **Organization** > **Organization Roles**, **Regional Roles** tab, showing a role with the users associated to it
+> 📷 Screenshot needed: **Configuration** > **Organization** > **Organization Roles**, on the **Site Roles** tab, showing two role cards with their user and site counts and one card's menu open showing **Associate**, **Edit** and **Delete**
 
-Organization roles name the positions of responsibility in your organization, such as a regional manager or a site HR officer, and who holds each one. Groups can then select their members by role instead of by name, so when someone new takes on a role, you change it in one place.
+An organization role is a responsibility that one person holds for a part of the organization, such as *HR Manager* for the whole organization or *Site Manager* for each site. Group rules can match the people who hold a role, so approvals follow the role rather than a named person; see [User groups](../process-design/user-groups.md).
 
-Each role has a scope:
+There are four kinds, each on its own tab:
 
-| Tab | The role is held | Example |
-|---|---|---|
-| **Organization Roles** | Once, for the whole organization | Chief Executive |
-| **Regional Roles** | Once in each region | Regional Manager |
-| **Site Roles** | Once at each site | Site Administrator |
-| **Department Roles** | Once in each department of each site | HR Officer |
+- **Organization Roles**: one person for the whole organization, such as *Chief Financial Officer*.
+- **Regional Roles**: one person for each region, such as *Regional Director*.
+- **Site Roles**: one person for each site, such as *Site Manager*.
+- **Department Roles**: one person for each department at each site, such as *Department Coordinator*.
 
-To manage organization roles, your system role needs the **Organization Roles** permissions. See [System roles](system-roles.md).
+To manage roles, your system role needs the **Organization Roles** permissions. See [System roles](system-roles.md).
 
 To open them, go to **Configuration** > **Organization** > **Organization Roles**.
 
-## Create an organization role
+## Create a role
 
 1. Select **New**.
-2. Under **Select Role**, choose the scope.
-3. Enter a **Role Name**, and optionally a **Role Description**.
+2. In **Select Role**, choose **Organization Role**, **Regional Role**, **Site Role** or **Department Role**.
+3. Enter a unique **Role Name**, and optionally a **Role Description**.
 4. Select **Submit**.
 
-| Field | Details |
-|---|---|
-| **Role Name** | Required. 2 to 30 characters. Must be unique within its scope. |
-| **Role Description** | Optional. Up to 80 characters. |
+> ℹ️ **A role's kind can't be changed later.** Check that you chose the right kind before you submit.
 
-## Associate users with a role
+Next, choose who holds the role.
 
-1. Open the role's tab and select **Associate** on the role.
-2. Choose the user who holds the role. For a regional, site or department role, choose one user for each region, site or site department listed.
+## Choose who holds a role
+
+1. On the role's tab, open the card's menu and select **Associate**.
+2. For an organization role, choose one employee in **Associate User**. For the other kinds, each region, site or department at a site has its own row: choose a person in **Select User**, or leave the row empty.
 3. Select **Submit**.
 
-You can also choose the holders of regional, site and department roles when you create or edit a region, site or department. See [Organization structure](organization-structure.md).
+Each row lists only the people who work there: in that region, at that site, or in that department at that site. An organization role card shows who holds it, or **No associated user**; the other cards show how many people hold the role and in how many places.
 
-## Edit an organization role
+You can also choose role holders while editing a region, site or department, under **Regional Roles**, **Site Roles** or **Department Roles**. See [Organization structure](organization-structure.md).
 
-Select **Edit** on the role and change its name or description.
+> ℹ️ **A role rule matches every holder of the role.** A group rule such as *Site Role Is Site Manager* matches the site manager of every site. To reach one person, combine it with another rule; in an approval group, *Site Same As Requester* narrows it to the requester's site. See [Approval groups](../process-design/approval-groups.md).
 
-## Delete an organization role
+While a region or site is inactive, the people holding its roles don't count as holders.
 
-1. Select **Delete** on the role.
+## Edit a role
+
+Open the card's menu and select **Edit**, change the name or description, and select **Submit**.
+
+> ℹ️ **Renaming a role doesn't break anything.** Group rules that use the role update to the new name by themselves, and the people who hold it keep it. You don't need to change any groups.
+
+## Delete a role
+
+1. Open the card's menu and select **Delete**.
 2. Confirm.
 
-> ⚠️ **Deleting a role can't be undone.** It removes every user associated with it, and group rules based on the role stop matching anyone. The confirmation lists the groups that use the role; update them first. See [User groups](../process-design/user-groups.md).
+> ⚠️ **Deleting a role can't be undone.** Every holder loses the role, and group rules that name it stop counting. If the role is the only rule of some groups, the confirmation lists them; change those groups' rules before you delete the role. See [User groups](../process-design/user-groups.md).
 
 ## Related topics
 
 - [Organization structure](organization-structure.md)
-- [Approval groups](../process-design/approval-groups.md)
 - [User groups](../process-design/user-groups.md)
+- [Approval groups](../process-design/approval-groups.md)
+- [Users](users.md)
+- [System roles](system-roles.md)

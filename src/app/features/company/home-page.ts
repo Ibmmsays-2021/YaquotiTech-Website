@@ -20,13 +20,14 @@ import { SectionHeader } from '../../shared/ui/section-header/section-header';
 import { Button } from '../../shared/ui/button/button';
 import { CtaBand } from '../../shared/ui/cta-band';
 import { Icon } from '../../shared/ui/icon/icon';
+import { ClientStrip } from './client-strip';
 import { ProductRows } from './product-rows';
 
 /** Home. Also serves /contact (old links): same page, with the dialog opened on load. */
 @Component({
   selector: 'app-home-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, Hero, SectionHeader, Button, CtaBand, Icon, ProductRows],
+  imports: [RouterLink, Hero, SectionHeader, Button, ClientStrip, CtaBand, Icon, ProductRows],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',
 })

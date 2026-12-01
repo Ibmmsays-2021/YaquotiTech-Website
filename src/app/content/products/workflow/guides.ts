@@ -7,6 +7,7 @@
 // regroup an article, edit GROUPS in that script.
 import type { DocGroup, GuideDocModule, Product } from '../../types';
 import { GUIDES, GUIDE_GROUPS } from './guides.generated';
+import { start } from './start';
 
 type Docs = Product['docs'];
 
@@ -22,19 +23,7 @@ const modules: GuideDocModule[] = GUIDE_GROUPS.flatMap((g) =>
 
 const groups: DocGroup[] = GUIDE_GROUPS.map((g) => ({ label: both(g.label), modules: g.ids }));
 
-/** Setup order for a new system, pointing at the articles that cover each step. */
-const gettingStarted: Docs['gettingStarted'] = {
-  en: [
-    'Set up your organization: regions, sites, departments, roles and working hours (Organization).',
-    'Add users, give them system roles and connect email and SMS (Users and permissions, System settings).',
-    'Build the catalog: categories, sub categories and processes (Service catalog).',
-    'Decide who takes part with groups, then design each step: approver, form, deadlines and rules (Process groups, Process steps).',
-    'Submit a test request and follow it to completion (Raise and follow requests, Approve & manage requests).',
-  ],
-  ar: [],
-};
-
 /** The Workflow docs with the published help articles. */
 export function withGuides(docs: Docs): Docs {
-  return { ...docs, gettingStarted: { ...gettingStarted, ar: gettingStarted.en }, modules, groups };
+  return { ...docs, start, modules, groups };
 }

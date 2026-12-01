@@ -1,0 +1,238 @@
+// Sections shared by the service pages that have a page of their own (customization, integration).
+h3 {
+  font-size: 1.125rem;
+}
+.what {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+.what app-section-header {
+  margin-block-end: 0;
+}
+/* One panel, two halves: what we touch, and what we leave alone. */
+.sides {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.sides > div {
+  padding: 32px;
+}
+.sides > div + div {
+  border-inline-start: 1px solid var(--border);
+  background: var(--navy-50);
+}
+.sides h3 {
+  margin-block-end: 20px;
+}
+.stays {
+  display: grid;
+  gap: 12px;
+}
+.stays li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  color: var(--text-body);
+}
+.stays app-icon {
+  margin-block-start: 5px;
+  color: var(--text-muted);
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--primary-100);
+  color: var(--primary-700);
+}
+.badge.small {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+.works {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.works > * {
+  position: relative;
+  isolation: isolate;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.works > *::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(circle, var(--primary-400) 1.2px, transparent 1.6px);
+  background-size: 18px 18px;
+  mask-image: radial-gradient(circle at 100% 0, #000 6%, transparent 34%);
+  pointer-events: none;
+}
+.works h3 {
+  margin-block-start: 28px;
+  font-size: 1.375rem;
+}
+.works p,
+.areas p,
+.steps p {
+  margin: 8px 0 0;
+  color: var(--text-body);
+  text-wrap: pretty;
+}
+.works p {
+  max-width: 52ch;
+}
+
+.band {
+  border-block: 1px solid var(--border);
+  background: var(--surface);
+}
+.section.band,
+.band + .section {
+  padding-block-start: var(--section-y);
+}
+/* Four, then three: the second row is wider, so seven areas fill two full rows. */
+.areas {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 40px 32px;
+}
+.areas li {
+  grid-column: span 3;
+  padding-block-start: 24px;
+  border-block-start: 1px solid var(--border);
+}
+.areas li:nth-child(n + 5) {
+  grid-column: span 4;
+}
+.areas.six li:nth-child(n) {
+  grid-column: span 4;
+}
+.section:not(.band) .areas .badge {
+  border: 1px solid var(--primary-200);
+  background: var(--surface);
+}
+.areas h3 {
+  margin-block-start: 18px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr));
+  gap: 24px;
+}
+.steps li {
+  position: relative;
+}
+/* The line from each step to the next. */
+.steps li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 17px;
+  inset-inline: 48px -12px;
+  border-block-start: 1px solid var(--border-strong);
+}
+.n {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-primary);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--primary-700);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.steps h3 {
+  margin-block-start: 18px;
+}
+
+.care {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px clamp(32px, 6vw, 96px);
+  align-items: center;
+  padding: clamp(28px, 4vw, 48px);
+  border: 1px solid var(--primary-200);
+  border-radius: 20px;
+  background: var(--primary-50);
+}
+.care p {
+  margin: 12px 0 0;
+  color: var(--text-body);
+}
+.note {
+  display: block;
+  margin-block: calc(var(--section-y) * -0.6) calc(var(--section-y) * 0.5);
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 1080px) {
+  .what {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .areas li,
+  .areas.six li:nth-child(n),
+  .areas li:nth-child(n + 5) {
+    grid-column: span 6;
+  }
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 36px;
+  }
+  .steps li:nth-child(3)::before {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  .works,
+  .care {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .sides {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sides > div {
+    padding: 24px;
+  }
+  .sides > div + div {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--border);
+  }
+  .areas li,
+  .areas.six li:nth-child(n),
+  .areas li:nth-child(n + 5) {
+    grid-column: 1 / -1;
+  }
+  .areas {
+    row-gap: 28px;
+  }
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .steps li:nth-child(n)::before {
+    display: none;
+  }
+  .works > * {
+    padding: 24px;
+  }
+}

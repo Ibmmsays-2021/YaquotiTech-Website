@@ -1,80 +1,75 @@
 # Approve or decline a step
 
-> 📷 Screenshot needed: the **Details** tab of a picked request, with an earlier step marked as reviewed and the current step's form showing **Approve** and **Not Approve**
+> 📷 Screenshot needed: a request's **Details** tab with the current step expanded, its **Check-list** tab showing one ticked item and one required item, and the approve, not-approve and **Save as draft** buttons below the step's fields
 
-When a request reaches a step you approve, you review what earlier steps entered, fill in your step's fields, and record your decision. The request then moves to the next step.
+Once you have [picked up a step](pick-up-and-assign.md), you decide on it: you review what the earlier steps submitted, fill in the step's own fields, and approve or not approve. Which buttons you get, and whether you must confirm with a one-time password, is set on the step. See [Approver actions](../process-design/step-approver-actions.md).
 
-Before you can decide, the step must be yours: pick it up from the queue, or accept it when a request admin assigns it to you. See [Pick up and assign requests](pick-up-and-assign.md). Steps waiting for your decision are under **Make An Action** in the [requests list](requests-list.md).
+No system role permission is needed: only the approver who picked up the step can decide on it. See [Roles](../concepts/roles.md).
 
-Open the request and go to the **Details** tab.
+Open the request from **Requests**. On the **Details** tab, the current step is expanded; earlier steps are read-only. How the page is laid out is explained in [Request details](request-details.md).
 
 ## Review the earlier steps
 
-1. Read the fields of each earlier step.
-2. Select **Mark As Reviewed** on each step you've checked.
+Under each earlier step that has data, select **Mark As Reviewed** once you have checked it. The step is highlighted so you can see what is left; **Back To Review** removes the mark. The marks are only a reading aid: they aren't saved and nobody else sees them.
 
-The step turns blue so you can keep track of what you've read. To undo, select **Back To Review**. Marking is only a reading aid: it isn't saved and isn't required to decide.
+If something an earlier step submitted is wrong, send it back instead of deciding. See [Hold a request for correction](hold-for-correction.md).
 
-If something in an earlier step needs correcting, select **Hold For Correction** on that step instead. See [Hold a request for correction](hold-for-correction.md).
+## Tick the check list
 
-## Approve a step
+If the step has a [check list](../process-design/step-check-list.md), its **Check-list** tab shows the items, and required ones are marked with *. Hover over an item's info icon to read its description. Tick each item you have verified.
 
-1. Fill in the fields of your step.
-2. In **Check-list**, tick the tasks you've done. Required tasks must be ticked.
-3. Optionally, select **Add Note** and write a note for the step.
-4. Select **Approve**.
+> ⚠️ **Required items block every decision.** You can't approve, not approve or cancel the request until every required item is ticked. The ticks are saved together with your decision.
 
-The request moves to the next step, or completes if this was the last one.
+## Approve the step
 
-You can't approve while a required sub-request of this step is still open. See [Sub-requests](sub-requests.md).
+1. On the step's **Fields** tab, fill in the step's fields.
+2. Select the approve button. It is named on the step, *Approve* unless changed.
+3. If the step asks for it, [confirm with a one-time password](#confirm-with-a-one-time-password).
 
-> ℹ️ **Button names can differ.** Administrators can rename **Approve**, **Not Approve** and **Cancel Request** for each step, for example to *Accept* or *Reject*. See [Approver actions](../process-design/step-approver-actions.md).
+The request moves to the next step; after the last step, it is completed. See [Request and step statuses](../concepts/statuses.md).
 
-To keep your entries and finish later, select **Save as draft**. The draft is visible only to you.
+You can't approve while a required field is empty, or while a required [sub-request](sub-requests.md) raised from the step is still open.
 
-## Not approve a step
+If the requester is a customer, approving first offers **Add Customer Note (optional)**. The note appears on the customer's view of the request. See [Customer portal: track a request](customer-portal-inquiry.md).
 
-1. Select **Not Approve**.
+To finish later, select **Save as draft**, enter a **Draft Title** and select **Save**. At least one field must be filled in. The draft keeps the fields and the check list, and appears under **Saved Drafts** beside the step, for you only. Select it to load it again.
+
+## Not approve the step
+
+You get a not-approve button when the step has **Can Decline** on. Otherwise you get a cancel button, which ends the request; see [Cancel a request at your step](cancel-and-reopen.md#cancel-a-request-at-your-step).
+
+1. Select the not-approve button. It is named on the step, *Not Approve* unless changed.
 2. Enter the **Reason for Not Approving**.
-3. Select **Submit**.
+3. Select **Submit**, and confirm with a one-time password if the step asks for it.
 
-> ℹ️ **Not approving doesn't end the request.** The step closes as not approved and the request moves on, like an approval. What happens next depends on how the process is built: a rule can, for example, send the request back or cancel it. See [Logic and automation](../process-design/step-logic-and-automation.md). To stop the request completely, cancel it instead.
+> ℹ️ **Not approving doesn't end the request.** The outcome and your reason are recorded on the step, and the request moves on to the next step as it would after approving; after the last step, it is completed. What you typed in the step's fields isn't saved.
 
-## Cancel the request
+If the requester is a customer, your reason appears on the customer's view of the request.
 
-Steps that don't offer **Not Approve** offer **Cancel Request** instead.
+## Confirm with a one-time password
 
-1. Select **Cancel Request**.
-2. Enter the **Reason for Cancel**.
-3. Select **Submit Cancel**.
+When the step requires it, **Verify OTP** opens after you choose to approve, not approve or cancel, and a code is sent by SMS to the mobile number in your account.
 
-> ⚠️ **Cancelling ends the request and all its sub-requests.** The request's status becomes **Cancelled | Approver**. Unlike a request the requester cancels, the requester can't reopen it. See [Cancel or reopen a request](cancel-and-reopen.md).
+1. Enter the code in **OTP**.
+2. Select **Submit**.
 
-## Decide on a customer's request
+The code has 6 digits and is valid for 10 minutes. **Resend** becomes available after 3 minutes. Once you have confirmed a code at a step, you aren't asked again at that step.
 
-When the requester is a customer, your note reaches them on the customer portal:
+Without a mobile number in your account, no code can be sent and you can't act on the step. Add one first; see [Profile and settings](../administration/profile-and-settings.md).
 
-- When you approve, you can add an optional customer note.
-- When you cancel, you enter the reason, then a **Customer Cancellation Note**, which is required.
+## Add a note to the step
 
-See [Customer portal: track a request](customer-portal-inquiry.md).
+1. Under **Step Notes**, select **Add Note**.
+2. Enter the **Step Note** and select the button below it.
 
-## Confirm with a one-time code
-
-Some steps ask you to confirm your decision with a one-time code (OTP).
-
-1. Take your decision as usual. The **Verify OTP** window opens and a 6-digit code is sent by SMS to your mobile number.
-2. Enter the code in **OTP**.
-3. Select **Submit**.
-
-The code is valid for 10 minutes. If it doesn't arrive or expires, wait for the timer and select **Resend**.
-
-You need a mobile number on your profile to receive the code. See [Profile and settings](../administration/profile-and-settings.md). Required check-list tasks must be ticked before a code is sent.
+The button carries the step's approve name, but it only saves the note: the step isn't approved. Notes show their date and author to everyone who opens the request, and can't be edited or deleted.
 
 ## Related topics
 
 - [Pick up and assign requests](pick-up-and-assign.md)
 - [Hold a request for correction](hold-for-correction.md)
-- [Request details](request-details.md)
+- [Cancel or reopen a request](cancel-and-reopen.md)
+- [Sub-requests](sub-requests.md)
 - [Approver actions](../process-design/step-approver-actions.md)
-- [Request and step statuses](../concepts/statuses.md)
+- [Check list](../process-design/step-check-list.md)
+- [Request details](request-details.md)

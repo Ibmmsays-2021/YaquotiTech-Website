@@ -4,7 +4,7 @@
 
 A request admin group decides who administers a process's requests. Its members are the process's request admins, who can follow and manage every request raised for it; see [Roles](../concepts/roles.md) for what they can do. Vendor categories also use request admin groups to name their admins.
 
-Request admin groups are created, edited and deactivated like every kind of group, with the same **Group** permission; see [User groups](user-groups.md). This page covers what is different.
+Your system role needs the **Group** permissions. Request admin groups are created, edited and deactivated like every kind of group; see [User groups](user-groups.md). This page covers what is different.
 
 To open them, go to **Configuration** > **Process Groups** > **Request Admin Groups**.
 
@@ -19,7 +19,7 @@ Besides **Is**, **Is Not**, **Contains** and **Does Not Contain**, a request adm
 
 For example, *Department Same As Requester* **And** *Position Is HR Officer* makes the HR officers of each requester's department its admins. The **User** list offers only employees and vendors.
 
-A request's admins are worked out when it's submitted, so changing the group affects requests submitted afterwards. [TO VERIFY: whether any action recalculates the admins of requests already submitted]
+A request's admins are worked out when it's submitted, so changing the group affects only requests submitted afterwards.
 
 ## Give a process its request admins
 

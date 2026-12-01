@@ -1,41 +1,38 @@
-import { ChangeDetectionStrategy, Component, OnInit, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { home } from '../../content/company';
-import { scrollSpy } from '../../core/scroll-spy';
-import { ApiEndpoint, METHOD_TONE } from '../../shared/ui/api-endpoint/api-endpoint';
 import { Breadcrumbs } from '../../shared/ui/breadcrumbs/breadcrumbs';
-import { Button } from '../../shared/ui/button/button';
 import { CodeBlock } from '../../shared/ui/code-block/code-block';
-import { CtaBand } from '../../shared/ui/cta-band';
-import { Hero } from '../../shared/ui/hero/hero';
 import { Icon } from '../../shared/ui/icon/icon';
+import { PrevNext, type PagerLink } from '../../shared/ui/prev-next/prev-next';
+import { type TocItem } from '../../shared/ui/toc/toc';
+import { DocsLayout } from './docs-layout';
 import { ProductPageBase } from './product-page-base';
 
 /**
- * API reference: a sticky index (highlights the section in view) beside the reference column.
- * Overview → Authentication → resource groups with endpoints → Errors.
+ * Start page of the API reference: the modules with their endpoints, authentication and errors.
+ * Each endpoint has a page of its own (ApiEndpointPage).
  */
 @Component({
   selector: 'app-apis-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, Hero, Breadcrumbs, Button, CodeBlock, ApiEndpoint, CtaBand, Icon],
+  imports: [RouterLink, DocsLayout, Breadcrumbs, CodeBlock, Icon, PrevNext],
   templateUrl: './apis-page.html',
-  styleUrl: './apis-page.scss',
+  styleUrls: ['./doc-prose.scss', './apis-page.scss'],
 })
 export class ApisPage extends ProductPageBase implements OnInit {
-  protected readonly home = home;
-  protected readonly methodTone = METHOD_TONE;
-  protected readonly navOpen = signal(false);
-
   protected readonly api = computed(() => this.product().api);
 
-  /** Section ids in reading order, for the index highlight. */
-  protected readonly active = scrollSpy(() => [
-    'overview',
-    'authentication',
-    ...this.api().groups.flatMap((g) => g.endpoints.map((e) => e.id)),
-    'errors',
+  protected readonly toc = computed<readonly TocItem[]>(() => [
+    { id: 'modules', label: this.i18n.t(this.ui.common.allModules) },
+    { id: 'authentication', label: this.i18n.t(this.ui.common.authentication) },
+    { id: 'errors', label: this.i18n.t(this.ui.ref.errors) },
   ]);
+
+  /** The first endpoint, for the "Next" link. */
+  protected readonly first = computed<PagerLink | null>(() => {
+    const e = this.api().groups[0]?.endpoints[0];
+    return e ? { label: this.i18n.t(e.title), link: this.link(`apis/${e.id}`) } : null;
+  });
 
   ngOnInit(): void {
     this.setSeo(this.i18n.t(this.ui.productNav.apis), this.i18n.t(this.api().overview), 'apis');

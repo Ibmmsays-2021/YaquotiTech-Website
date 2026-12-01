@@ -1,32 +1,20 @@
 # Knowledge base
 
-> 📷 Screenshot needed: the **Knowledge-Base** page, showing category cards, and one article open beside its **Article Information**
+> 📷 Screenshot needed: the **Knowledge-Base** page, showing several category cards with their status badge and the **Select** button
 
-The knowledge base holds your organization's help articles: how-to guides, policies and answers to common questions. Use it to find an answer yourself before raising a request.
+The knowledge base is your organization's help library: articles, grouped in categories, that explain how things are done, such as *How to request a laptop* or *Travel policy*. Employees open it from the main menu to find an answer without asking someone.
 
-To read it, your system role needs the **Knowledge Base** permissions. See [System roles](system-roles.md).
+It's for employees only; vendors and customers don't see it. To browse it, your system role needs the **Knowledge Base** permissions **Explore** and **View**. See [System roles](system-roles.md).
 
-To open it, select **Knowledge-Base** in the main menu.
+## Read an article
 
-## Categories
+1. Select **Knowledge-Base** in the main menu.
+2. On the category's card, select **Select**. The category's articles open, with the other categories listed at the side.
+3. On the article's card, select **Select**. The article opens, with who created it and when at the side.
 
-The knowledge base opens on its categories. Each card shows the category's name, description and status. Select **Select** on a card to see its articles.
-
-## Articles
-
-Inside a category, each article card shows its title and status. Select **Select** on a card to read the article. **Article Information** beside it shows the category, who wrote it and when.
-
-| Status | What it means |
-|---|---|
-| **Public** | Ready for everyone to read. |
-| **Private** | Marked as internal. |
-| **Draft** | Still being written. |
-
-> ℹ️ **The status is a label only.** Everyone who can open the knowledge base sees every article in it, whatever its status.
-
-To write or change articles, see [Manage the knowledge base](knowledge-base-management.md).
+> ℹ️ **The status doesn't hide anything.** A category or article marked **Private** or **Draft** is still shown to everyone who can open the knowledge base.
 
 ## Related topics
 
 - [Manage the knowledge base](knowledge-base-management.md)
-- [Home page](../requests/home.md)
+- [System roles](system-roles.md)

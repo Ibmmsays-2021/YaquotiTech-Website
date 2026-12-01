@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A sales quote, from follow-up to signed deal · Yaquoti Workflow use case</title>
+<meta name="description" content="Follow one sales quote through Yaquoti Workflow and see how the process controls discounts, reminds the salesperson and turns a yes into a contract and an invoice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: InterLocal; src: url("assets/Inter-roman.var.woff2") format("woff2"); font-weight: 100 900; }
+:root {
+  --ink: #13233A; --ink-2: #33455E; --muted: #5E6E82;
+  --mist: #EEF2F6; --line: #D7DEE6; --white: #FFFFFF;
+  --teal: #0B7A6B; --teal-soft: #E2F1EE; --teal-light: #6FD3C2;
+  --amber: #B7791F; --amber-soft: #FBF1DC;
+  --red: #B42318; --red-soft: #FDECEA;
+  --violet: #5B4BB7; --violet-soft: #EEEBFA;
+  --sans: "IBM Plex Sans", InterLocal, "Segoe UI", system-ui, sans-serif;
+  --cond: "IBM Plex Sans Condensed", "IBM Plex Sans", InterLocal, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--white); -webkit-font-smoothing: antialiased; }
+a:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+h1, h2 { font-family: var(--cond); font-weight: 700; letter-spacing: -.01em; margin: 0; }
+h1 { font-size: clamp(44px, 6.4vw, 80px); line-height: .96; }
+h2 { font-size: clamp(32px, 4.2vw, 48px); line-height: 1.02; }
+h3 { font-size: 22px; line-height: 1.25; font-weight: 600; margin: 0 0 10px; }
+p { font-size: 17px; line-height: 1.65; color: var(--ink-2); margin: 0 0 14px; max-width: 60ch; }
+.kicker { font-size: 15px; font-weight: 600; color: var(--teal); margin: 0 0 14px; }
+
+/* top */
+.top { padding: 22px 0; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; }
+.top img { height: 40px; display: block; }
+.link { color: var(--ink); font-weight: 600; font-size: 15px; text-decoration: none; border-bottom: 2px solid var(--teal); padding-bottom: 2px; }
+
+/* hero */
+.hero { background: var(--mist); padding: 64px 0 72px; }
+.hero p.intro { font-size: 20px; margin-top: 24px; max-width: 46ch; }
+.tracker { margin-top: 48px; background: var(--white); border-radius: 18px; box-shadow: 0 24px 50px -30px rgba(19,35,58,.35), 0 0 0 1px var(--line); padding: 26px 28px 24px; }
+.tracker-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.tracker-head .t { font-size: 19px; font-weight: 600; }
+.tracker-head .s { font-size: 14px; color: var(--muted); }
+.tracker-head .done { font-size: 13.5px; font-weight: 600; color: var(--teal); background: var(--teal-soft); padding: 4px 12px; border-radius: 999px; }
+.stages { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(8, 1fr); }
+.stages li { position: relative; text-align: center; font-size: 13.5px; line-height: 1.3; color: var(--ink-2); padding: 0 4px; }
+.stages li::before { content: ""; position: absolute; top: 13px; left: -50%; width: 100%; height: 3px; background: var(--teal); z-index: 0; }
+.stages li:first-child::before { display: none; }
+.stages .dot { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin: 0 auto 10px; border-radius: 50%; background: var(--teal); color: #fff; font-size: 13px; font-weight: 700; }
+
+/* before */
+.before { padding: 88px 0 24px; }
+.before-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.before ul { list-style: none; margin: 0; padding: 0; }
+.before li { padding: 14px 0; border-top: 1px solid var(--line); font-size: 16.5px; line-height: 1.5; color: var(--ink-2); }
+.before li b { color: var(--ink); font-weight: 600; }
+
+/* journey */
+.journey { padding: 72px 0 40px; }
+.journey > .wrap > p { margin-top: 18px; }
+.chapters { margin-top: 48px; }
+.ch { display: grid; grid-template-columns: 64px 1fr 1fr; gap: 0 40px; position: relative; padding-bottom: 64px; align-items: start; }
+.ch .rail { align-self: stretch; }
+.ch .rail { position: relative; display: flex; justify-content: center; }
+.ch .rail::after { content: ""; position: absolute; top: 52px; bottom: -12px; width: 2px; background: var(--line); }
+.ch:last-child .rail::after { display: none; }
+.ch .num { width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--cond); font-weight: 700; font-size: 24px; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
+.ch .num.ok { background: var(--teal); }
+.ch .txt { padding-top: 8px; }
+.ch .txt p { font-size: 16.5px; }
+.feature { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--teal); background: var(--teal-soft); padding: 6px 12px; border-radius: 8px; }
+.feature svg { width: 15px; height: 15px; }
+
+/* step illustrations: small screens from the product */
+.ui { border: 1px solid var(--line); border-radius: 14px; background: var(--white); box-shadow: 0 18px 40px -30px rgba(19,35,58,.35); overflow: hidden; font-size: 14.5px; }
+.ui-h { padding: 12px 16px; background: var(--mist); display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; color: var(--muted); }
+.ui-h b { color: var(--ink); font-weight: 600; }
+.ui-b { padding: 16px; display: grid; gap: 12px; }
+.fld label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+.fld div { border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; color: var(--ink); }
+.fld.req label::after { content: " *"; color: var(--red); }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.pill { font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.p-ok { background: var(--teal-soft); color: var(--teal); }
+.p-wait { background: var(--amber-soft); color: var(--amber); }
+.p-sys { background: var(--violet-soft); color: var(--violet); }
+.p-late { background: var(--red-soft); color: var(--red); }
+.p-ink { background: var(--mist); color: var(--ink-2); }
+.person { display: flex; align-items: center; gap: 12px; }
+.av { width: 38px; height: 38px; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none; }
+.av.t { background: var(--teal); }
+.sub { font-size: 13px; color: var(--muted); }
+.btns { display: flex; gap: 8px; }
+.btn-ui { font-size: 13.5px; font-weight: 600; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--line); color: var(--ink); background: var(--white); }
+.btn-ui.pri { background: var(--teal); border-color: var(--teal); color: #fff; }
+.msg { border-left: 3px solid var(--amber); background: var(--amber-soft); padding: 10px 12px; border-radius: 0 8px 8px 0; color: var(--ink-2); }
+.rule-plain { border: 1px dashed #B9B0E8; background: var(--violet-soft); border-radius: 10px; padding: 12px 14px; color: var(--ink-2); line-height: 1.5; }
+.rule-plain b { color: var(--violet); }
+.q li { list-style: none; }
+.qlist { margin: 0; padding: 0; display: grid; gap: 8px; }
+.qlist li { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 1px solid var(--mist); border-radius: 8px; padding: 9px 12px; }
+.qlist li.me { border-color: var(--teal); background: var(--teal-soft); }
+.bar { height: 10px; border-radius: 5px; background: var(--mist); overflow: hidden; display: flex; }
+.bar i { display: block; height: 100%; }
+.hist { margin: 0; padding: 0; display: grid; gap: 0; }
+.hist li { list-style: none; display: grid; grid-template-columns: 74px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--mist); font-size: 13.5px; }
+.hist li span:first-child { color: var(--muted); }
+
+/* at a glance */
+.glance { background: var(--ink); color: #fff; padding: 88px 0; }
+.glance h2 { color: #fff; }
+.glance p { color: #C6D0DC; margin-top: 16px; }
+.glance .kicker { color: var(--teal-light); }
+.flow { margin-top: 44px; display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+.flow .box { flex: 1 1 0; min-width: 120px; background: #1A2E4A; border: 1px solid #2D4361; border-radius: 12px; padding: 14px 14px 16px; }
+.flow .box b { display: block; font-size: 15.5px; margin-bottom: 4px; }
+.flow .box span { font-size: 13px; color: #9FB0C4; line-height: 1.45; display: block; }
+.flow .box.auto { border-color: #6C5FD0; }
+.flow .box.auto b { color: #C9C1FF; }
+.flow .box.end { border-color: var(--teal); }
+.flow .box.end b { color: var(--teal-light); }
+.flow .arr { align-self: center; color: #5E7593; font-size: 20px; }
+.flow-notes { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 14.5px; color: #C6D0DC; }
+.flow-notes span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; vertical-align: 0; }
+.flow-notes .n1::before { background: #F0C670; }
+.flow-notes .n2::before { background: #6C5FD0; }
+.flow-notes .n3::before { background: #F59A8E; }
+
+/* gains */
+.gains { padding: 96px 0; }
+.gain-grid { margin-top: 36px; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 32px; }
+.gain-grid div { border-top: 2px solid var(--ink); padding-top: 18px; }
+.gain-grid h3 { font-size: 18px; margin-bottom: 6px; }
+.gain-grid p { font-size: 15px; color: var(--muted); margin: 0; }
+
+.cta { padding: 0 0 96px; }
+.cta-box { display: flex; justify-content: space-between; align-items: center; gap: 32px; background: var(--mist); border-radius: 20px; padding: 40px 44px; }
+.cta-box h2 { font-size: clamp(28px, 3.6vw, 40px); }
+.cta-box p { margin: 8px 0 0; }
+.btn { display: inline-block; flex: none; background: var(--teal); color: #fff; font-weight: 600; font-size: 16px; text-decoration: none; padding: 16px 28px; border-radius: 10px; }
+footer { border-top: 1px solid var(--line); padding: 22px 0 28px; font-size: 13.5px; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .wrap { padding: 0 20px; }
+  .hero { padding: 36px 0 52px; }
+  .stages { grid-template-columns: repeat(4, 1fr); row-gap: 18px; }
+  .stages li:nth-child(5)::before { display: none; }
+  .before-grid { grid-template-columns: 1fr; gap: 24px; }
+  .ch { grid-template-columns: 44px 1fr; gap: 0 16px; padding-bottom: 48px; }
+  .ch .num { width: 40px; height: 40px; font-size: 19px; }
+  .ch .rail { grid-row: span 2; }
+  .ch .rail::after { top: 40px; }
+  .ch .txt { padding-top: 4px; }
+  .ch .ui { grid-column: 2; margin-top: 16px; }
+  .flow { flex-direction: column; }
+  .flow .arr { transform: rotate(90deg); }
+  .gain-grid { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+  .cta-box { flex-direction: column; align-items: flex-start; padding: 28px; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <img src="assets/logo.png" alt="Yaquoti Workflow">
+  <a class="link" href="#demo">Book a demo</a>
+</div></div>
+
+<!-- 1. HERO -->
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Sales use case: follow-up</p>
+    <h1>“I sent the quote. Now what?”<br>From quote to signed deal.</h1>
+    <p class="intro">Follow one sales quote through Yaquoti, step by step, and see how the process keeps discounts under control, reminds the salesperson at the right moments and turns a yes into a contract and an invoice.</p>
+
+    <div class="tracker" aria-label="Gulf Clinics quote, all eight stages complete">
+      <div class="tracker-head">
+        <div><div class="t">Quote follow-up · Gulf Clinics</div><div class="s">Request QT-0219, raised by Sami, account manager</div></div>
+        <span class="done">Completed</span>
+      </div>
+      <ol class="stages">
+        <li><span class="dot">1</span>Quote raised</li>
+        <li><span class="dot">2</span>Discount check</li>
+        <li><span class="dot">3</span>Revised</li>
+        <li><span class="dot">4</span>First call</li>
+        <li><span class="dot">5</span>Reminders</li>
+        <li><span class="dot">6</span>Expiry alert</li>
+        <li><span class="dot">7</span>Won</li>
+        <li><span class="dot">8</span>Signed</li>
+      </ol>
+    </div>
+  </div>
+</header>
+
+<!-- 2. BEFORE -->
+<section class="before">
+  <div class="wrap before-grid">
+    <div>
+      <p class="kicker">Before Yaquoti</p>
+      <h2>Deals were lost in the silence after the quote.</h2>
+    </div>
+    <ul>
+      <li><b>Follow-ups lived in people's memory.</b> When a salesperson was busy or on leave, the customer simply heard nothing.</li>
+      <li><b>Discounts were promised first and approved later.</b> Sometimes they were never approved at all.</li>
+      <li><b>Quotes expired unnoticed.</b> Prices changed, and the customer was surprised by a new number.</li>
+      <li><b>A yes still took weeks.</b> The contract and the invoice waited for someone to send the right emails.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3. THE JOURNEY -->
+<section class="journey">
+  <div class="wrap">
+    <p class="kicker">The journey, step by step</p>
+    <h2>One quote. Eight steps. A signed deal.</h2>
+    <p>Sami is an account manager. Gulf Clinics, a group of five medical clinics, wants a one-year subscription, and Sami has prepared a quote with a discount to win the deal.</p>
+
+    <div class="chapters">
+
+      <!-- 1 -->
+      <div class="ch">
+        <div class="rail"><span class="num">1</span></div>
+        <div class="txt">
+          <h3>Sami raises the quote in one form</h3>
+          <p>He opens the sales catalog and picks <i>Quote follow-up</i>. He enters the customer, the value and the discount, attaches the quote, and sets two dates: when the quote expires and when he'll call the customer first.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 6h6M5 9h4"/></svg>Service catalog and smart forms</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>Quote follow-up</b><span>Sales catalog</span></div>
+          <div class="ui-b">
+            <div class="fld req"><label>Quote value</label><div>240,000 SAR, discount 15%</div></div>
+            <div class="fld req"><label>Quote valid until</label><div>Thursday, 30 April</div></div>
+            <div class="fld req"><label>First follow-up</label><div>Monday, 13 April</div></div>
+            <div class="row"><span class="sub">Attached: quote-gulf-clinics.pdf</span><span class="btn-ui pri">Submit request</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="ch">
+        <div class="rail"><span class="num">2</span></div>
+        <div class="txt">
+          <h3>A big discount needs his manager</h3>
+          <p>A rule checks the discount. Up to 10%, the quote is approved automatically and Sami can send it straight away. Above 10%, it goes to his own manager, whoever that is in the company structure. Sami asked for 15%, so it goes to Nadia.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 1 3 9h5l-1 6 6-8H8l1-6z"/></svg>Automation rules</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>Discount approval</b><span>Rule</span></div>
+          <div class="ui-b">
+            <div class="rule-plain"><b>Rule:</b> if the discount is 10% or less, approve automatically. Otherwise, the requester's manager approves.</div>
+            <div class="row"><span>Discount: 15%</span><span class="pill p-sys">Sent to Nadia</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="ch">
+        <div class="rail"><span class="num">3</span></div>
+        <div class="txt">
+          <h3>Nadia sends it back with a better offer</h3>
+          <p>Nadia, the sales manager, wants to protect the price. She sends the quote back to Sami with a note: keep the discount at 10% and add free training instead. Sami updates the quote and returns it. The clock pauses while he works on it, and Nadia approves.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 10 2 6l4-4"/><path d="M2 6h8a4 4 0 0 1 0 8H8"/></svg>Send back for correction</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>Sent back to you</b><span>From Nadia, sales manager</span></div>
+          <div class="ui-b">
+            <div class="msg">Keep the discount at 10% and offer free training for their staff instead.</div>
+            <div class="fld req"><label>Quote value</label><div>252,000 SAR, discount 10%, training included</div></div>
+            <div class="row"><span class="pill p-ink">Deadline paused</span><span class="btn-ui pri">Send back to Nadia</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="ch">
+        <div class="rail"><span class="num">4</span></div>
+        <div class="txt">
+          <h3>On the follow-up date, Sami is reminded to call</h3>
+          <p>Sami sends the approved quote to the customer. At 9:00 on the date he chose, Yaquoti reminds him to call. He adds a note to the step after the call, so Nadia can see where the deal stands: the customer liked the offer, but their finance director still has to agree.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5 1.5v3M11 1.5v3"/></svg>Reminders on your dates, and step notes</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>Follow-up</b><span>Sami's step</span></div>
+          <div class="ui-b">
+            <div class="row"><span class="sub">Monday 13 April, 9:00</span><span class="pill p-sys">Reminder sent</span></div>
+            <div class="fld"><label>Step note · Sami, 13 April</label><div>Positive call. Waiting for their finance director.</div></div>
+            <div class="row"><span class="sub">Still deciding</span><span class="btn-ui">Add note</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="ch">
+        <div class="rail"><span class="num">5</span></div>
+        <div class="txt">
+          <h3>No answer yet? The reminders keep coming</h3>
+          <p>As long as the customer hasn't decided, Sami is reminded every three days after his first call. The reminders stop by themselves the moment he records a decision, so they never become noise.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 5.5A5.5 5.5 0 1 0 13.5 9"/><path d="M13.5 2v3.5H10"/></svg>Repeating reminders</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>Follow-up reminders</b><span>Rule</span></div>
+          <div class="ui-b">
+            <div class="rule-plain"><b>Rule:</b> 3 days after the first follow-up date, and every 3 days after that, remind the salesperson while the follow-up is still open.</div>
+            <div class="row"><span class="sub">16 April</span><span class="pill p-sys">Reminder sent</span></div>
+            <div class="row"><span class="sub">19 April</span><span class="pill p-sys">Reminder sent</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="ch">
+        <div class="rail"><span class="num">6</span></div>
+        <div class="txt">
+          <h3>The quote won't expire unnoticed</h3>
+          <p>Three days before the quote expires, Sami and Nadia both receive a warning. Sami calls the finance director the same morning, and the customer confirms before the price runs out.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 1.5 1.5 13.5h13z"/><path d="M8 6v3.5M8 11.5v.5"/></svg>Alerts before a deadline</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>Quote expiry</b><span>Valid until 30 April</span></div>
+          <div class="ui-b">
+            <div class="rule-plain"><b>Rule:</b> 3 days before the date in <i>Quote valid until</i>, notify the salesperson and the sales manager.</div>
+            <div class="row"><span class="sub">27 April, 9:00 · Sami and Nadia</span><span class="pill p-wait">Expires soon</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="ch">
+        <div class="rail"><span class="num">7</span></div>
+        <div class="txt">
+          <h3>A yes starts the contract and the invoice at once</h3>
+          <p>Sami selects <i>Won</i> on his step and completes it. A rule raises two linked requests, a contract for Legal and an invoice for Finance, with the customer and the agreed price already filled in. The deal waits until both are done. Had the customer said no, the rule would have closed the request and kept the reason.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><rect x="1.5" y="2" width="6" height="5" rx="1"/><rect x="8.5" y="9" width="6" height="5" rx="1"/><path d="M4.5 7v4.5h4"/></svg>Linked requests, raised by rule</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>Quote follow-up · Gulf Clinics</b><span>Linked requests</span></div>
+          <div class="ui-b">
+            <div class="row"><span>Contract · Legal</span><span class="pill p-ok">Completed</span></div>
+            <div class="row"><span>Invoice · Finance</span><span class="pill p-wait">In progress</span></div>
+            <div class="row"><span class="sub">Quote follow-up</span><span class="pill p-ink">Waiting for both</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="ch">
+        <div class="rail"><span class="num ok">8</span></div>
+        <div class="txt">
+          <h3>Signed and invoiced, with everything on record</h3>
+          <p>The contract is signed and the invoice is sent. Sami closes the deal, and Nadia is notified. Every quote counts in the sales reports: how many are won, how long they take to close and why the others were lost.</p>
+          <span class="feature"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 13V7M6 13V3M10 13V9M14 13H1"/></svg>Notifications, history and reports</span>
+        </div>
+        <div class="ui">
+          <div class="ui-h"><b>History</b><span class="pill p-ok">Completed</span></div>
+          <div class="ui-b">
+            <ul class="hist">
+              <li><span>8 April</span><span>Sami raised the quote, 15% discount</span></li>
+              <li><span>8 April</span><span>Sent to Nadia by rule</span></li>
+              <li><span>9 April</span><span>Nadia sent it back; approved at 10%</span></li>
+              <li><span>13 April</span><span>Reminder sent; Sami called</span></li>
+              <li><span>16–25 April</span><span>Four reminders, every 3 days</span></li>
+              <li><span>27 April</span><span>Expiry warning to Sami and Nadia</span></li>
+              <li><span>27 April</span><span>Won; contract and invoice raised by rule</span></li>
+              <li><span>30 April</span><span>Sami closed the deal; Nadia notified</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 4. AT A GLANCE -->
+<section class="glance">
+  <div class="wrap">
+    <p class="kicker">The process at a glance</p>
+    <h2>Designed once by sales. Followed by every quote.</h2>
+    <p>The sales team built this process in Yaquoti without code. Every quote now follows it, from the first number to the signed contract.</p>
+    <div class="flow" role="list">
+      <div class="box" role="listitem"><b>Quote</b><span>Catalog and form</span></div><span class="arr" aria-hidden="true">›</span>
+      <div class="box auto" role="listitem"><b>Discount check</b><span>Manager only above 10%</span></div><span class="arr" aria-hidden="true">›</span>
+      <div class="box auto" role="listitem"><b>Follow-up</b><span>Reminders on the right dates</span></div><span class="arr" aria-hidden="true">›</span>
+      <div class="box auto" role="listitem"><b>Close</b><span>Won or lost, by rule</span></div><span class="arr" aria-hidden="true">›</span>
+      <div class="box" role="listitem"><b>Contract and invoice</b><span>Legal and Finance</span></div><span class="arr" aria-hidden="true">›</span>
+      <div class="box end" role="listitem"><b>Signed</b><span>Notified and recorded</span></div>
+    </div>
+    <div class="flow-notes"><span class="n1">Every step has a business-days deadline</span><span class="n2">Rules act on their own</span><span class="n3">Reminders stop when a decision is made</span></div>
+  </div>
+</section>
+
+<!-- 5. GAINS -->
+<section class="gains">
+  <div class="wrap">
+    <p class="kicker">What the company gains</p>
+    <h2>No quote forgotten. No discount unapproved.</h2>
+    <div class="gain-grid">
+      <div><h3>Salespeople</h3><p>Reminded at the right moments, so they spend their memory on customers, not dates.</p></div>
+      <div><h3>Sales managers</h3><p>See every big discount before it goes out, and every quote close to expiring.</p></div>
+      <div><h3>Legal and Finance</h3><p>Receive won deals with the details already filled in, the day they're won.</p></div>
+      <div><h3>Leadership</h3><p>Reports on win rate, time to close and the reasons deals are lost.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="demo">
+  <div class="wrap"><div class="cta-box">
+    <div><h2>How many of your quotes are waiting for a call?</h2><p>See this process built around your own discounts, approvals and teams.</p></div>
+    <a class="btn" href="#">Book a demo</a>
+  </div></div>
+</section>
+
+<footer><div class="wrap">Yaquoti Workflow. An illustrative use case: names, companies, amounts and dates are examples, and each organization sets up its own steps and rules.</div></footer>
+</body>
+</html>

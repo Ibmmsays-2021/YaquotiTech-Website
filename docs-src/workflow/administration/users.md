@@ -1,84 +1,33 @@
 # Users
 
-> 📷 Screenshot needed: **Configuration** > **User Management** > **Users**, **Employee** tab, with the **New User** panel open
+> 📷 Screenshot needed: **Configuration** > **User Management** > **Users**, showing the **Employee**, **Customer** and **Google-Form** tabs with the **Employee** tab open
 
-Users are the people who work in Yaquoti Workflow: they raise requests, approve steps and run processes. Each employee has a site, a department, a position and a manager, and those details decide which groups they belong to.
+A user is anyone with an identity in Yaquoti: a person who raises requests, works on them, or both. Each user is identified by their email address and has one of three types, each listed on its own tab.
 
-| Tab | Who is listed |
-|---|---|
-| **Employee** | Employees, however their account was created |
-| **Customer** | Customers who signed up to the customer portal |
-| **Google-Form** | Accounts used to submit requests from Google Forms |
+Your system role needs the permissions of each tab: **Users** for **Employee**, **Customers** for **Customer**, and **Google Forms Users** for **Google-Form**. See [System roles](system-roles.md).
 
-To manage users, your system role needs the **Users** permissions. See [System roles](system-roles.md).
+To open it, go to **Configuration** > **User Management** > **Users**.
 
-To open the list, go to **Configuration** > **User Management** > **Users**.
+## User types
 
-## Create a user
+| Type | Who they are | How they get an account | What they can do |
+|---|---|---|---|
+| [Employee](users/employees.md) | People in your organization. | An administrator adds them, or they come from your directory. | Sign in to the application, raise requests, and approve or administer them. Their system role decides which configuration screens they see. |
+| [Customer](users/customers.md) | People outside your organization. | They create their own account on the customer portal. | Raise and track requests for public services on the customer portal. |
+| [Google Form user](users/google-form-users.md) | Anyone who submits a request through a Google Form link. | Added automatically the first time they submit. | Raise requests through Google Forms only. |
 
-1. On the **Employee** tab, select **New**.
-2. Enter the **First Name**, **Last Name**, **User Name** and email address.
-3. Choose the **Region**, **Site**, **Department**, **Position**, **Position Level** and **Reports To**.
-4. Fill in any **Additional Fields** your organization uses, and optionally a phone, mobile and description.
-5. Select **Submit**.
+Only employees have a place in the organization (region, site, department, position and manager), so only employees can appear in groups, approve steps or administer requests.
 
-| Field | Details |
-|---|---|
-| **First Name**, **Last Name** | Required. 2 to 20 characters. |
-| **User Name** | Required. Latin letters and digits, no spaces, and at most one of `@ . / _ - +`. Must be unique. |
-| Email address | Required. 5 to 50 characters. Must not be used by any account, including inactive ones and customers. |
-| **Department** | Lists the departments of the site you chose. |
-| Mobile | Optional. Must not be used by another account. |
+> ℹ️ **One email address, one account.** An email address that already belongs to a user of any type can't be used for another, even if that user is deactivated. A Google Form submitted with an employee's or customer's email is raised under that existing account, not as a new Google Form user.
 
-The user receives an email with a temporary password and must replace it at first sign-in. See [Sign in](sign-in.md).
+## Deactivated users
 
-If your organization's email settings aren't set up, you can only create fast users. See [Email and SMS settings](email-and-sms.md).
-
-To add many users at once, see [Import users from Excel](import-users.md).
-
-## Create a fast user
-
-A fast user is created straight away, without an email address. Use it for people who don't have a work email.
-
-1. In the **New User** panel, turn on **Fast User Creation**.
-2. Fill in the form as for any other user. The email field stays empty.
-3. Select **Submit**, then note the temporary password shown.
-
-Give the password to the user yourself. They set their own password at first sign-in and can't change it afterwards; only an administrator can, with **Change Password** in the user's **Options** menu. Fast users receive notifications by SMS and inside the system only.
-
-To make a fast user a full user, edit them and add an email address.
-
-## Edit a user
-
-Open the user's **Options** menu and select **Edit**. Inactive users can't be edited.
-
-To change the user's system role, select **Assign Role** instead. See [System roles](system-roles.md).
-
-## Hand over a user's work
-
-Use **Handover** when someone leaves or changes job and another person takes over everything they did.
-
-1. Open the leaving user's **Options** menu and select **Handover**.
-2. Choose the replacement from the **Active Users List**.
-3. Optionally, tick **Include requests created by the user**.
-4. Select **Submit**.
-
-The replacement takes over the leaving user's site, department, position, manager, system role and organization roles, their place in group rules, their approver role in process steps, and the requests they administer or act on behalf of. With the option ticked, they also become the creator of the leaving user's requests.
-
-> ⚠️ **The leaving user is deactivated, and a handover can't be undone.** Steps the leaving user had picked up are released, so someone else can pick them up. See [Pick up and assign requests](../requests/pick-up-and-assign.md).
-
-## Deactivate or activate a user
-
-Use the switch in the user's row.
-
-You can't deactivate a user who is still a member of a group, a step approver, an organization role holder, a department head or linked to a vendor category. The message lists where the user is used; remove them there first, or use **Handover**.
-
-A deactivated user can't sign in, and group rules that name them stop matching until you activate them again.
+Every tab has a status switch on each row. A deactivated user keeps their history and their requests, but can't sign in or raise new requests until you activate them again. Each type has its own rules for deactivating; see its page.
 
 ## Related topics
 
-- [Import users from Excel](import-users.md)
+- [Employees](users/employees.md)
+- [Customers](users/customers.md)
+- [Google Form users](users/google-form-users.md)
 - [System roles](system-roles.md)
-- [Additional fields](additional-fields.md)
-- [Organization structure](organization-structure.md)
-- [Backup approvals](../requests/backup-approvals.md)
+- [Roles](../concepts/roles.md)

@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employee Onboarding | Yaquoti Workflow Use Case</title>
+<meta name="description" content="How Yaquoti Workflow gets every team ready before a new employee's first day: one request creates the Active Directory account and starts IT, telecom, facilities and finance in parallel.">
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --surface-2: #f1f3f9;
+    --ink: #0f172a;
+    --muted: #4b5563;
+    --line: #e3e6ef;
+    --connector: #b9c0d4;
+    --primary: #4f46e5;
+    --primary-ink: #ffffff;
+    --primary-soft: #eef0ff;
+    --approval: #4f46e5;   --approval-bg: #eef0ff;
+    --automation: #b45309; --automation-bg: #fff4dc;
+    --integration: #0f766e;--integration-bg: #d9f7f1;
+    --notify: #be185d;     --notify-bg: #fde7f1;
+    --no: #b91c1c;
+    --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 6px 20px rgba(15, 23, 42, .06);
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b0f1a; --surface: #131a2a; --surface-2: #182036; --ink: #e8ebf4; --muted: #a3acc2; --line: #263049;
+      --connector: #3a4563;
+      --primary: #8b8cf8; --primary-ink: #0b0f1a; --primary-soft: #1e2347;
+      --approval: #a5a6fb; --approval-bg: #23285a;
+      --automation: #fbbf5a; --automation-bg: #3a2a0e;
+      --integration: #5eead4; --integration-bg: #0f3330;
+      --notify: #f9a8d4; --notify-bg: #3d1730;
+      --no: #fca5a5;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b0f1a; --surface: #131a2a; --surface-2: #182036; --ink: #e8ebf4; --muted: #a3acc2; --line: #263049;
+    --connector: #3a4563;
+    --primary: #8b8cf8; --primary-ink: #0b0f1a; --primary-soft: #1e2347;
+    --approval: #a5a6fb; --approval-bg: #23285a;
+    --automation: #fbbf5a; --automation-bg: #3a2a0e;
+    --integration: #5eead4; --integration-bg: #0f3330;
+    --notify: #f9a8d4; --notify-bg: #3d1730;
+    --no: #fca5a5;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  section { padding: 56px 0; }
+  h1, h2, h3 { line-height: 1.2; margin: 0; letter-spacing: -0.01em; }
+  h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+  p { margin: 0; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .08em; color: var(--primary);
+  }
+  .section-head { max-width: 720px; margin-bottom: 28px; }
+  .section-head h2 { margin-top: 8px; }
+  .section-head p { color: var(--muted); margin-top: 10px; }
+  .flush-top { padding-top: 0; }
+
+  /* Hero */
+  .hero {
+    padding: 72px 0 56px;
+    background:
+      radial-gradient(900px 400px at 85% -10%, var(--primary-soft), transparent 70%),
+      radial-gradient(600px 300px at -10% 110%, var(--integration-bg), transparent 70%);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 14px 0 16px; max-width: 820px; }
+  .hero .lead { font-size: 1.15rem; color: var(--muted); max-width: 720px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .chip {
+    font-size: .85rem; font-weight: 500; padding: 6px 12px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--line); color: var(--ink);
+  }
+
+  /* Challenge / objective */
+  .two-col { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: stretch; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 28px;
+  }
+  .card h3 { font-size: 1.15rem; margin-bottom: 14px; }
+  .pain-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .pain-list li { display: flex; gap: 12px; color: var(--muted); }
+  .pain-list li::before {
+    content: ""; flex: 0 0 8px; height: 8px; margin-top: 9px; border-radius: 50%; background: var(--no);
+  }
+  .objective { background: var(--primary); color: var(--primary-ink); border: 0; }
+  .objective h3 { color: inherit; }
+  .objective p { opacity: .92; }
+  .objective p + p { margin-top: 12px; }
+
+  /* Flow */
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 28px; font-size: .9rem; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .legend i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+
+  ol.flow { list-style: none; margin: 0 auto; padding: 0; max-width: 560px; }
+  .step {
+    position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 16px 12px; box-shadow: var(--shadow);
+  }
+  .step + .step { margin-top: 30px; }
+  .step + .step::before, .vline::before {
+    content: ""; position: absolute; left: 50%; width: 2px; background: var(--connector); transform: translateX(-50%);
+  }
+  .step + .step::before { top: -30px; height: 22px; }
+  .step + .step::after, .vline::after {
+    content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+    border: 6px solid transparent; border-top-color: var(--connector); border-bottom: 0;
+  }
+  .step + .step::after { top: -10px; }
+  .step-title { font-weight: 600; font-size: .98rem; display: flex; gap: 8px; }
+  .step-title b { flex: none; color: var(--muted); font-weight: 600; font-size: .8rem; min-width: 1.4em; padding-top: 2px; }
+  .step-text { color: var(--muted); font-size: .88rem; margin-top: 4px; padding-left: calc(1.4em + 8px); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .step .tags { padding-left: calc(1.4em + 8px); }
+  .tag { font-size: .72rem; font-weight: 600; padding: 3px 8px; border-radius: 6px; letter-spacing: .01em; }
+  .t-approval { color: var(--approval); background: var(--approval-bg); }
+  .t-automation { color: var(--automation); background: var(--automation-bg); }
+  .t-integration { color: var(--integration); background: var(--integration-bg); }
+  .t-notify { color: var(--notify); background: var(--notify-bg); }
+  .step.join { border: 2px dashed var(--automation); }
+  /* Fixed colours: the dark-mode --primary is too light to carry white text. */
+  .step.finale { border: 0; color: #ffffff; background: linear-gradient(120deg, #4f46e5, #0f766e); }
+  .step.finale .step-title b, .step.finale .step-text { color: inherit; opacity: .92; }
+  .step.finale .tag { background: rgba(255,255,255,.18); color: inherit; }
+
+  .vline { position: relative; height: 30px; }
+  .vline::before { top: 0; height: 22px; }
+  .vline::after { top: 20px; }
+
+  /* Fan-out / fan-in */
+  .fan { display: block; width: 100%; height: 56px; }
+  .fan path { fill: none; stroke: var(--connector); stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .fan-mobile { display: none; }
+
+  .parallel {
+    border: 2px solid var(--primary); border-radius: 18px; padding: 20px;
+    background: linear-gradient(180deg, var(--primary-soft), transparent 140px), var(--surface-2);
+  }
+  .parallel-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-bottom: 18px;
+  }
+  .parallel-head h3 { font-size: 1.05rem; display: flex; align-items: center; gap: 10px; }
+  .parallel-head .count {
+    background: var(--primary); color: var(--primary-ink); border-radius: 999px; font-size: .8rem; font-weight: 700;
+    padding: 3px 10px; white-space: nowrap;
+  }
+  .parallel-head p { color: var(--muted); font-size: .88rem; max-width: 520px; }
+  .tracks { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .track {
+    flex: 0 1 calc(25% - 11px); min-width: 0;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px;
+    box-shadow: var(--shadow); display: flex; flex-direction: column;
+  }
+  .track-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .track-head .icon {
+    width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; flex: none;
+    background: var(--primary-soft); color: var(--primary);
+  }
+  .track-head h4 { margin: 0; font-size: .95rem; line-height: 1.25; }
+  .track-head small { display: block; color: var(--muted); font-size: .75rem; font-weight: 500; }
+  .track p { color: var(--muted); font-size: .86rem; }
+  .track .tags { margin-top: auto; padding-top: 12px; }
+  .more {
+    margin-top: 16px; text-align: center; font-size: .88rem; color: var(--muted);
+    border-top: 1px dashed var(--line); padding-top: 14px;
+  }
+  .more strong { color: var(--ink); }
+
+  /* Features */
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .feature { padding: 22px; }
+  .feature .tag { display: inline-block; margin-bottom: 12px; }
+  .feature h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .feature p { color: var(--muted); font-size: .93rem; }
+  .feature .ref { display: block; margin-top: 10px; font-size: .8rem; color: var(--muted); font-weight: 600; }
+
+  /* Impact */
+  .impact { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface);
+    border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .impact th, .impact td { text-align: left; padding: 14px 18px; vertical-align: top; border-bottom: 1px solid var(--line); }
+  .impact tr:last-child td { border-bottom: 0; }
+  .impact thead th { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--surface-2); }
+  .impact thead th:last-child { color: var(--primary); }
+  .impact td:first-child { font-weight: 600; width: 22%; }
+  .impact td:nth-child(2) { color: var(--muted); }
+  .impact td:last-child { font-weight: 500; }
+
+  /* Who benefits */
+  .people { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .person { padding: 22px; }
+  .person .icon {
+    width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+    background: var(--primary-soft); color: var(--primary); margin-bottom: 14px;
+  }
+  .person h3 { font-size: 1rem; margin-bottom: 6px; }
+  .person p { color: var(--muted); font-size: .92rem; }
+
+  /* CTA */
+  .cta { text-align: center; padding: 64px 0 72px; }
+  .cta h2 { margin-bottom: 10px; }
+  .cta p { color: var(--muted); max-width: 620px; margin: 0 auto 24px; }
+  .btn {
+    display: inline-block; background: var(--primary); color: var(--primary-ink); text-decoration: none;
+    font-weight: 600; padding: 12px 22px; border-radius: 10px;
+  }
+  .btn:hover { filter: brightness(1.08); }
+
+  @media (max-width: 960px) {
+    .track { flex-basis: calc(50% - 7px); }
+    .features { grid-template-columns: repeat(2, 1fr); }
+    .people { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    section { padding: 40px 0; }
+    .hero { padding: 48px 0 40px; }
+    .two-col, .features, .people { grid-template-columns: 1fr; }
+    .fan { display: none; }
+    .fan-mobile { display: block; }
+    .parallel { padding: 16px; }
+    .impact thead { display: none; }
+    .impact, .impact tbody, .impact tr, .impact td { display: block; width: 100%; }
+    .impact tr { border-bottom: 1px solid var(--line); padding: 14px 16px; }
+    .impact tr:last-child { border-bottom: 0; }
+    .impact td { border: 0; padding: 2px 0; }
+    .impact td:first-child { width: 100%; margin-bottom: 4px; }
+    .impact td:nth-child(2)::before { content: "Before: "; font-weight: 600; }
+    .impact td:last-child::before { content: "With Yaquoti Workflow: "; font-weight: 600; color: var(--primary); }
+  }
+  @media (max-width: 560px) {
+    .track { flex-basis: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Use case &middot; Human Resources</span>
+    <h1>Employee onboarding: everything ready before Day 1</h1>
+    <p class="lead">One onboarding request is all it takes. Yaquoti Workflow creates the new employee's Active Directory account, then sets IT, telecom, facilities and finance to work at the same time. The laptop, phone extension, desk and access card are ready before the employee walks in.</p>
+    <div class="chips" aria-label="Features in this use case">
+      <span class="chip">Active Directory integration</span>
+      <span class="chip">Parallel sub-requests</span>
+      <span class="chip">IP phone system (PBX) integration</span>
+      <span class="chip">Access-control integration</span>
+      <span class="chip">SLA reminders &amp; escalation</span>
+      <span class="chip">Google Forms pre-boarding</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap two-col">
+      <div class="card">
+        <h3>The challenge</h3>
+        <ul class="pain-list">
+          <li>The new employee arrives to no laptop, no account and no desk, and loses their first days waiting.</li>
+          <li>HR emails IT, telecom, facilities and finance one by one, then follows up with each of them.</li>
+          <li>Nobody sees the whole picture, so a forgotten task is noticed only on the first morning.</li>
+          <li>Accounts are created by hand in several systems, with typos and inconsistent access.</li>
+          <li>Documents are collected on paper on Day 1, and payroll misses its first cycle.</li>
+        </ul>
+      </div>
+      <div class="card objective">
+        <h3>The objective</h3>
+        <p>Make the new employee productive from their first hour. Every team gets its task at the same moment, with a clear deadline, and HR sees exactly what's done and what isn't.</p>
+        <p>Systems are set up by integration rather than by hand, so the account, phone extension and access card are created once, correctly, for everyone.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="flush-top">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>The onboarding flow in Yaquoti Workflow</h2>
+        <p>One request fans out to every team, then comes back together when everything is ready. Each step shows the capability doing the work.</p>
+      </div>
+
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:var(--approval)"></i>Approval &amp; routing</span>
+        <span><i style="background:var(--automation)"></i>Automation</span>
+        <span><i style="background:var(--integration)"></i>Integration</span>
+        <span><i style="background:var(--notify)"></i>Notification</span>
+      </div>
+
+      <ol class="flow">
+        <li class="step">
+          <div class="step-title"><b>01</b>HR raises the onboarding request</div>
+          <p class="step-text">The new employee's name, role, department, manager and start date, entered once on one form.</p>
+          <div class="tags"><span class="tag t-approval">Self-service request</span></div>
+        </li>
+        <li class="step">
+          <div class="step-title"><b>02</b>Identity created in Active Directory</div>
+          <p class="step-text">The user account and corporate email are created automatically through integration, with the right department and manager.</p>
+          <div class="tags"><span class="tag t-integration">Active Directory integration</span></div>
+        </li>
+      </ol>
+
+      <div class="vline fan-mobile" aria-hidden="true"></div>
+      <svg class="fan" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M50 0 V14 M12.5 30 V44 M37.5 30 V44 M62.5 30 V44 M87.5 30 V44 M50 14 C50 24 12.5 20 12.5 30 M50 14 C50 24 37.5 20 37.5 30 M50 14 C50 24 62.5 20 62.5 30 M50 14 C50 24 87.5 20 87.5 30"/>
+      </svg>
+
+      <div class="parallel">
+        <div class="parallel-head">
+          <h3><span class="count">7 tracks</span>Every team starts at the same moment</h3>
+          <p>Sub-requests are created automatically, one per team. Each has its own deadline, with a reminder as it nears and escalation if it's missed.</p>
+        </div>
+        <div class="tracks">
+          <div class="track">
+            <div class="track-head">
+              <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg></span>
+              <h4>IT equipment &amp; access<small>IT</small></h4>
+            </div>
+            <p>A PC or laptop, monitor and headset allocated from stock. Business applications opened by role, with a readiness checklist before handover.</p>
+            <div class="tags"><span class="tag t-approval">Checklist</span><span class="tag t-notify">SLA</span></div>
+          </div>
+          <div class="track">
+            <div class="track-head">
+              <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+              <h4>Business phone<small>Telecom</small></h4>
+            </div>
+            <p>An extension number reserved on the IP phone system (PBX) and linked to the new employee.</p>
+            <div class="tags"><span class="tag t-integration">PBX integration</span></div>
+          </div>
+          <div class="track">
+            <div class="track-head">
+              <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+              <h4>Licences &amp; mailbox<small>IT</small></h4>
+            </div>
+            <p>Software licences assigned, and the new mailbox added to the right mailing lists.</p>
+            <div class="tags"><span class="tag t-integration">API integration</span></div>
+          </div>
+          <div class="track">
+            <div class="track-head">
+              <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span>
+              <h4>Workspace<small>Facilities</small></h4>
+            </div>
+            <p>A desk or office assigned and prepared, with a nameplate, ready for the first morning.</p>
+            <div class="tags"><span class="tag t-approval">Approval groups</span></div>
+          </div>
+          <div class="track">
+            <div class="track-head">
+              <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M14 10h4M14 14h4"/></svg></span>
+              <h4>Access card &amp; parking<small>Security</small></h4>
+            </div>
+            <p>The access card is produced in the access-control system, with a parking permit where needed.</p>
+            <div class="tags"><span class="tag t-integration">API integration</span></div>
+          </div>
+          <div class="track">
+            <div class="track-head">
+              <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></span>
+              <h4>Payroll &amp; benefits<small>Finance</small></h4>
+            </div>
+            <p>A payroll record set up for the first cycle, and the employee enrolled in medical insurance.</p>
+            <div class="tags"><span class="tag t-approval">Approval groups</span></div>
+          </div>
+          <div class="track">
+            <div class="track-head">
+              <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></span>
+              <h4>Pre-boarding documents<small>HR</small></h4>
+            </div>
+            <p>The new employee sends their ID, certificates and bank letter from home through a Google Form, and HR checks them before Day 1.</p>
+            <div class="tags"><span class="tag t-integration">Google Forms</span></div>
+          </div>
+        </div>
+        <p class="more"><strong>And any other team your process needs:</strong> policy and NDA acknowledgement, training enrolment, a welcome kit.</p>
+      </div>
+
+      <svg class="fan" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M12.5 0 V14 M37.5 0 V14 M62.5 0 V14 M87.5 0 V14 M12.5 14 C12.5 24 50 20 50 30 M37.5 14 C37.5 24 50 20 50 30 M62.5 14 C62.5 24 50 20 50 30 M87.5 14 C87.5 24 50 20 50 30 M50 30 V44"/>
+      </svg>
+      <div class="vline fan-mobile" aria-hidden="true"></div>
+
+      <ol class="flow" start="3">
+        <li class="step join">
+          <div class="step-title"><b>03</b>Onboarding waits for every required track</div>
+          <p class="step-text">The request moves on only when every required sub-request is complete. HR sees live which team is still working on its part.</p>
+          <div class="tags"><span class="tag t-automation">Waits for sub-requests</span></div>
+        </li>
+        <li class="step">
+          <div class="step-title"><b>04</b>&ldquo;Ready for Day 1&rdquo; confirmed</div>
+          <p class="step-text">The manager and the new employee get the first-day details by email and SMS, and the manager also gets a mobile push notification.</p>
+          <div class="tags"><span class="tag t-notify">Email, SMS &amp; push</span></div>
+        </li>
+        <li class="step finale">
+          <div class="step-title"><b>05</b>The new employee is in Yaquoti Workflow</div>
+          <p class="step-text">The next scheduled Active Directory sync adds them as a user, with their reporting line, so they can raise their first request on Day 1.</p>
+          <div class="tags"><span class="tag">Active Directory sync</span></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="flush-top">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Features in action</span>
+        <h2>What makes it work</h2>
+      </div>
+      <div class="features">
+        <div class="card feature">
+          <span class="tag t-integration">Integration</span>
+          <h3>Identity in one step</h3>
+          <p>The Active Directory account and corporate email are created from the request, and the scheduled sync brings the employee into Yaquoti Workflow with their manager.</p>
+          <span class="ref">Steps 02 and 05</span>
+        </div>
+        <div class="card feature">
+          <span class="tag t-automation">Automation</span>
+          <h3>Every team at once</h3>
+          <p>One request creates a sub-request for each team automatically. Each one is tracked on its own and linked back to the onboarding.</p>
+          <span class="ref">The 7 tracks</span>
+        </div>
+        <div class="card feature">
+          <span class="tag t-integration">Integration</span>
+          <h3>Connected to the systems teams use</h3>
+          <p>API calls reach the phone system, access control and licensing, with credentials kept safely in vaults. Nobody re-types anything.</p>
+          <span class="ref">Phone, licences, access card</span>
+        </div>
+        <div class="card feature">
+          <span class="tag t-automation">Automation</span>
+          <h3>Nothing closes half-done</h3>
+          <p>Onboarding can't move on while a required track is open, so a missing laptop or access card is caught before Day 1.</p>
+          <span class="ref">Step 03</span>
+        </div>
+        <div class="card feature">
+          <span class="tag t-notify">SLA</span>
+          <h3>Deadlines every team can see</h3>
+          <p>Each track has its own time limit, counted in working hours or calendar hours. Reminders go out as it nears, and escalation follows if it's missed.</p>
+          <span class="ref">The 7 tracks</span>
+        </div>
+        <div class="card feature">
+          <span class="tag t-integration">Integration</span>
+          <h3>Pre-boarding from home</h3>
+          <p>The new employee completes a Google Form with their documents. They need no account, and there's no paperwork on the first morning.</p>
+          <span class="ref">Pre-boarding documents</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="flush-top">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The impact</span>
+        <h2>Before and after</h2>
+      </div>
+      <table class="impact">
+        <thead>
+          <tr><th scope="col">Area</th><th scope="col">Before</th><th scope="col">With Yaquoti Workflow</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Starting the work</td><td>HR emails each team separately and follows up.</td><td>One request reaches every team at the same moment.</td></tr>
+          <tr><td>Accounts</td><td>Created by hand, with typos and missing access.</td><td>Created in Active Directory by integration, correctly, every time.</td></tr>
+          <tr><td>Equipment &amp; phone</td><td>Requested after the employee arrives.</td><td>Allocated and set up before Day 1.</td></tr>
+          <tr><td>Documents</td><td>Collected on paper on the first morning.</td><td>Sent from home through a form, and checked in advance.</td></tr>
+          <tr><td>Follow-up</td><td>HR chases each team by phone and email.</td><td>Deadlines, reminders and escalation do the chasing.</td></tr>
+          <tr><td>Visibility</td><td>Gaps are found on Day 1.</td><td>Live status for every track. Onboarding can't close with a gap.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="flush-top">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Who benefits</span>
+        <h2>Better for everyone in the process</h2>
+      </div>
+      <div class="people">
+        <div class="card person">
+          <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></div>
+          <h3>New employees</h3>
+          <p>A laptop, an account, a desk and a phone extension waiting for them. A professional first impression.</p>
+        </div>
+        <div class="card person">
+          <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h10M10 18h4"/></svg></div>
+          <h3>HR team</h3>
+          <p>One request instead of a dozen emails, and one place to see what's ready.</p>
+        </div>
+        <div class="card person">
+          <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg></div>
+          <h3>IT, telecom &amp; facilities</h3>
+          <p>Clear tasks with full details and deadlines, received early enough to prepare.</p>
+        </div>
+        <div class="card person">
+          <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+          <h3>Managers</h3>
+          <p>Their new team member is productive from the first hour, not the first week.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>See your onboarding in Yaquoti Workflow</h2>
+      <p>Every organization onboards differently. We'll show you this flow built around your own teams, systems and rules.</p>
+      <a class="btn" href="#contact">Request a demo</a>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>

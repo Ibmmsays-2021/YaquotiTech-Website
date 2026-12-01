@@ -1,37 +1,46 @@
 # Customer portal: submit a request
 
-> 📷 Screenshot needed: the customer portal's service details page, showing **Steps**, **Expected Completion Time** and **Fees**, with the **Start Service** button
+> 📷 Screenshot needed: the customer portal **Home** page, showing the announcement banner, the **Inquiry**, **Request Service**, **Request Feature** and **Submit Complaint** cards, and the **Our Services** list
 
-The customer portal is where customers, people outside your organization, raise requests for the services you offer them and follow their progress. It has its own home page and menu: **Home**, **New Request**, **Inquiry** and **About Us**.
+The customer portal is where people outside the organization ask for its services. Customers browse the services on offer, read what each one involves and how long it takes, and submit a request, without access to the main application.
 
-To use the portal, a customer needs a customer account. See [Create an account](../administration/sign-up.md).
+Anyone can browse the portal. To submit a request, you need a customer account; see [Create an account](../administration/sign-up.md) and [Sign in](../administration/sign-in.md). A service appears on the portal only when its process is **Public**; see [Create a process](../process-design/process-basic.md).
 
-Customers see only the processes marked as public, and only while they're valid and not held. See [Create a process](../process-design/process-basic.md).
+The portal's menu has **Home**, **New Request**, **Inquiry** and **About Us**.
 
-## Portal home page
+## Find a service
 
-| Part | What it shows |
-|---|---|
-| Banner | Current announcements about services. See [Announcements](announcements.md). Select **Get Started** to browse the services, or **Track a request** to check one. |
-| Service shortcuts | **Request Service** and **Inquiry**, plus **Request Feature** and **Submit Complaint** when your organization offers public processes with those exact names. |
-| **Our Services** | Up to eight public services. Select **More Services** to see them all. |
+**Home** shows the organization's [announcements](announcements.md) and up to eight services under **Our Services**. To see them all, select **Request Service**, **More Services** or **New Request**, then open a category and a sub category.
+
+**Request Feature** and **Submit Complaint** open the public services with exactly those names. When there is no such service, the card is dimmed.
+
+## Read about a service
+
+Select a service to open its page, which explains it:
+
+- **Description** explains what the service is for.
+- **Steps** lists the approval steps the request goes through, each with its time.
+- **Expected Completion Time** is the total of those times. **BD** stands for business days: working days of the organization, not calendar days.
 
 ## Submit a request
 
-1. Select **New Request**, or **Get Started** on the home page.
-2. Select a category, then a sub category, then the service. You can also search for any of them by name.
-3. Read the service information, then select **Start Service**.
-4. Fill in the form and submit it.
+1. On the service's page, select **Start Service**.
+2. If you aren't signed in, sign in. You then come back to the form.
+3. Fill in the form under **Fill The Form**.
+4. Select **Submit**.
 
-The service information shows the service's **Description**, its **Steps** with their duration, the **Expected Completion Time** and any **Fees**.
+You can't save a draft: a form you leave before submitting is lost.
 
-After you submit, the page shows **Your Request ID**. Keep it to track the request. Select **See the request** to open it, or **Back to home page**.
+> ℹ️ **You can't choose the approver from the portal.** Each step goes to the approver that the organization set for the service.
 
-You're notified at each update the service is set up to send. To check where your request stands, see [Customer portal: track a request](customer-portal-inquiry.md).
+After you submit, the page confirms the request and shows its ID, request code, current step, due date and progress. Keep the **Request Code**: you can look the request up with it, even without signing in. Select **Get Details** to see the request's details, or **Back to home page**.
+
+You're then notified of updates as the service's process sets out. To follow the request, see [Customer portal: track a request](customer-portal-inquiry.md).
 
 ## Related topics
 
 - [Customer portal: track a request](customer-portal-inquiry.md)
 - [Create an account](../administration/sign-up.md)
+- [Sign in](../administration/sign-in.md)
 - [Announcements](announcements.md)
 - [Create a process](../process-design/process-basic.md)

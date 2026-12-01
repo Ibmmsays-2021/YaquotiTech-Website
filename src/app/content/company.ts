@@ -23,8 +23,8 @@ export const home: {
     ar: 'نبني وندمج ونستشير في الأنظمة التي تُدير أعمالك.',
   },
   lead: {
-    en: 'Two products — Workflow and SDB — backed by two services: consultation and integration. One team, from the first workshop to long-term support.',
-    ar: 'منتجان — Workflow وSDB — يدعمهما خدمتان: الاستشارات والتكامل. فريق واحد من أول ورشة عمل حتى الدعم طويل الأمد.',
+    en: 'Two products — Workflow and SDB — backed by three services: consultation, integration and customization. One team, from the first workshop to long-term support.',
+    ar: 'منتجان — Workflow وSDB — تدعمهما ثلاث خدمات: الاستشارات والتكامل والتخصيص. فريق واحد من أول ورشة عمل حتى الدعم طويل الأمد.',
   },
   productsHead: {
     title: {
@@ -291,8 +291,8 @@ export const servicesIntro: { title: Text; lead: Text } = {
     ar: 'الخدمات',
   },
   lead: {
-    en: 'Two focused services that help you choose the right technology and make it work with everything else.',
-    ar: 'خدمتان مركّزتان تساعدانك على اختيار التقنية المناسبة وجعلها تعمل مع كل ما حولها.',
+    en: 'Three focused services that help you choose the right technology, connect it to everything else, and make it look like yours.',
+    ar: 'ثلاث خدمات مركّزة تساعدك على اختيار التقنية المناسبة وربطها بكل ما حولها وإظهارها بهويتك.',
   },
 };
 
