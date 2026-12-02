@@ -3,9 +3,10 @@
 //   robots.txt                 – points crawlers at the sitemap
 //   staticwebapp.config.json   – Azure Static Web Apps: 301s for old URLs (incl. the retired /ar site) + 404 page
 //   web.config                 – IIS: the same 301s (URL Rewrite module) + 404 page
+//   _redirects, _headers, 404.html – Cloudflare Pages / Netlify: the same 301s, headers + 404 page
 // Redirects come from the redirect pages Angular prerendered for the routes in app.routes.ts,
 // so the list is never maintained twice.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -69,6 +70,23 @@ const swa = {
   mimeTypes: { '.woff2': 'font/woff2' },
 };
 writeFileSync(join(browser, 'staticwebapp.config.json'), JSON.stringify(swa, null, 2) + '\n');
+
+// ---- Cloudflare Pages (also read by Netlify) ----
+writeFileSync(
+  join(browser, '_redirects'),
+  redirects
+    .flatMap(({ from, to }) => [`${from} ${to} 301`, `${from}/index.html ${to} 301`])
+    .concat('/ar /en 301', '/ar/* /en/:splat 301')
+    .join('\n') + '\n',
+);
+writeFileSync(
+  join(browser, '_headers'),
+  `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`,
+);
+// Keep other hosts' config files out of the public Cloudflare upload.
+writeFileSync(join(browser, '.assetsignore'), 'web.config\nstaticwebapp.config.json\n');
+// Cloudflare/Netlify/GitHub Pages serve a root 404.html for unknown paths.
+copyFileSync(join(browser, 'en/not-found/index.html'), join(browser, '404.html'));
 
 // ---- IIS ----
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
