@@ -1,0 +1,117 @@
+// Panels of products and services: the words on one side, a piece of the thing on the other.
+:host {
+  display: grid;
+  gap: 28px;
+}
+article {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(32px, 4.5vw, 72px);
+  align-items: center;
+  padding: clamp(24px, 4vw, 60px);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: var(--surface);
+  overflow: hidden;
+}
+article::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(circle, var(--primary-300) 1.2px, transparent 1.6px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 60% 90% at 90% 50%, #000 20%, transparent 88%);
+  pointer-events: none;
+}
+article:nth-child(even) {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+}
+article:nth-child(even)::before {
+  mask-image: radial-gradient(ellipse 60% 90% at 10% 50%, #000 20%, transparent 88%);
+}
+article:nth-child(even) .words {
+  order: 2;
+}
+.name {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 18px;
+  color: var(--primary-700);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(140deg, var(--color-primary), var(--primary-800));
+  color: #fff;
+}
+h2,
+.title {
+  margin-block-end: 22px;
+  font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block-start: 30px;
+}
+.piece {
+  min-width: 0;
+}
+app-migration-report {
+  --report-shadow: rgb(30 26 74 / 0.3);
+  border: 1px solid var(--border-strong);
+  border-radius: 21px;
+}
+@media (max-width: 980px) {
+  article,
+  article:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  article:nth-child(even) .words {
+    order: 0;
+  }
+  article::before,
+  article:nth-child(even)::before {
+    mask-image: linear-gradient(to top, #000 20%, transparent 60%);
+  }
+}
+@media (max-width: 520px) {
+  article {
+    border-radius: 22px;
+  }
+}
+
+article {
+  scroll-margin-block-start: calc(var(--header-h) + 24px);
+}
+
+.desc {
+  margin: -8px 0 22px;
+  color: var(--text-body);
+  text-wrap: pretty;
+}
+
+.words h3 {
+  margin-block-end: 14px;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.words h3.title {
+  margin-block-end: 22px;
+  font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+}

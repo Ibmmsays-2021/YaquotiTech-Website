@@ -51,7 +51,7 @@ import { ProductPageBase } from './product-page-base';
             appButton="primary"
             (click)="contact.open({ topic: p.id, intent: 'demo' })"
           >
-            {{ i18n.t(ui.common.requestDemo) }}
+            {{ i18n.t(ui.nav.getInTouch) }}
           </button>
         </div>
       }

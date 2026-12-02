@@ -184,7 +184,7 @@ export class ProductInside {
         path: 'pricing',
         icon: 'tag',
         label: ui.productNav.pricing,
-        fact: `${p.pricing.plans.length}`,
+        fact: `${(p.pricing.tiers ?? p.pricing.plans).length}`,
         desc: w.pricing,
       },
       {

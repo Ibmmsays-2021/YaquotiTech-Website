@@ -28,4 +28,19 @@ export const useCaseCategories: readonly UseCaseCategory[] = [
     icon: 'chart',
     title: 'Sales',
   },
+  {
+    id: 'government',
+    icon: 'shield',
+    title: 'Government',
+  },
+  {
+    id: 'healthcare',
+    icon: 'activity',
+    title: 'Healthcare',
+  },
+  {
+    id: 'supply',
+    icon: 'layers',
+    title: 'Supply chain',
+  },
 ];

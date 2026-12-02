@@ -70,8 +70,8 @@ import { Icon } from '../../shared/ui/icon/icon';
                     [href]="url"
                     target="_blank"
                     rel="noopener"
-                    [attr.aria-label]="i18n.t(ui.useCases.seeInSystem) + ': ' + s.title"
-                    >{{ i18n.t(ui.useCases.seeInSystem) }} <app-icon name="external" [size]="14"
+                    [attr.aria-label]="i18n.t(ui.nav.tryLive) + ': ' + s.title"
+                    >{{ i18n.t(ui.nav.tryLive) }} <app-icon name="external" [size]="14"
                   /></a>
                 }
               </p>

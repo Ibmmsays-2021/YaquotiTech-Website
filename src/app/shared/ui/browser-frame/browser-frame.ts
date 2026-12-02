@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import type { Screenshot } from '../../../content/types';
 import { Icon } from '../icon/icon';
 
@@ -15,10 +15,13 @@ import { Icon } from '../icon/icon';
       </div>
       <img
         [src]="'/' + image().src"
+        [attr.srcset]="srcset()"
+        [attr.sizes]="srcset() ? '(max-width: 900px) 92vw, 52vw' : null"
         [width]="image().width"
         [height]="image().height"
         [alt]="alt()"
-        fetchpriority="high"
+        [attr.fetchpriority]="lazy() ? null : 'high'"
+        [attr.loading]="lazy() ? 'lazy' : null"
       />
     </figure>
   `,
@@ -80,6 +83,14 @@ import { Icon } from '../icon/icon';
 export class BrowserFrame {
   readonly image = input.required<Screenshot>();
   readonly alt = input.required<string>();
+
+  protected readonly srcset = computed(() => {
+    const { src, webp } = this.image();
+    const base = '/' + src.replace(/\.\w+$/, '');
+    return webp?.map((w) => `${base}-${w}.webp ${w}w`).join(', ') ?? null;
+  });
   /** Shown in the address bar. */
   readonly address = input('');
+  /** Below the fold. */
+  readonly lazy = input(false);
 }

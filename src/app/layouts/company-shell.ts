@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ViewportScroller } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { SiteFooter } from '../shared/ui/nav/site-footer';
 import { SiteHeader } from '../shared/ui/nav/site-header';
@@ -35,4 +36,10 @@ import { ShellBase } from './shell-base';
     }
   `,
 })
-export class CompanyShell extends ShellBase {}
+export class CompanyShell extends ShellBase {
+  constructor() {
+    super();
+    // Keep anchor targets clear of the sticky header.
+    inject(ViewportScroller).setOffset([0, 92]);
+  }
+}

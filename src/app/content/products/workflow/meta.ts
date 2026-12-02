@@ -10,12 +10,12 @@ export const workflowMeta: ProductMeta = {
     ar: 'ياقوتي Workflow',
   },
   tagline: {
-    en: 'Design, run and measure every business process in one platform.',
-    ar: 'صمّم كل عملية عمل ونفّذها وقِس أداءها في منصة واحدة.',
+    en: 'Any process. Any field. No code.',
+    ar: 'Any process. Any field. No code.',
   },
   summary: {
-    en: 'A configurable platform for requests, approvals and service processes — with SLAs, dashboards, a customer portal and full audit history.',
-    ar: 'منصة قابلة للإعداد للطلبات والموافقات وعمليات الخدمة — مع اتفاقيات مستوى الخدمة ولوحات المعلومات وبوابة العملاء وسجل تدقيق كامل.',
+    en: 'A no-code workflow builder that fits every field of business, connects to your systems and runs the work by itself.',
+    ar: 'A no-code workflow builder that fits every field of business, connects to your systems and runs the work by itself.',
   },
   logo: {
     src: 'assets/logos/yaquoti-workflow.png',

@@ -4,6 +4,14 @@ import { integrationPage } from './integration-page';
 
 export const integration: Service = {
   id: 'integration',
+  seoTitle: {
+    en: 'System integration: ERP, HR and service desk',
+    ar: 'System integration: ERP, HR and service desk',
+  },
+  seoDescription: {
+    en: 'We connect your ERP, HR, finance, identity and service desk systems, so data and approvals pass between them with less manual work.',
+    ar: 'We connect your ERP, HR, finance, identity and service desk systems, so data and approvals pass between them with less manual work.',
+  },
   icon: 'plug',
   title: {
     en: 'Integration',

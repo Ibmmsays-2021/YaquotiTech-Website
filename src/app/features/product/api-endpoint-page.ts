@@ -70,7 +70,7 @@ export class ApiEndpointPage extends ProductPageBase {
       if (c) {
         this.setSeo(
           `${this.i18n.t(c.endpoint.title)} — ${this.i18n.t(this.ui.productNav.apis)}`,
-          this.i18n.t(c.endpoint.summary),
+          `${this.i18n.t(c.endpoint.summary)} Parameters, responses and examples in the REST API of ${this.i18n.t(this.product().name)}.`,
           `apis/${c.endpoint.id}`,
         );
       } else {

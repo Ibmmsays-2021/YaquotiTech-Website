@@ -66,7 +66,7 @@ import { productNavItems } from './product-nav-items';
               [href]="url"
               target="_blank"
               rel="noopener"
-              >{{ i18n.t(ui.nav.trySystem) }}</a
+              >{{ i18n.t(ui.nav.tryLive) }}</a
             >
           } @else {
             <button
@@ -76,7 +76,7 @@ import { productNavItems } from './product-nav-items';
               class="desktop-only"
               (click)="contact.open({ topic: product().id, intent: 'demo' })"
             >
-              {{ i18n.t(ui.nav.trySystem) }}
+              {{ i18n.t(ui.nav.tryLive) }}
             </button>
           }
           <button

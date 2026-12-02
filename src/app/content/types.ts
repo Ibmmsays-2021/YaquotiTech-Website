@@ -61,7 +61,11 @@ export type IconName =
   | 'grid'
   | 'layout'
   | 'printer'
-  | 'smartphone';
+  | 'smartphone'
+  | 'video'
+  | 'paperclip'
+  | 'message'
+  | 'link';
 
 export interface Item {
   readonly icon: IconName;
@@ -78,6 +82,8 @@ export interface Step {
 
 export interface Service {
   readonly id: string;
+  readonly seoTitle: Text;
+  readonly seoDescription: Text;
   readonly icon: IconName;
   readonly title: Text;
   readonly summary: Text;
@@ -92,6 +98,31 @@ export interface Service {
   readonly custom?: ServiceCustom;
   /** The extra words of the integration page. */
   readonly integration?: ServiceIntegration;
+  /** The extra words of the consultation page. */
+  readonly consultation?: ServiceConsultation;
+}
+
+export interface ServiceConsultation {
+  readonly heading: Text;
+  readonly action: Text;
+  readonly kit: {
+    readonly ours: Text;
+    readonly theirs: Text;
+    readonly leads: Text;
+    readonly together: Text;
+    /** One for each phase of the service. */
+    readonly stages: readonly {
+      /** The part of the client's team, out of 100. */
+      readonly share: number;
+      readonly lead: 'ours' | 'together' | 'theirs';
+      readonly theirs: Text;
+      readonly ours: Text;
+    }[];
+  };
+  readonly what: ServiceCustom['what'];
+  readonly method: { readonly title: Text; readonly items: readonly Item[] };
+  readonly starts: Step & { readonly items: readonly Step[] };
+  readonly cta: Step;
 }
 
 export interface ServiceIntegration {
@@ -169,6 +200,8 @@ export interface Screenshot {
   readonly width: number;
   readonly height: number;
   readonly alt: Text;
+  /** Widths of its WebP copies, named `<picture>-<width>.webp`. */
+  readonly webp?: readonly number[];
 }
 
 interface DocModuleBase {
@@ -297,8 +330,139 @@ export interface ProductBuilder {
   readonly wall: readonly TextList[];
 }
 
+/** The Centralized Request Hub: a product with one page. */
+export interface RequestHub extends ProductMeta {
+  readonly seoTitle: Text;
+  readonly seoDescription: Text;
+  readonly heading: Text;
+  readonly invite: Text;
+  readonly lead: Text;
+  readonly action: Text;
+  readonly chips: TextList;
+  readonly kit: {
+    readonly label: Text;
+    readonly systemsHead: Text;
+    readonly portalHead: Text;
+    readonly live: Text;
+    readonly hub: Text;
+    readonly plug: Text;
+    readonly identity: Text;
+    readonly language: Text;
+    readonly foot: Text;
+    readonly systems: readonly Step[];
+  };
+  readonly problem: Step & {
+    readonly quotes: readonly Step[];
+    /** The picture of the problem. */
+    readonly today: {
+      readonly title: Text;
+      readonly employee: Text;
+      readonly systems: readonly Step[];
+      readonly channels: TextList;
+      readonly lost: Text;
+    };
+    readonly punch: readonly [Text, Text];
+  };
+  readonly solution: Step & {
+    /** The picture of the solution. */
+    readonly door: {
+      readonly title: Text;
+      readonly employee: Text;
+      readonly login: Text;
+      readonly hub: Text;
+      readonly hubNote: Text;
+      readonly lines: TextList;
+      readonly live: Text;
+      readonly systems: readonly Step[];
+    };
+    readonly items: readonly Item[];
+  };
+  readonly sources: Step & { readonly items: readonly (Item & { readonly names: TextList })[] };
+  readonly works: Step & { readonly steps: readonly Step[]; readonly loop: Text };
+  readonly compare: {
+    readonly title: Text;
+    readonly head: TextList;
+    readonly rows: readonly TextList[];
+  };
+  readonly sentence: {
+    readonly title: Text;
+    readonly hooks: TextList;
+    readonly pitchHead: Text;
+    readonly pitch: TextList;
+    readonly ask: Text;
+    readonly pills: TextList;
+  };
+  readonly cta: Step;
+  readonly note: Text;
+}
+
+/** The page of a product that moves data from one service desk to another. */
+export interface ProductMigration {
+  readonly seoTitle: Text;
+  readonly seoDescription: Text;
+  readonly heading: Text;
+  readonly lead: Text;
+  /** Leads to the comparison. */
+  readonly second: Text;
+  /** A sample ticket, shown after both kinds of move. */
+  readonly sample: {
+    readonly label: Text;
+    readonly note: Text;
+    readonly number: Text;
+    readonly subject: Text;
+    readonly fields: TextList;
+    readonly dates: Text;
+    readonly reset: Text;
+    readonly replies: TextList;
+    readonly files: TextList;
+    readonly video: Text;
+    readonly image: Text;
+    readonly links: TextList;
+  };
+  readonly claim: Step;
+  readonly problem: Step & {
+    readonly sheet: { readonly head: Text; readonly columns: TextList; readonly row: TextList };
+    readonly head: Text;
+    readonly items: readonly Item[];
+    readonly resultHead: Text;
+    readonly results: TextList;
+  };
+  readonly solution: Step & {
+    readonly steps: readonly Item[];
+    readonly report: {
+      readonly title: Text;
+      readonly note: Text;
+      readonly head: TextList;
+      readonly rows: readonly TextList[];
+      readonly result: Text;
+    };
+  };
+  /** Headings for the product's capabilities, three to a group. */
+  readonly capabilities: { readonly title: Text; readonly groups: readonly Step[] };
+  readonly how: Step & {
+    readonly gets: Text;
+    readonly steps: readonly (Item & { readonly get: Text })[];
+  };
+  readonly compare: {
+    readonly title: Text;
+    readonly what: Text;
+    readonly standard: Text;
+    readonly tool: Text;
+    readonly rows: Record<
+      'fields' | 'files' | 'videos' | 'images' | 'talk' | 'dates' | 'links' | 'proof' | 'cutover',
+      { readonly what: Text; readonly standard: Text; readonly tool: Text }
+    >;
+  };
+  readonly who: { readonly title: Text; readonly items: readonly Item[] };
+  readonly gain: { readonly title: Text; readonly items: TextList };
+  readonly faq: Step & { readonly items: Pairs };
+  readonly cta: Step;
+  readonly note: Text;
+}
+
 /** The words and pictures of a product's page on the company site. */
 export interface ProductPitch {
+  readonly seoTitle: Text;
   readonly seoDescription: Text;
   readonly heading: Text;
   readonly lead: Text;
@@ -406,7 +570,7 @@ export interface UseCaseStory {
   readonly extra: string;
   /** Trusted HTML: the rest of the page. Styled in styles/use-case.scss. */
   readonly html: string;
-  readonly cta: { readonly title: string; readonly desc: string; readonly action: string };
+  readonly cta: { readonly title: string; readonly desc: string };
   readonly note?: string;
   /** Where this case can be seen in the system; without it, the product's `tryUrl`. */
   readonly url?: string;
@@ -442,6 +606,54 @@ export interface Pricing {
   readonly plans: readonly PricingPlan[];
   readonly comparison: readonly ComparisonRow[];
   readonly faq: Pairs;
+  /** Plans that build on each other, from the smallest up; used in place of `plans` and `comparison`. */
+  readonly tiers?: readonly PricingTier[];
+  /** Every feature, in groups. */
+  readonly groups?: readonly PricingGroup[];
+  readonly words?: {
+    readonly seoTitle: Text;
+    readonly seoDescription: Text;
+    readonly heading: Text;
+    readonly price: Text;
+    readonly all: Text;
+    readonly has: Text;
+    readonly custom: Text;
+    readonly see: Text;
+    readonly count: Text;
+    readonly show: Text;
+    readonly everything: Text;
+    readonly only: Text;
+    readonly new: Text;
+    readonly tag: Text;
+    readonly choose: Text;
+    readonly compare: Text;
+    readonly compareDesc: Text;
+    readonly cta: Step;
+  };
+}
+
+export interface PricingTier {
+  readonly id: string;
+  readonly icon: IconName;
+  readonly name: Text;
+  readonly line: Text;
+  /** What it adds to the plan before it. */
+  readonly highlights: TextList;
+  readonly featured?: boolean;
+  /** Any mix of the features, agreed with the customer. */
+  readonly custom?: boolean;
+}
+
+export interface PricingGroup {
+  readonly icon: IconName;
+  readonly title: Text;
+  /** The first plan that has it, by its place in `tiers`. */
+  readonly level: number;
+  readonly items: readonly {
+    readonly label: Text;
+    /** The page that explains it, inside the product's site. */
+    readonly path: string;
+  }[];
 }
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
@@ -545,8 +757,10 @@ export interface ProductMeta {
   readonly summary: Text;
   /** Real logo; when missing, ProductLogo renders the Yaquoti mark + name as a wordmark. */
   readonly logo?: LogoAsset;
-  /** Where "Try system" sends visitors (a trial or sign-up URL); when missing, it opens a demo request. */
+  /** Where "Try it live" sends visitors (a trial or sign-up URL); when missing, it opens a demo request. */
   readonly tryUrl?: string;
+  /** It has a page on the company site only: no docs, pricing or other pages of its own. */
+  readonly onePage?: boolean;
 }
 
 /**
@@ -581,4 +795,6 @@ export interface Product extends ProductMeta {
   /** A page of its own on the company site; without it, the page lists the capabilities and the audience. */
   readonly pitch?: ProductPitch;
   readonly builder?: ProductBuilder;
+  /** A page of its own on the company site, for a migration product. */
+  readonly migration?: ProductMigration;
 }

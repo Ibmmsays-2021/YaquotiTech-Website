@@ -9,7 +9,7 @@ import type { ApiReference } from '../../types';
 
 export const api: ApiReference = {
   overview: {
-    en: 'The Migration Tools API lets you create migration jobs, follow their progress and roll them back. All endpoints use JSON over HTTPS.',
+    en: 'The SDP Migration Tool API lets you create migration jobs, follow their progress and roll them back. All endpoints use JSON over HTTPS.',
     ar: 'تتيح واجهة أدوات الترحيل إنشاء مهام الترحيل ومتابعة تقدمها والتراجع عنها. تستخدم جميع النقاط JSON عبر HTTPS.',
   },
   baseUrl: 'https://api.yaquotitech.com/migration-tools/v1',

@@ -1,125 +1,186 @@
-// The services side by side, divided by hairlines — no boxes.
-.services {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-block-start: 1px solid var(--border);
+h3 {
+  font-size: 1.375rem;
+  line-height: 1.25;
 }
 
-.service {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding-block: 32px;
-  padding-inline: clamp(20px, 2.6vw, 40px);
-  min-width: 0;
+h3 a {
+  color: var(--text);
+  text-decoration: none;
 
-  &:first-child {
-    padding-inline-start: 0;
+  // The whole card opens its page.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
   }
 
-  &:last-child {
-    padding-inline-end: 0;
+  &:focus-visible {
+    outline: none;
   }
 
-  & + & {
-    border-inline-start: 1px solid var(--border);
+  &:focus-visible::after {
+    outline: 2px solid var(--focus);
+    outline-offset: -3px;
   }
+}
 
-  h3 {
-    font-size: 1.375rem;
-  }
+.need {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 24px clamp(32px, 6vw, 96px);
+  align-items: center;
+}
 
-  h3 a {
-    color: var(--text);
-  }
+.band {
+  border-block: 1px solid var(--border);
+  background: var(--surface);
+}
 
-  > p {
-    color: var(--text-body);
-  }
-
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-block: 8px 12px;
-  }
-
-  li {
-    padding: 4px 10px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    font-size: 0.8125rem;
-    color: var(--text-body);
-  }
+.section.band,
+.section.top,
+.band + .section {
+  padding-block-start: var(--section-y);
 }
 
 .ico {
-  display: inline-grid;
+  display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius);
-  background: var(--primary-50);
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: var(--primary-100);
   color: var(--primary-700);
-  margin-block-end: 8px;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+
+  article {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: var(--bg);
+    transition:
+      border-color var(--dur),
+      box-shadow var(--dur);
+
+    &:hover {
+      border-color: var(--primary-400);
+      box-shadow: 0 24px 48px -28px rgb(30 26 74 / 0.32);
+    }
+  }
+
+  .ico {
+    background: var(--surface);
+  }
+
+  h3 {
+    margin-block-start: 22px;
+  }
+
+  p {
+    margin: 8px 0 0;
+    color: var(--text-body);
+    text-wrap: pretty;
+  }
+
+  ul {
+    display: grid;
+    gap: 10px;
+    margin-block: 22px 26px;
+    padding-block-start: 22px;
+    border-block-start: 1px solid var(--border);
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text);
+  }
+
+  li app-icon {
+    flex: none;
+    color: var(--primary-700);
+  }
 }
 
 .more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   margin-block-start: auto;
+  color: var(--link);
   font-weight: 600;
-  font-size: 0.9375rem;
+}
+
+.why-band {
+  padding-block: clamp(64px, 7.5vw, 112px);
+  background-color: var(--color-navy);
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-primary) 34%, transparent) 1.2px,
+    transparent 1.6px
+  );
+  background-size: 26px 26px;
+
+  h2 {
+    color: #fff;
+  }
+
+  .ico {
+    background: var(--color-primary);
+    color: #fff;
+  }
 }
 
 .why {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: 0;
-  margin: 0;
-  border-block-start: 1px solid var(--border);
-
-  > div {
-    padding: 28px 28px 28px 0;
-    padding-inline: 0 28px;
-    border-block-end: 1px solid var(--border);
-  }
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px;
+  margin: clamp(32px, 4vw, 52px) 0 0;
 
   dt {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+    display: grid;
+    gap: 22px;
+    color: #fff;
+    font-size: 1.25rem;
     font-weight: 600;
-    color: var(--text);
-    font-size: 1.0625rem;
-
-    app-icon {
-      color: var(--primary-700);
-    }
   }
 
   dd {
     margin: 8px 0 0;
-    color: var(--text-body);
-    font-size: 0.9375rem;
+    color: color-mix(in srgb, var(--color-navy) 20%, white);
+    text-wrap: pretty;
+  }
+}
+
+@media (max-width: 1080px) {
+  .why {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 900px) {
+  .need,
   .services {
     grid-template-columns: minmax(0, 1fr);
   }
+}
 
-  .service,
-  .service + .service {
-    padding-inline: 0;
-    border-inline-start: 0;
-  }
-
-  .service + .service {
-    border-block-start: 1px solid var(--border);
+@media (max-width: 560px) {
+  .why {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 // Reserved space for the deferred lower sections during in-app navigation (no layout shift).
 .below-fold-placeholder {
-  min-height: 1400px;
+  min-height: 1900px;
 }

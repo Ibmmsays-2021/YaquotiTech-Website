@@ -1,18 +1,20 @@
 // migration-tools: identity used by menus, footer, product rows and the contact dialog.
-// TODO: real content — tagline and summary are placeholders. No logo yet (add `logo` here).
+// No logo yet (add `logo` here). The id stays "migration-tools", so its addresses do not change.
 import type { ProductMeta } from '../../types';
 
 export const migrationToolsMeta: ProductMeta = {
   id: 'migration-tools',
   icon: 'refresh',
   // Non-breaking spaces keep the product name on one line.
-  name: { en: 'Migration Tools', ar: 'أدوات الترحيل' },
+  name: { en: 'SDP Migration Tool', ar: 'SDP Migration Tool' },
   tagline: {
-    en: 'Move data out of legacy systems safely, with checks at every step.',
-    ar: 'انقل البيانات من الأنظمة القديمة بأمان مع التحقق في كل خطوة.',
+    en: 'Every ticket. Every file. Zero leakage.',
+    ar: 'Every ticket. Every file. Zero leakage.',
   },
   summary: {
-    en: 'Plan, run and verify data migrations from old databases and spreadsheets — with progress tracking, validation reports and a way back if something goes wrong.',
-    ar: 'خطّط لترحيل البيانات من قواعد البيانات والجداول القديمة ونفّذه وتحقق منه — مع تتبع التقدم وتقارير التحقق وإمكانية التراجع عند الحاجة.',
+    en: 'A migration engine that moves your whole service desk history into ServiceDesk Plus, every file included.',
+    ar: 'A migration engine that moves your whole service desk history into ServiceDesk Plus, every file included.',
   },
+  // Its own site is off until its docs, pricing and other pages have real content.
+  onePage: true,
 };

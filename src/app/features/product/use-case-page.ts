@@ -44,7 +44,7 @@ import { ProductPageBase } from './product-page-base';
         <ng-container ngProjectAs="[heroAction]">
           @if (systemUrl(); as url) {
             <a appButton="primary" [href]="url" target="_blank" rel="noopener"
-              >{{ i18n.t(ui.useCases.seeInSystem) }} <app-icon name="external" [size]="16"
+              >{{ i18n.t(ui.nav.tryLive) }} <app-icon name="external" [size]="16"
             /></a>
           }
           <button
@@ -52,7 +52,7 @@ import { ProductPageBase } from './product-page-base';
             appButton="secondary"
             (click)="contact.open({ topic: p.id, intent: 'demo' })"
           >
-            {{ s.cta.action }}
+            {{ i18n.t(ui.nav.getInTouch) }}
           </button>
         </ng-container>
       </app-hero>
@@ -66,7 +66,7 @@ import { ProductPageBase } from './product-page-base';
         [desc]="s.cta.desc"
         [topic]="p.id"
         intent="demo"
-        [label]="s.cta.action"
+        [label]="i18n.t(ui.nav.getInTouch)"
       />
       @if (s.note) {
         <p class="container uc-note">{{ s.note }}</p>

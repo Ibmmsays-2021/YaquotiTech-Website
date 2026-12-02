@@ -2,13 +2,13 @@
 // docs content in ./index.ts is only downloaded by pages that show it.
 // To add a product: add its meta here AND its full config in ./index.ts.
 import type { ProductMeta } from '../types';
-import { customPortalSdbMeta } from './custom-portal-sdb/meta';
 import { migrationToolsMeta } from './migration-tools/meta';
+import { requestHubMeta } from './request-hub/meta';
 import { workflowMeta } from './workflow/meta';
 
 export const PRODUCT_CATALOG: readonly ProductMeta[] = [
   workflowMeta,
-  customPortalSdbMeta,
+  requestHubMeta,
   migrationToolsMeta,
 ];
 

@@ -19,7 +19,8 @@ export const ui = {
     services: { en: 'Services', ar: 'الخدمات' },
     about: { en: 'About', ar: 'من نحن' },
     getInTouch: { en: 'Get in touch', ar: 'تواصل معنا' },
-    trySystem: { en: 'Try system', ar: 'جرّب النظام' },
+    // One name for each action: Learn more, Visit product site, Try it live, Get in touch.
+    tryLive: { en: 'Try it live', ar: 'جرّب النظام' },
     menu: { en: 'Menu', ar: 'القائمة' },
     close: { en: 'Close', ar: 'إغلاق' },
     language: { en: 'Language', ar: 'اللغة' },
@@ -34,7 +35,6 @@ export const ui = {
     shown: { en: '{x} use cases shown', ar: 'عدد حالات الاستخدام المعروضة: {x}' },
     read: { en: 'Read the use case', ar: 'اقرأ حالة الاستخدام' },
     see: { en: 'See use cases', ar: 'شاهد حالات الاستخدام' },
-    seeInSystem: { en: 'See it in the system', ar: 'شاهدها في النظام' },
     also: { en: 'Also runs on Yaquoti Workflow', ar: 'تعمل أيضًا على ياقوتي Workflow' },
   },
   search: {
@@ -61,7 +61,7 @@ export const ui = {
   },
   common: {
     learnMore: { en: 'Learn more', ar: 'اعرف المزيد' },
-    goToSystem: { en: 'Go to system', ar: 'انتقل إلى النظام' },
+    productSite: { en: 'Visit product site', ar: 'زيارة موقع المنتج' },
     viewDocs: { en: 'View documentation', ar: 'عرض التوثيق' },
     exploreProducts: { en: 'Explore products', ar: 'استكشف المنتجات' },
     modules: { en: 'modules', ar: 'وحدات' },
@@ -105,7 +105,6 @@ export const ui = {
       en: 'In the meantime, get in touch and we will walk you through it.',
       ar: 'إلى ذلك الحين، تواصل معنا وسنشرحه لك.',
     },
-    requestDemo: { en: 'Request a demo', ar: 'اطلب عرضًا تجريبيًا' },
     contactSales: { en: 'Contact sales', ar: 'تواصل مع المبيعات' },
     mostPopular: { en: 'Most popular', ar: 'الأكثر طلبًا' },
     compare: { en: 'Compare plans', ar: 'قارن الخطط' },
@@ -129,9 +128,8 @@ export const ui = {
       en: 'Nothing here yet. Get in touch and we will tell you what is coming.',
       ar: 'لا يوجد شيء هنا بعد. تواصل معنا وسنخبرك بما هو قادم.',
     },
-    detailsOf: { en: '{x} details', ar: 'تفاصيل {x}' },
-    overviewOf: { en: '{x} overview', ar: 'نظرة عامة على {x}' },
-    goToSystemOf: { en: 'Go to the {x} system', ar: 'انتقل إلى نظام {x}' },
+    learnMoreOf: { en: 'Learn more about {x}', ar: 'اعرف المزيد عن {x}' },
+    productSiteOf: { en: 'Visit the {x} site', ar: 'زيارة موقع {x}' },
   },
   // API reference, docs and release-notes pages
   ref: {
@@ -202,9 +200,15 @@ export const ui = {
     company: { en: 'Company', ar: 'الشركة' },
     phone: { en: 'Phone', ar: 'الهاتف' },
     optional: { en: 'optional', ar: 'اختياري' },
-    topic: { en: 'Topic', ar: 'الموضوع' },
+    topic: { en: 'What is it about?', ar: 'ما الموضوع؟' },
     intent: { en: 'I’d like to…', ar: 'أرغب في…' },
     message: { en: 'How can we help?', ar: 'كيف يمكننا مساعدتك؟' },
+    nextHead: { en: 'What happens next', ar: 'ماذا يحدث بعد ذلك' },
+    next: [
+      { en: 'You tell us what should work better', ar: 'تخبرنا بما يجب أن يعمل بشكل أفضل' },
+      { en: 'We reply within one business day', ar: 'نرد عليك خلال يوم عمل واحد' },
+      { en: 'We show you how it would run for you', ar: 'نريك كيف سيعمل لديك' },
+    ],
     send: { en: 'Send message', ar: 'إرسال الرسالة' },
     sending: { en: 'Sending…', ar: 'جارٍ الإرسال…' },
     // Errors say exactly what to do next.
@@ -219,28 +223,49 @@ export const ui = {
       ar: 'أخبرنا باختصار بما تحتاج المساعدة فيه.',
     },
     tooLong: { en: 'This is too long — please shorten it.', ar: 'النص طويل جدًا — يرجى اختصاره.' },
-    requiredHint: { en: 'Required', ar: 'مطلوب' },
     successTitle: { en: 'Thank you', ar: 'شكرًا لك' },
     successSent: {
-      en: 'Thanks — we’ll reply within 1 business day.',
-      ar: 'شكرًا — سنرد عليك خلال يوم عمل واحد.',
+      en: 'Your message has reached us. We’ll reply within one business day.',
+      ar: 'وصلتنا رسالتك. سنرد عليك خلال يوم عمل واحد.',
     },
+    mailtoTitle: { en: 'One last step', ar: 'خطوة أخيرة' },
     successMailto: {
-      en: 'Your email app is open with the message ready — send it and we’ll reply within 1 business day.',
-      ar: 'فُتح تطبيق البريد لديك والرسالة جاهزة — أرسلها وسنرد عليك خلال يوم عمل واحد.',
+      en: 'Your email app is open with the message ready. Send it, and we’ll reply within one business day.',
+      ar: 'فُتح تطبيق البريد لديك والرسالة جاهزة. أرسلها وسنرد عليك خلال يوم عمل واحد.',
     },
+    noMailApp: {
+      en: 'Nothing opened? Copy the message and send it to',
+      ar: 'لم يُفتح شيء؟ انسخ الرسالة وأرسلها إلى',
+    },
+    copy: { en: 'Copy the message', ar: 'نسخ الرسالة' },
+    copied: { en: 'Copied', ar: 'تم النسخ' },
     error: {
       en: 'Something went wrong and your message was not sent. Please try again, or email us directly.',
       ar: 'حدث خطأ ولم تُرسل رسالتك. حاول مرة أخرى أو راسلنا مباشرة.',
     },
-    orEmail: { en: 'Prefer email?', ar: 'تفضّل البريد؟' },
     hours: { en: 'Sun – Thu, 9:00 – 17:00', ar: 'الأحد – الخميس، 9:00 – 17:00' },
     other: { en: 'Something else', ar: 'شيء آخر' },
     intents: {
       demo: { en: 'Request a demo', ar: 'طلب عرض تجريبي' },
       pricing: { en: 'Ask about pricing', ar: 'الاستفسار عن الأسعار' },
-      question: { en: 'Ask a general question', ar: 'طرح سؤال عام' },
+      question: { en: 'Ask a question', ar: 'طرح سؤال' },
       project: { en: 'Start a project', ar: 'بدء مشروع' },
+    },
+    /** What to write, for each intent. */
+    hints: {
+      demo: {
+        en: 'Which process or system would you like to see?',
+        ar: 'أي عملية أو نظام تود أن تراه؟',
+      },
+      pricing: {
+        en: 'How many people would use it, and for what?',
+        ar: 'كم شخصًا سيستخدمه، ولأي غرض؟',
+      },
+      question: { en: 'What would you like to know?', ar: 'ماذا تود أن تعرف؟' },
+      project: {
+        en: 'What do you want to build or improve, and which systems do you run today?',
+        ar: 'ماذا تريد أن تبني أو تحسّن، وما الأنظمة التي تعمل بها اليوم؟',
+      },
     },
   },
 } as const;

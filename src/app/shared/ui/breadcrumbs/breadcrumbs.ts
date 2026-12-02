@@ -1,5 +1,14 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  effect,
+  inject,
+  input,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Seo } from '../../../core/seo';
+import { Icon } from '../icon/icon';
 
 export interface Crumb {
   readonly label: string;
@@ -9,7 +18,7 @@ export interface Crumb {
 @Component({
   selector: 'app-breadcrumbs',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink],
+  imports: [RouterLink, Icon],
   template: `
     <nav [attr.aria-label]="label()">
       <ol role="list">
@@ -17,7 +26,7 @@ export interface Crumb {
           <li>
             @if (c.link && !last) {
               <a [routerLink]="c.link">{{ c.label }}</a>
-              <span class="sep" aria-hidden="true">/</span>
+              <app-icon class="sep" name="chevron" [size]="14" />
             } @else {
               <span aria-current="page">{{ c.label }}</span>
             }
@@ -30,30 +39,50 @@ export interface Crumb {
     ol {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      align-items: center;
+      gap: 4px 10px;
       font-size: 0.875rem;
-      color: var(--text-muted);
+      font-weight: 500;
     }
     li {
       display: inline-flex;
-      gap: 8px;
+      align-items: center;
+      gap: 10px;
       min-width: 0;
     }
     a {
       color: var(--text-muted);
+      text-decoration: none;
     }
     a:hover {
-      color: var(--text);
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
+    /* The chevron points down; here it points the way. */
     .sep {
-      color: var(--border-strong);
+      color: var(--primary-400);
+      rotate: -90deg;
+    }
+    :host-context([dir='rtl']) .sep {
+      rotate: 90deg;
     }
     [aria-current] {
-      color: var(--text);
+      padding: 3px 12px;
+      border: 1px solid var(--primary-200);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--primary-800);
     }
   `,
 })
 export class Breadcrumbs {
   readonly items = input.required<readonly Crumb[]>();
   readonly label = input('Breadcrumb');
+
+  constructor() {
+    const seo = inject(Seo);
+    effect(() => seo.breadcrumbs(this.items()));
+    inject(DestroyRef).onDestroy(() => seo.clearBreadcrumbs());
+  }
 }

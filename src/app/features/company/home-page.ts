@@ -11,23 +11,38 @@ import { ContactDialogService } from '../../core/contact/contact-dialog';
 import { isContactTopic } from '../../core/contact/contact-topics';
 import { I18n } from '../../core/i18n';
 import { Seo } from '../../core/seo';
+import { organization, website } from '../../core/structured-data';
 import { home } from '../../content/company';
-import { PRODUCT_CATALOG } from '../../content/products/catalog';
 import { SERVICES } from '../../content/services';
-import { CONTACT_INTENTS, ui, type ContactIntent } from '../../content/ui';
+import { CONTACT_INTENTS, brand, ui, type ContactIntent } from '../../content/ui';
 import { Hero } from '../../shared/ui/hero/hero';
 import { SectionHeader } from '../../shared/ui/section-header/section-header';
 import { Button } from '../../shared/ui/button/button';
 import { CtaBand } from '../../shared/ui/cta-band';
 import { Icon } from '../../shared/ui/icon/icon';
 import { ClientStrip } from './client-strip';
-import { ProductRows } from './product-rows';
+import { CompanyPicture } from './company-picture';
+import { NeedKit } from './need-kit';
+import { ProcessLine } from './process-line';
+import { ProductPanels } from './product-panels';
 
 /** Home. Also serves /contact (old links): same page, with the dialog opened on load. */
 @Component({
   selector: 'app-home-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, Hero, SectionHeader, Button, ClientStrip, CtaBand, Icon, ProductRows],
+  imports: [
+    RouterLink,
+    Hero,
+    SectionHeader,
+    Button,
+    ClientStrip,
+    CompanyPicture,
+    CtaBand,
+    Icon,
+    NeedKit,
+    ProcessLine,
+    ProductPanels,
+  ],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',
 })
@@ -37,7 +52,6 @@ export class HomePage implements OnInit {
   private readonly seo = inject(Seo);
   protected readonly ui = ui;
   protected readonly home = home;
-  protected readonly products = PRODUCT_CATALOG;
   protected readonly services = SERVICES;
 
   /** Route data: true on /contact. */
@@ -64,8 +78,22 @@ export class HomePage implements OnInit {
     const t = this.i18n.t;
     this.seo.set(
       this.openContact()
-        ? { title: t(ui.contact.title), description: t(ui.contact.lead), path: 'contact' }
-        : { description: t(home.lead), path: '' },
+        ? // The home page with its dialog open: not a page of its own for search engines.
+          {
+            title: t(ui.contact.title),
+            description: t(ui.contact.lead),
+            path: 'contact',
+            noindex: true,
+          }
+        : {
+            title: t(home.seoTitle),
+            description: t(home.lead),
+            path: '',
+            jsonLd: [
+              organization(t(brand.name), t(home.lead), brand.email),
+              website(t(brand.name)),
+            ],
+          },
     );
   }
 }

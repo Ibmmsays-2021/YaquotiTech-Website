@@ -1,8 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { home } from '../../content/company';
-import { brand } from '../../content/ui';
-import { SITE_ORIGIN } from '../../core/config';
+import { faqPage, software } from '../../core/structured-data';
 import { Card } from '../../shared/ui/card/card';
 import { Hero } from '../../shared/ui/hero/hero';
 import { SectionHeader } from '../../shared/ui/section-header/section-header';
@@ -37,6 +36,7 @@ import { ProductPageBase } from './product-page-base';
     @let p = product();
     <app-hero
       class="big-name"
+      [icon]="p.home ? p.icon : undefined"
       [class.wide-aside]="!!p.home?.screenshots"
       [class.dotted]="!!p.home"
       [name]="p.home ? i18n.t(p.name) : ''"
@@ -50,7 +50,7 @@ import { ProductPageBase } from './product-page-base';
           appButton="primary"
           (click)="contact.open({ topic: p.id, intent: 'demo' })"
         >
-          {{ i18n.t(p.home ? ui.nav.getInTouch : ui.common.requestDemo) }}
+          {{ i18n.t(ui.nav.getInTouch) }}
         </button>
         @if (p.useCases.stories) {
           <a appButton="secondary" [routerLink]="link('use-cases')">{{
@@ -285,7 +285,7 @@ import { ProductPageBase } from './product-page-base';
       [desc]="i18n.t((p.home?.cta ?? home.cta).desc)"
       [topic]="p.id"
       intent="demo"
-      [label]="i18n.t(p.home ? ui.nav.getInTouch : ui.common.requestDemo)"
+      [label]="i18n.t(ui.nav.getInTouch)"
     />
   `,
   styles: `
@@ -716,26 +716,8 @@ export class ProductHomePage extends ProductPageBase implements OnInit {
     }
     // Structured data for search engines, from the text on the page.
     this.setSeo(t(p.home.seoTitle), t(p.home.seoDescription), '', [
-      {
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        name: t(p.name),
-        url: `${SITE_ORIGIN}${this.link()}`,
-        description: t(p.home.seoDescription),
-        applicationCategory: 'BusinessApplication',
-        operatingSystem: 'Web',
-        inLanguage: ['en', 'ar'],
-        publisher: { '@type': 'Organization', name: t(brand.name), url: SITE_ORIGIN },
-      },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: t(p.home.faq.items).map(([question, answer]) => ({
-          '@type': 'Question',
-          name: question,
-          acceptedAnswer: { '@type': 'Answer', text: answer },
-        })),
-      },
+      software(t(p.name), this.link(), t(p.home.seoDescription), `/assets/share/${p.id}.jpg`),
+      faqPage(t(p.home.faq.items)),
     ]);
   }
 }

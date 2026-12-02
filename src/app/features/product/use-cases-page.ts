@@ -55,7 +55,7 @@ import { UseCaseIndex } from './use-case-index';
       [desc]="i18n.t(home.cta.desc)"
       [topic]="p.id"
       intent="demo"
-      [label]="i18n.t(ui.common.requestDemo)"
+      [label]="i18n.t(ui.nav.getInTouch)"
     />
   `,
   styles: `

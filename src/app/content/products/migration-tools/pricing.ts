@@ -8,7 +8,7 @@ import {
 import type { Pricing } from '../../types';
 
 export const pricing: Pricing = {
-  lead: placeholderPricingLead({ en: 'Migration Tools', ar: 'أدوات الترحيل' }),
+  lead: placeholderPricingLead({ en: 'SDP Migration Tool', ar: 'أدوات الترحيل' }),
   plans: placeholderPlans,
   comparison: placeholderComparison,
   faq: placeholderPricingFaq,
