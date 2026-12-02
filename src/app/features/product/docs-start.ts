@@ -14,13 +14,13 @@ import { ProductPageBase } from './product-page-base';
     @let s = start();
     <div class="actions">
       @if (product().tryUrl; as url) {
-        <a appButton="primary" [href]="url" target="_blank" rel="noopener">{{
+        <a appButton="secondary" [href]="url" target="_blank" rel="noopener">{{
           i18n.t(ui.nav.tryLive)
         }}</a>
       }
       <button
         type="button"
-        appButton="secondary"
+        appButton="primary"
         (click)="contact.open({ topic: product().id, intent: 'demo' })"
       >
         {{ i18n.t(ui.nav.getInTouch) }}

@@ -120,53 +120,6 @@ h3 a {
   font-weight: 600;
 }
 
-.why-band {
-  padding-block: clamp(64px, 7.5vw, 112px);
-  background-color: var(--color-navy);
-  background-image: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--color-primary) 34%, transparent) 1.2px,
-    transparent 1.6px
-  );
-  background-size: 26px 26px;
-
-  h2 {
-    color: #fff;
-  }
-
-  .ico {
-    background: var(--color-primary);
-    color: #fff;
-  }
-}
-
-.why {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 36px;
-  margin: clamp(32px, 4vw, 52px) 0 0;
-
-  dt {
-    display: grid;
-    gap: 22px;
-    color: #fff;
-    font-size: 1.25rem;
-    font-weight: 600;
-  }
-
-  dd {
-    margin: 8px 0 0;
-    color: color-mix(in srgb, var(--color-navy) 20%, white);
-    text-wrap: pretty;
-  }
-}
-
-@media (max-width: 1080px) {
-  .why {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 900px) {
   .need,
   .services {
@@ -174,13 +127,7 @@ h3 a {
   }
 }
 
-@media (max-width: 560px) {
-  .why {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 // Reserved space for the deferred lower sections during in-app navigation (no layout shift).
 .below-fold-placeholder {
-  min-height: 1900px;
+  min-height: 1500px;
 }

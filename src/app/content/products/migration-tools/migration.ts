@@ -1,5 +1,5 @@
-// The SDP Migration Tool page. Every fact comes from the company's own product sheet; the ticket and the
-// report are samples and say so.
+// The SDP Migration Tool page: all the data of an old ITSM platform, moved into ServiceDesk Plus. The request and
+// the report are samples and say so.
 import type { ProductMigration } from '../../types';
 
 /** The site is English only: the Arabic slots repeat the English text. */
@@ -10,17 +10,17 @@ const pairs = (...en: readonly (readonly [string, string])[]) => ({ en, ar: en }
 export const migration: ProductMigration = {
   seoTitle: both('SDP Migration Tool for ServiceDesk Plus'),
   seoDescription: both(
-    'Migrate to ManageEngine ServiceDesk Plus with every ticket, attachment, video and conversation, and a validation report that proves nothing was lost.',
+    'Move all your ITSM data into ServiceDesk Plus: requests, problems, changes, assets, solutions and users, every file included, with proof nothing was lost.',
   ),
   // Non-breaking spaces keep each promise on one line.
-  heading: both('Every ticket. Every file. Zero leakage.'),
+  heading: both('All your data. Every file. Zero leakage.'),
   lead: both(
-    'Move your whole service desk history into ManageEngine ServiceDesk Plus. Tickets, conversations, attachments, images and videos arrive exactly as they were, linked to the right records, with nothing left behind.',
+    'Move everything from your old ITSM platform into ManageEngine ServiceDesk Plus: requests, problems, changes, assets, contracts, solutions and users. Each arrives with its history, files and links, exactly as it was, with nothing left behind.',
   ),
   second: both('See the difference'),
   sample: {
-    label: both('The same ticket after a standard import, and after the SDP Migration Tool'),
-    note: both('A sample ticket, after the move to ServiceDesk Plus'),
+    label: both('The same request after a standard import, and after the SDP Migration Tool'),
+    note: both('A sample request, one of every record that moves'),
     number: both('Request 20418'),
     subject: both('VPN drops every morning'),
     fields: list('Closed', 'High', 'Network', 'Remote access'),
@@ -37,12 +37,62 @@ export const migration: ProductMigration = {
   },
   claim: {
     title: both('You bought ServiceDesk Plus to move forward.'),
-    desc: both('You should not have to leave years of history behind to do it.'),
+    desc: both('You should not have to leave any of your data behind to do it.'),
+  },
+  modules: {
+    title: both('Everything moves, not only the tickets'),
+    desc: both(
+      'Every module of your old system comes across, with its history, its files and the links between them.',
+    ),
+    items: [
+      {
+        icon: 'inbox',
+        title: both('Requests'),
+        desc: both(
+          'Incidents and service requests, with notes, conversations, worklogs and files.',
+        ),
+      },
+      {
+        icon: 'target',
+        title: both('Problems'),
+        desc: both('Root causes and workarounds, linked to their requests.'),
+      },
+      {
+        icon: 'refresh',
+        title: both('Changes and releases'),
+        desc: both('Plans, approvals, stages and the records they touched.'),
+      },
+      {
+        icon: 'hdd',
+        title: both('Assets and CMDB'),
+        desc: both('Hardware, software and configuration items, with their relationships.'),
+      },
+      {
+        icon: 'file',
+        title: both('Contracts and purchases'),
+        desc: both('Contracts, vendors and purchase orders, with their documents.'),
+      },
+      {
+        icon: 'book',
+        title: both('Solutions'),
+        desc: both('Knowledge base articles and topics, ready for technicians and requesters.'),
+      },
+      {
+        icon: 'users',
+        title: both('Users and technicians'),
+        desc: both('Requesters, technicians, groups, departments and sites.'),
+      },
+      {
+        icon: 'sliders',
+        title: both('Your set-up'),
+        desc: both('Categories, statuses, priorities and templates, mapped to your SDP.'),
+      },
+    ],
   },
   problem: {
-    title: both('A standard import moves rows, not history'),
+    title: both('A standard import moves rows, not your whole system'),
     desc: both(
-      'The built-in wizard loads a CSV, XLS or XLSX file. A spreadsheet can carry a ticket’s fields, but not everything that surrounds the ticket.',
+      'The built-in wizard loads CSV, XLS or XLSX files, one module at a time. A spreadsheet can carry a record’s fields, but not everything that surrounds it, or the links between modules.',
     ),
     sheet: {
       head: both('What a spreadsheet carries'),
@@ -61,7 +111,7 @@ export const migration: ProductMigration = {
       {
         icon: 'video',
         title: both('Videos and inline images'),
-        desc: both('Recordings and images in ticket descriptions do not come across.'),
+        desc: both('Recordings and images in descriptions do not come across.'),
       },
       {
         icon: 'message',
@@ -104,7 +154,7 @@ export const migration: ProductMigration = {
       {
         icon: 'layers',
         title: both('Writes'),
-        desc: both('Record by record into SDP, with fields, history, conversations and files'),
+        desc: both('Module by module into SDP, with fields, history, conversations and files'),
       },
       {
         icon: 'check',
@@ -118,9 +168,11 @@ export const migration: ProductMigration = {
       head: list('What', 'Old system', 'SDP', 'Missing'),
       rows: [
         list('Requests', '42,318', '42,318', '0'),
-        list('Conversations and notes', '186,904', '186,904', '0'),
-        list('Attachments', '73,552', '73,552', '0'),
-        list('Videos and inline images', '4,127', '4,127', '0'),
+        list('Problems and changes', '3,946', '3,946', '0'),
+        list('Assets and CIs', '12,870', '12,870', '0'),
+        list('Solutions', '865', '865', '0'),
+        list('Users and technicians', '6,412', '6,412', '0'),
+        list('Attachments and videos', '77,679', '77,679', '0'),
         list('Links between records', '11,260', '11,260', '0'),
       ],
       result: both('Every record and file accounted for'),
@@ -129,7 +181,7 @@ export const migration: ProductMigration = {
   capabilities: {
     title: both('Nothing left behind, nothing out of place'),
     groups: [
-      { title: both('Everything moves'), desc: both('The files and the talk around each ticket') },
+      { title: both('Everything moves'), desc: both('Every module, with its files and history') },
       { title: both('Everything stays true'), desc: both('The right place, date, owner and link') },
       { title: both('Everything is under control'), desc: both('Tested first, checked after') },
     ],
@@ -142,14 +194,16 @@ export const migration: ProductMigration = {
       {
         icon: 'search',
         title: both('Assess'),
-        desc: both('We connect to your old ITSM, count records and files, and agree on scope.'),
+        desc: both(
+          'We connect to your old ITSM, count records, modules and files, and agree on scope.',
+        ),
         get: both('A free assessment'),
       },
       {
         icon: 'sliders',
         title: both('Map'),
         desc: both(
-          'Fields, statuses, categories, users and groups are mapped to your SDP configuration.',
+          'Modules, fields, statuses, categories, users and groups are mapped to your SDP configuration.',
         ),
         get: both('Your mapping, agreed'),
       },
@@ -157,7 +211,7 @@ export const migration: ProductMigration = {
         icon: 'eye',
         title: both('Trial run'),
         desc: both('A sample migrates first, so your team can check records, files and videos.'),
-        get: both('Your own tickets in SDP'),
+        get: both('Your own data in SDP'),
       },
       {
         icon: 'layers',
@@ -180,9 +234,9 @@ export const migration: ProductMigration = {
     tool: both('SDP Migration Tool'),
     rows: {
       fields: {
-        what: both('Ticket fields'),
-        standard: both('Basic fields from a spreadsheet'),
-        tool: both('All standard and custom fields, mapped'),
+        what: both('Modules and fields'),
+        standard: both('One module at a time, basic fields'),
+        tool: both('Every module, standard and custom fields'),
       },
       files: {
         what: both('Attachments'),
@@ -233,7 +287,7 @@ export const migration: ProductMigration = {
         icon: 'inbox',
         title: both('New to ServiceDesk Plus'),
         desc: both(
-          'Organizations that just bought it and need their history from the old ITSM tool.',
+          'Organizations that just bought it and need all their data from the old ITSM tool.',
         ),
       },
       {
@@ -259,7 +313,7 @@ export const migration: ProductMigration = {
     title: both('What you gain'),
     items: list(
       'Switch off the old system with confidence, with no second tool kept alive for lookups',
-      'Technicians see a ticket’s full story on day one, so repeat issues are solved faster',
+      'Technicians see every record’s full story on day one, so repeat issues are solved faster',
       'Audit evidence stays complete and in one place',
       'Less risk, less manual work and a shorter cutover window',
     ),
@@ -269,11 +323,15 @@ export const migration: ProductMigration = {
     desc: both('Something else on your mind? Ask us.'),
     items: pairs(
       [
+        'What can you move?',
+        'All of it: requests, problems, changes and releases, assets and the CMDB, contracts and purchase orders, solutions, users and technicians, and your set-up, each with its files, history and links.',
+      ],
+      [
         'Can we see it before we decide?',
         'Yes. We run a free assessment and show you a trial migration in your own ServiceDesk Plus instance, so your team checks its own records, attachments and videos first.',
       ],
       [
-        'What about tickets created during the move?',
+        'What about records created during the move?',
         'After the full migration, a delta run catches up on the records created during cutover.',
       ],
       [
@@ -283,14 +341,14 @@ export const migration: ProductMigration = {
       ['Where does our data go?', 'It moves directly between your systems, under your control.'],
       [
         'Which platforms can you move us from?',
-        'Tell us which ITSM platform you are leaving, and roughly how many tickets and files you have. The free assessment tells you what can be moved and how.',
+        'Tell us which ITSM platform you are leaving, and roughly how much data and how many files you have. The free assessment tells you what can be moved and how.',
       ],
     ),
   },
   cta: {
     title: both('Start your migration'),
     desc: both(
-      'Tell us which ITSM platform you are leaving and roughly how many tickets and files you have. We will run a free assessment and show you a trial migration in your own ServiceDesk Plus instance.',
+      'Tell us which ITSM platform you are leaving and roughly how much data and how many files you have. We will run a free assessment and show you a trial migration in your own ServiceDesk Plus instance.',
     ),
   },
   note: both(

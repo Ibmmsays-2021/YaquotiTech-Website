@@ -16,17 +16,17 @@ export const migrationTools: Product = {
   ...migrationToolsMeta,
   capabilities: [
     {
-      icon: 'paperclip',
-      title: both('Full attachment migration'),
+      icon: 'layers',
+      title: both('Every module'),
       desc: both(
-        'Documents, images, logs and any file type, attached to the exact ticket, note or conversation they belonged to.',
+        'Requests, problems, changes, assets and the CMDB, contracts, solutions, users and groups.',
       ),
     },
     {
-      icon: 'video',
-      title: both('Video migration'),
+      icon: 'paperclip',
+      title: both('Every file and video'),
       desc: both(
-        'Screen recordings and video evidence move with the record, not as a separate archive.',
+        'Documents, images, logs and recordings, attached to the exact record, note or conversation they belonged to.',
       ),
     },
     {

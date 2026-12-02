@@ -89,6 +89,7 @@ import { ProductPageBase } from './product-page-base';
 
     @if (p.pricing.words; as w) {
       <app-cta-band
+        button="primary"
         class="dotted"
         [heading]="i18n.t(w.cta.title)"
         [desc]="i18n.t(w.cta.desc)"

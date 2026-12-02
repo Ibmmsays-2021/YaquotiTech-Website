@@ -8,12 +8,12 @@ export const migrationToolsMeta: ProductMeta = {
   // Non-breaking spaces keep the product name on one line.
   name: { en: 'SDP Migration Tool', ar: 'SDP Migration Tool' },
   tagline: {
-    en: 'Every ticket. Every file. Zero leakage.',
-    ar: 'Every ticket. Every file. Zero leakage.',
+    en: 'All your data. Every file. Zero leakage.',
+    ar: 'All your data. Every file. Zero leakage.',
   },
   summary: {
-    en: 'A migration engine that moves your whole service desk history into ServiceDesk Plus, every file included.',
-    ar: 'A migration engine that moves your whole service desk history into ServiceDesk Plus, every file included.',
+    en: 'A migration engine that moves all your ITSM data into ServiceDesk Plus: requests, problems, changes, assets and more, every file included.',
+    ar: 'A migration engine that moves all your ITSM data into ServiceDesk Plus: requests, problems, changes, assets and more, every file included.',
   },
   // Its own site is off until its docs, pricing and other pages have real content.
   onePage: true,

@@ -19,8 +19,8 @@ export class I18n {
   /** Fill a '{x}' template in the current language: f(ui.common.detailsOf, 'Integration'). */
   readonly f = (template: Tr<string>, x: string): string => this.t(template).replace('{x}', x);
 
-  /** Absolute app path in the current language, e.g. link('products/workflow') → '/en/products/workflow'. */
-  readonly link = (path = ''): string => `/${this.lang()}${path ? `/${path}` : ''}`;
+  /** Absolute app path, e.g. link('products/workflow') → '/products/workflow'; link() → '/'. */
+  readonly link = (path = ''): string => `/${path}`;
 
   use(lang: Lang): void {
     this.lang.set(lang);

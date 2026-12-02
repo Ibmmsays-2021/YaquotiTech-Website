@@ -38,9 +38,10 @@ export const requestHub: RequestHub = {
     language: both('Language'),
     foot: both('Every employee · one login'),
     systems: [
-      { title: both('Service desk'), desc: both('ServiceDesk Plus, ServiceNow') },
-      { title: both('HR'), desc: both('Jisr') },
+      { title: both('ITSM'), desc: both('ServiceDesk Plus, ServiceNow, Jira') },
+      { title: both('HR'), desc: both('Jisr, SuccessFactors, Oracle HCM') },
       { title: both('ERP'), desc: both('SAP, Oracle, Dynamics 365') },
+      { title: both('Third-party systems'), desc: both('Any other system, by API') },
     ],
   },
   problem: {
@@ -64,7 +65,7 @@ export const requestHub: RequestHub = {
       title: both('Today: many doors'),
       employee: both('Employee'),
       systems: [
-        { title: both('Service desk'), desc: both('Login 1 · vendor look') },
+        { title: both('ITSM'), desc: both('Login 1 · vendor look') },
         { title: both('HR system'), desc: both('Login 2 · another look') },
         { title: both('ERP'), desc: both('Login 3 · another look') },
       ],
@@ -92,7 +93,7 @@ export const requestHub: RequestHub = {
       ),
       live: both('Live'),
       systems: [
-        { title: both('Service desk'), desc: both('IT services') },
+        { title: both('ITSM'), desc: both('IT services') },
         { title: both('HR system'), desc: both('HR services') },
         { title: both('ERP'), desc: both('Finance & procurement') },
       ],
@@ -148,14 +149,20 @@ export const requestHub: RequestHub = {
     items: [
       {
         icon: 'inbox',
-        title: both('Service desk and ITSM'),
-        names: list('ServiceDesk Plus', 'ServiceNow', 'Any other service desk'),
+        title: both('ITSM'),
+        names: list(
+          'ServiceDesk Plus',
+          'ServiceNow',
+          'Jira Service Management',
+          'Freshservice',
+          'Any other ITSM',
+        ),
         desc: both('IT services'),
       },
       {
         icon: 'users',
         title: both('HR'),
-        names: list('Jisr', 'Any other HR system'),
+        names: list('Jisr', 'SAP SuccessFactors', 'Oracle HCM', 'Workday', 'Any other HR system'),
         desc: both('HR services'),
       },
       {
@@ -235,6 +242,6 @@ export const requestHub: RequestHub = {
     ),
   },
   note: both(
-    'ManageEngine and ServiceDesk Plus are trademarks of Zoho Corporation. ServiceNow, Jisr, SAP, Oracle, Odoo, Microsoft Dynamics 365 and Microsoft Entra are trademarks of their owners. Yaquoti Tech is independent and is not affiliated with or endorsed by them.',
+    'ManageEngine and ServiceDesk Plus are trademarks of Zoho Corporation. ServiceNow, Jira Service Management, Freshservice, Jisr, SAP, SuccessFactors, Oracle, Workday, Odoo, Microsoft Dynamics 365 and Microsoft Entra are trademarks of their owners. Yaquoti Tech is independent and is not affiliated with or endorsed by them.',
   ),
 };

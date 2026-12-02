@@ -2,9 +2,9 @@ import { Injectable, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs';
-import { LANGS, type Lang } from '../content/types';
+import { LANGS } from '../content/types';
 
-/** The current URL as a signal, plus the same page in another language. */
+/** The current URL as a signal. */
 @Injectable({ providedIn: 'root' })
 export class CurrentUrl {
   private readonly router = inject(Router);
@@ -26,10 +26,4 @@ export class CurrentUrl {
     if (parts.length && (LANGS as readonly string[]).includes(parts[0] ?? '')) parts.shift();
     return parts.join('/');
   });
-
-  /** Same page in `lang`. */
-  inLang(lang: Lang): string {
-    const rest = this.pathAfterLang();
-    return `/${lang}${rest ? `/${rest}` : ''}`;
-  }
 }

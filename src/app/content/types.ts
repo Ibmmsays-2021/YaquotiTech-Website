@@ -420,6 +420,8 @@ export interface ProductMigration {
     readonly links: TextList;
   };
   readonly claim: Step;
+  /** What moves: every module of the old system. */
+  readonly modules: Step & { readonly items: readonly Item[] };
   readonly problem: Step & {
     readonly sheet: { readonly head: Text; readonly columns: TextList; readonly row: TextList };
     readonly head: Text;

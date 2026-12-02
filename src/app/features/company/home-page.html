@@ -71,22 +71,6 @@
     </div>
   </section>
 
-  <section class="why-band" aria-labelledby="h-why">
-    <div class="container">
-      <h2 id="h-why">{{ i18n.t(home.whyHead) }}</h2>
-      <dl class="why">
-        @for (w of home.why; track $index) {
-          <div>
-            <dt>
-              <span class="ico"><app-icon [name]="w.icon" [size]="24" /></span>{{ i18n.t(w.title) }}
-            </dt>
-            <dd>{{ i18n.t(w.desc) }}</dd>
-          </div>
-        }
-      </dl>
-    </div>
-  </section>
-
   <section class="section top" aria-labelledby="h-process">
     <div class="container">
       <app-section-header

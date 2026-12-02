@@ -57,7 +57,8 @@ export class GetInTouchDialog {
     email: [this.draft.email, [Validators.required, Validators.email, Validators.maxLength(200)]],
     company: [this.draft.company, Validators.maxLength(160)],
     phone: [this.draft.phone, Validators.maxLength(40)],
-    topic: [isContactTopic(this.data?.topic) ? this.data.topic : OTHER_TOPIC, Validators.required],
+    // Several topics can be chosen; the one the dialog was opened from starts chosen.
+    topics: [isContactTopic(this.data?.topic) ? [this.data.topic] : ([] as string[])],
     intent: [(this.data?.intent ?? 'question') as ContactIntent, Validators.required],
     message: [this.draft.message, [Validators.required, Validators.maxLength(4000)]],
   });
@@ -71,6 +72,16 @@ export class GetInTouchDialog {
           ? { name: v.name, email: v.email, company: v.company, phone: v.phone, message: v.message }
           : EMPTY_DRAFT;
     });
+  }
+
+  protected chosen(id: string): boolean {
+    return this.form.controls.topics.value.includes(id);
+  }
+
+  protected toggle(id: string): void {
+    const ctl = this.form.controls.topics;
+    ctl.setValue(this.chosen(id) ? ctl.value.filter((x) => x !== id) : [...ctl.value, id]);
+    ctl.markAsDirty();
   }
 
   protected invalid(name: keyof typeof this.form.controls): boolean {
@@ -97,7 +108,9 @@ export class GetInTouchDialog {
       return;
     }
     const v = this.form.getRawValue();
-    const topic = this.topics.find((t) => t.id === v.topic);
+    // Kept in the list's order; nothing chosen is sent as "Something else".
+    const chosen = this.topics.filter((t) => v.topics.includes(t.id));
+    const picked = chosen.length ? chosen : this.topics.filter((t) => t.id === OTHER_TOPIC);
     this.state.set('sending');
     try {
       this.message = {
@@ -105,8 +118,8 @@ export class GetInTouchDialog {
         email: v.email.trim(),
         company: v.company.trim(),
         phone: v.phone.trim(),
-        topicId: v.topic,
-        topicLabel: topic ? this.i18n.t(topic.label) : v.topic,
+        topicIds: picked.map((t) => t.id),
+        topicLabel: picked.map((t) => this.i18n.t(t.label)).join(', '),
         intent: v.intent,
         intentLabel: this.i18n.t(this.c.intents[v.intent]),
         message: v.message.trim(),

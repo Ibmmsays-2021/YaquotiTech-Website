@@ -43,13 +43,13 @@ import { ProductPageBase } from './product-page-base';
         <div class="uc uc-extra" lang="en" dir="ltr" [innerHTML]="extra()"></div>
         <ng-container ngProjectAs="[heroAction]">
           @if (systemUrl(); as url) {
-            <a appButton="primary" [href]="url" target="_blank" rel="noopener"
+            <a appButton="secondary" [href]="url" target="_blank" rel="noopener"
               >{{ i18n.t(ui.nav.tryLive) }} <app-icon name="external" [size]="16"
             /></a>
           }
           <button
             type="button"
-            appButton="secondary"
+            appButton="primary"
             (click)="contact.open({ topic: p.id, intent: 'demo' })"
           >
             {{ i18n.t(ui.nav.getInTouch) }}
@@ -61,6 +61,7 @@ import { ProductPageBase } from './product-page-base';
 
       <div class="container uc-pager"><app-prev-next [prev]="prev()" [next]="next()" /></div>
       <app-cta-band
+        button="primary"
         class="dotted"
         [heading]="s.cta.title"
         [desc]="s.cta.desc"

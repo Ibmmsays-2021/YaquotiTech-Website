@@ -34,7 +34,7 @@ import { PlanPanel } from './plan-panel';
           <p class="price">{{ i18n.t(w.price) }}</p>
           <button
             type="button"
-            [appButton]="p.featured ? 'light' : 'secondary'"
+            appButton="primary"
             [attr.aria-label]="i18n.t(ui.nav.getInTouch) + ': ' + i18n.t(p.name)"
             (click)="contact.open({ topic: productId(), intent: 'pricing' })"
           >

@@ -1,10 +1,10 @@
 import { RenderMode, type ServerRoute } from '@angular/ssr';
 import { PRODUCTS, productById } from './content/products';
 import { SERVICES } from './content/services';
-import { LANGS, isGuideModule } from './content/types';
+import { isGuideModule } from './content/types';
 
 /**
- * Every page is prerendered to static HTML for each language. Routes with parameters list their
+ * Every page is prerendered to static HTML. Routes with parameters list their
  * values here; they are generated from the content, so a new product or module is picked up
  * automatically.
  */
@@ -63,55 +63,62 @@ const PRODUCT_PAGES = [
   '/release-notes',
 ];
 
-export const serverRoutes: ServerRoute[] = [
-  pages(''),
-  ...LANGS.flatMap((l): ServerRoute[] => [
+/** The pages of the site, at `base` ('' for the site itself, 'en' for its old addresses). */
+function sitePages(base: string): ServerRoute[] {
+  const at = (path: string) => [base, path].filter(Boolean).join('/');
+  return [
     // company site
-    pages(l),
-    pages(`${l}/products`),
-    pages(`${l}/products/request-hub`),
-    pages(`${l}/products/migration-tools`),
-    withParams(`${l}/products/:productId`, productIds),
-    pages(`${l}/services`),
-    withParams(`${l}/services/:serviceId`, () => SERVICES.map((s) => ({ serviceId: s.id }))),
-    pages(`${l}/about`),
-    pages(`${l}/contact`),
-    pages(`${l}/not-found`),
+    pages(at('')),
+    pages(at('products')),
+    pages(at('products/request-hub')),
+    pages(at('products/migration-tools')),
+    withParams(at('products/:productId'), productIds),
+    pages(at('services')),
+    withParams(at('services/:serviceId'), () => SERVICES.map((s) => ({ serviceId: s.id }))),
+    pages(at('about')),
+    pages(at('contact')),
+    pages(at('not-found')),
     // product sites
-    ...PRODUCT_PAGES.map((sub) => withParams(`${l}/systems/:productId${sub}`, productIds)),
-    withParams(`${l}/systems/:productId/use-cases/:caseId`, useCaseParams),
-    withParams(`${l}/systems/:productId/docs/:moduleId`, moduleParams),
-    withParams(`${l}/systems/:productId/docs/:moduleId/:pageId`, guidePageParams),
-    withParams(`${l}/systems/:productId/apis/:endpointId`, endpointParams),
-    // old URLs (redirect pages)
-    pages(`${l}/solutions`),
-    pages(`${l}/solutions/workflow`),
-    pages(`${l}/solutions/sdb`),
-    pages(`${l}/docs`),
-    pages(`${l}/docs/workflow`),
-    withParams(`${l}/docs/workflow/:moduleId`, modulesOf('workflow')),
-    pages(`${l}/docs/sdb`),
-    withParams(`${l}/docs/sdb/:moduleId`, () => OLD_SDB_MODULES.map((moduleId) => ({ moduleId }))),
-    pages(`${l}/systems/workflow/demo`),
-    pages(`${l}/systems/sdb/demo`),
-    pages(`${l}/systems/sdb`),
-    pages(`${l}/products/custom-portal-sdb`),
-    pages(`${l}/systems/request-hub`),
-    pages(`${l}/systems/migration-tools`),
-    withParams(`${l}/systems/migration-tools/:page`, () => OLD_PAGES.map((page) => ({ page }))),
-    withParams(`${l}/systems/migration-tools/:page/:id`, () =>
-      (productById('migration-tools')?.api.groups ?? [])
-        .flatMap((g) => g.endpoints)
-        .map((e) => ({ page: 'apis', id: e.id })),
-    ),
-    pages(`${l}/systems/custom-portal-sdb`),
-    withParams(`${l}/systems/custom-portal-sdb/:page`, () => OLD_PAGES.map((page) => ({ page }))),
-    withParams(`${l}/systems/custom-portal-sdb/:page/:id`, () => [
-      ...OLD_SDB_MODULES.map((id) => ({ page: 'docs', id })),
-      ...OLD_SDB_ENDPOINTS.map((id) => ({ page: 'apis', id })),
-    ]),
-    withParams(`${l}/systems/sdb/:page`, () => [{ page: 'use-cases' }, { page: 'upcoming' }]),
+    ...PRODUCT_PAGES.map((sub) => withParams(at(`systems/:productId${sub}`), productIds)),
+    withParams(at('systems/:productId/use-cases/:caseId'), useCaseParams),
+    withParams(at('systems/:productId/docs/:moduleId'), moduleParams),
+    withParams(at('systems/:productId/docs/:moduleId/:pageId'), guidePageParams),
+    withParams(at('systems/:productId/apis/:endpointId'), endpointParams),
+  ];
+}
+
+export const serverRoutes: ServerRoute[] = [
+  ...sitePages(''),
+  // The old /en addresses: redirect pages to the same page at the root.
+  ...sitePages('en'),
+  // Older addresses of the previous site (redirect pages to their new pages).
+  pages('en/solutions'),
+  pages('en/solutions/workflow'),
+  pages('en/solutions/sdb'),
+  pages('en/docs'),
+  pages('en/docs/workflow'),
+  withParams('en/docs/workflow/:moduleId', modulesOf('workflow')),
+  pages('en/docs/sdb'),
+  withParams('en/docs/sdb/:moduleId', () => OLD_SDB_MODULES.map((moduleId) => ({ moduleId }))),
+  pages('en/systems/workflow/demo'),
+  pages('en/systems/sdb/demo'),
+  pages('en/systems/sdb'),
+  pages('en/products/custom-portal-sdb'),
+  pages('en/systems/request-hub'),
+  pages('en/systems/migration-tools'),
+  withParams('en/systems/migration-tools/:page', () => OLD_PAGES.map((page) => ({ page }))),
+  withParams('en/systems/migration-tools/:page/:id', () =>
+    (productById('migration-tools')?.api.groups ?? [])
+      .flatMap((g) => g.endpoints)
+      .map((e) => ({ page: 'apis', id: e.id })),
+  ),
+  pages('en/systems/custom-portal-sdb'),
+  withParams('en/systems/custom-portal-sdb/:page', () => OLD_PAGES.map((page) => ({ page }))),
+  withParams('en/systems/custom-portal-sdb/:page/:id', () => [
+    ...OLD_SDB_MODULES.map((id) => ({ page: 'docs', id })),
+    ...OLD_SDB_ENDPOINTS.map((id) => ({ page: 'apis', id })),
   ]),
+  withParams('en/systems/sdb/:page', () => [{ page: 'use-cases' }, { page: 'upcoming' }]),
   // Anything else (unknown URLs) renders in the browser and shows the not-found page.
   { path: '**', renderMode: RenderMode.Client },
 ];

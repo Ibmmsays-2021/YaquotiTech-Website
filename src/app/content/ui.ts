@@ -27,6 +27,7 @@ export const ui = {
     main: { en: 'Main', ar: 'الرئيسي' },
     skip: { en: 'Skip to content', ar: 'انتقل إلى المحتوى' },
     backToCompany: { en: 'Yaquoti Tech', ar: 'ياقوتي تك' },
+    partOf: { en: 'A product of', ar: 'منتج من' },
     productMenu: { en: 'Product', ar: 'المنتج' },
   },
   useCases: {
@@ -201,6 +202,7 @@ export const ui = {
     phone: { en: 'Phone', ar: 'الهاتف' },
     optional: { en: 'optional', ar: 'اختياري' },
     topic: { en: 'What is it about?', ar: 'ما الموضوع؟' },
+    topicHint: { en: 'choose one or more', ar: 'اختر واحدًا أو أكثر' },
     intent: { en: 'I’d like to…', ar: 'أرغب في…' },
     message: { en: 'How can we help?', ar: 'كيف يمكننا مساعدتك؟' },
     nextHead: { en: 'What happens next', ar: 'ماذا يحدث بعد ذلك' },

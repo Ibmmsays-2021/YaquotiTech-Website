@@ -80,6 +80,25 @@ import { MigrationTicket } from './migration-ticket';
       </div>
     </section>
 
+    <section class="section top" aria-labelledby="h-modules">
+      <div class="container">
+        <app-section-header
+          headingId="h-modules"
+          [heading]="i18n.t(c.modules.title)"
+          [desc]="i18n.t(c.modules.desc)"
+        />
+        <ul class="areas eight" role="list">
+          @for (m of c.modules.items; track $index) {
+            <li>
+              <span class="badge small"><app-icon [name]="m.icon" [size]="20" /></span>
+              <h3>{{ i18n.t(m.title) }}</h3>
+              <p>{{ i18n.t(m.desc) }}</p>
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+
     <section class="section top" aria-labelledby="h-problem">
       <div class="container">
         <div class="split">
@@ -239,6 +258,9 @@ import { MigrationTicket } from './migration-ticket';
     .section.top {
       padding-block-start: var(--section-y);
     }
+    .areas.eight li:nth-child(n) {
+      grid-column: span 3;
+    }
     .split {
       display: grid;
       grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -395,6 +417,9 @@ import { MigrationTicket } from './migration-ticket';
       padding: 28px 24px;
     }
     @media (max-width: 1080px) {
+      .areas.eight li:nth-child(n) {
+        grid-column: span 6;
+      }
       .lost {
         grid-template-columns: repeat(6, minmax(0, 1fr));
       }
@@ -419,6 +444,9 @@ import { MigrationTicket } from './migration-ticket';
       }
     }
     @media (max-width: 640px) {
+      .areas.eight li:nth-child(n) {
+        grid-column: 1 / -1;
+      }
       .lost li:nth-child(n) {
         grid-column: 1 / -1;
       }

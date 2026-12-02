@@ -260,7 +260,7 @@ import { ProductPageBase } from './product-page-base';
           >
             <button
               type="button"
-              appButton="secondary"
+              appButton="primary"
               class="ask"
               (click)="contact.open({ topic: p.id })"
             >
@@ -280,6 +280,7 @@ import { ProductPageBase } from './product-page-base';
     }
 
     <app-cta-band
+      button="primary"
       [class.dotted]="!!p.home"
       [heading]="i18n.t((p.home?.cta ?? home.cta).title)"
       [desc]="i18n.t((p.home?.cta ?? home.cta).desc)"

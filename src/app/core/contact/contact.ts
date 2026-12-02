@@ -8,8 +8,9 @@ export interface ContactMessage {
   readonly email: string;
   readonly company: string;
   readonly phone: string;
-  readonly topicId: string;
-  /** Human-readable topic in the visitor's language. */
+  /** Every topic the visitor chose (at least one). */
+  readonly topicIds: readonly string[];
+  /** The chosen topics, human-readable in the visitor's language, joined with commas. */
   readonly topicLabel: string;
   readonly intent: ContactIntent;
   /** Human-readable intent in the visitor's language. */
@@ -49,7 +50,7 @@ export function messageText(m: ContactMessage): {
       `Email: ${m.email}`,
       `Company: ${m.company || '-'}`,
       `Phone: ${m.phone || '-'}`,
-      `Topic: ${m.topicLabel}`,
+      `Topics: ${m.topicLabel}`,
       `Request: ${m.intentLabel}`,
       `Page: ${m.page}`,
       '',

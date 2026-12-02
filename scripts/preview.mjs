@@ -38,12 +38,6 @@ async function resolveFile(urlPath) {
 
 createServer(async (req, res) => {
   const path = new URL(req.url ?? '/', 'http://localhost').pathname;
-  // The retired Arabic site, redirected like web.config does: /ar/<page> → /en/<page>.
-  if (path === '/ar' || path.startsWith('/ar/')) {
-    res.writeHead(301, { Location: `/en${path.slice(3)}` });
-    res.end();
-    return;
-  }
   const file = await resolveFile(path);
   if (file) {
     const type = types[extname(file)] ?? 'application/octet-stream';
@@ -67,7 +61,13 @@ createServer(async (req, res) => {
     res.end(body);
     return;
   }
-  const notFound = await resolveFile('/en/not-found/');
+  // Old /en and /ar addresses without a redirect page of their own, like web.config does.
+  if (/^\/(en|ar)(\/|$)/.test(path)) {
+    res.writeHead(301, { Location: `/${path.slice(4)}` });
+    res.end();
+    return;
+  }
+  const notFound = await resolveFile('/not-found/');
   res.writeHead(404, { 'Content-Type': types['.html'] });
   res.end(notFound ? await readFile(notFound) : 'Not found');
 }).listen(port, () => console.log(`Preview: http://localhost:${port}`));

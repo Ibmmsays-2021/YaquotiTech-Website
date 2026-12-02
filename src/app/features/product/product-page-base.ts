@@ -19,7 +19,7 @@ export abstract class ProductPageBase {
   // The shell's route only matches known products, so this is always defined.
   protected readonly product = computed(() => productById(this.productId()) as Product);
 
-  /** Link inside this product's site: link('docs') → /en/systems/workflow/docs */
+  /** Link inside this product's site: link('docs') → /systems/workflow/docs */
   protected link(sub = ''): string {
     return this.i18n.link(`systems/${this.productId()}${sub ? `/${sub}` : ''}`);
   }
