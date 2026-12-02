@@ -2,7 +2,6 @@ import { DOCUMENT } from '@angular/common';
 import { Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { brand } from '../content/ui';
-import { LANGS } from '../content/types';
 import { DEFAULT_OG_IMAGE, SITE_ORIGIN } from './config';
 import { I18n } from './i18n';
 
@@ -52,7 +51,7 @@ export class Seo {
     const title = own && (full.length > MAX_TITLE || own.includes(name)) ? own : full;
     const description = summary(page.description);
     const image = `${SITE_ORIGIN}${page.image ?? DEFAULT_OG_IMAGE}`;
-    const url = (l: string) => `${SITE_ORIGIN}/${l}${page.path ? `/${page.path}` : ''}`;
+    const url = `${SITE_ORIGIN}/${page.path}`;
 
     this.titleService.setTitle(title);
     this.meta.updateTag({ name: 'description', content: description });
@@ -60,10 +59,15 @@ export class Seo {
     this.meta.updateTag({ property: 'og:title', content: title });
     this.meta.updateTag({ property: 'og:description', content: description });
     this.meta.updateTag({ property: 'og:type', content: 'website' });
-    this.meta.updateTag({ property: 'og:url', content: url(lang) });
+    this.meta.updateTag({ property: 'og:url', content: url });
     this.meta.updateTag({ property: 'og:site_name', content: name });
     this.meta.updateTag({ property: 'og:locale', content: lang === 'ar' ? 'ar_AR' : 'en_US' });
     this.meta.updateTag({ property: 'og:image', content: image });
+    this.meta.updateTag({ property: 'og:image:secure_url', content: image });
+    this.meta.updateTag({
+      property: 'og:image:type',
+      content: image.endsWith('.png') ? 'image/png' : 'image/jpeg',
+    });
     this.meta.updateTag({ property: 'og:image:width', content: '1200' });
     this.meta.updateTag({ property: 'og:image:height', content: '630' });
     this.meta.updateTag({ property: 'og:image:alt', content: title });
@@ -74,10 +78,11 @@ export class Seo {
 
     this.doc.head.querySelectorAll('[data-seo]').forEach((el) => el.remove());
     for (const data of page.jsonLd ?? []) this.addData(data, 'data-seo');
-    this.addLink({ rel: 'canonical', href: url(lang) });
+    this.addLink({ rel: 'canonical', href: url });
     if (!page.noindex) {
-      for (const l of LANGS) this.addLink({ rel: 'alternate', hreflang: l, href: url(l) });
-      this.addLink({ rel: 'alternate', hreflang: 'x-default', href: url('en') });
+      // One English site: every visitor gets the same page.
+      this.addLink({ rel: 'alternate', hreflang: 'en', href: url });
+      this.addLink({ rel: 'alternate', hreflang: 'x-default', href: url });
     }
   }
 

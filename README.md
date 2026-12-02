@@ -8,21 +8,21 @@ The previous dependency-free generator is kept in [`legacy/`](legacy/) for compa
 
 ```bash
 npm install
-npm start              # dev server with live reload → http://localhost:4200/en
+npm start              # dev server with live reload → http://localhost:4200
 npm run build          # prerender every route (en + ar) → dist/yaquoti-tech/browser, then sitemap + host config
 npm run preview        # serve the built static files like a plain host → http://localhost:4300
 npm run lint           # ESLint (TypeScript + template accessibility rules)
 npm run format         # Prettier
 ```
 
-`npm run build` writes a **fully static** site to `dist/yaquoti-tech/browser/`: one `index.html` per route and language, plus `sitemap.xml`, `robots.txt`, `staticwebapp.config.json` and `web.config`. No Node server is needed at runtime.
+`npm run build` writes a **fully static** site to `dist/yaquoti-tech/browser/`: one `index.html` per page, plus `sitemap.xml`, `robots.txt`, `staticwebapp.config.json` and `web.config`. No Node server is needed at runtime.
 
 | Host | Deploy | Old-URL redirects and 404 |
 |---|---|---|
 | **Cloudflare Pages** (free, recommended) | CI deploys every push to `main`. One-time setup below. | `_redirects`, `_headers`, `404.html` (generated) |
-| **Azure Static Web Apps** | Point the app at `dist/yaquoti-tech/browser` (no API, no build in Azure, or `npm run build` as the build command). | `staticwebapp.config.json` (generated): 301s + `/en/not-found` |
+| **Azure Static Web Apps** | Point the app at `dist/yaquoti-tech/browser` (no API, no build in Azure, or `npm run build` as the build command). | `staticwebapp.config.json` (generated): 301s + `/not-found` |
 | **IIS / Azure App Service (Windows)** | Copy the folder contents to the site root. | `web.config` (generated; needs the URL Rewrite module) |
-| **nginx** | `root …/browser;` + `try_files $uri $uri/index.html =404;` + `error_page 404 /en/not-found/index.html;` | Every old URL also has a prerendered redirect page, so redirects work on any static host. |
+| **nginx** | `root …/browser;` + `try_files $uri $uri/index.html =404;` + `error_page 404 /not-found/index.html;` | Every old URL also has a prerendered redirect page, so redirects work on any static host. |
 
 **Cloudflare Pages one-time setup (free plan):**
 
@@ -56,7 +56,7 @@ Every user-facing string is `{ en: '…', ar: '…' }`.
 1. Copy `src/app/content/products/migration-tools/` to `src/app/content/products/<new-id>/` and edit the five files (`meta.ts`, `product.ts`, `pricing.ts`, `api.ts`, `releases.ts`).
 2. Add its meta to `PRODUCT_CATALOG` in `products/catalog.ts` and its config to `PRODUCTS` in `products/index.ts`. The two lists are separate so pages that only show a product's name don't download its docs.
 
-That's all. The company menu, the product overview page, the product site (`/:lang/systems/<new-id>/…`), prerendering, the sitemap and the "Get in touch" topic list are generated from these lists. To give it a real logo, set `logo` in its `meta.ts`. Without one, the Yaquoti mark and product name are shown.
+That's all. The company menu, the product overview page, the product site (`/systems/<new-id>/…`), prerendering, the sitemap and the "Get in touch" topic list are generated from these lists. To give it a real logo, set `logo` in its `meta.ts`. Without one, the Yaquoti mark and product name are shown.
 
 ### Contact form
 
@@ -72,13 +72,13 @@ The dialog then POSTs JSON there and shows "Thanks — we'll reply within 1 busi
 
 | Company site | Product site (`workflow`; `request-hub` and `migration-tools` have one page each, on the company site) |
 |---|---|
-| `/:lang` home | `/:lang/systems/:productId` home |
-| `/:lang/products` | `…/docs` · `…/docs/:moduleId` |
-| `/:lang/products/:productId` (overview + "Go to system →") | `…/use-cases` · `…/upcoming` |
-| `/:lang/services` · `/:lang/services/:serviceId` | `…/pricing` · `…/apis` · `…/release-notes` |
-| `/:lang/about` · `/:lang/contact` (opens the dialog; accepts `?topic=&intent=`) | |
+| `/` home | `/systems/:productId` home |
+| `/products` | `…/docs` · `…/docs/:moduleId` |
+| `/products/:productId` (overview + "Go to system →") | `…/use-cases` · `…/upcoming` |
+| `/services` · `/services/:serviceId` | `…/pricing` · `…/apis` · `…/release-notes` |
+| `/about` · `/contact` (opens the dialog; accepts `?topic=&intent=`) | |
 
-`/` sends visitors to `/en` or `/ar` (saved choice, then browser language). Old URLs redirect: `/solutions/*` → `/products/*`, `/docs/<product>/*` → `/systems/<product>/docs/*`, `/solutions/sdb`, `/docs/sdb/*` and `/systems/sdb/*` → the request hub (`/products/request-hub`), `/systems/*/demo` → `/contact?intent=demo`.
+The site is English only and lives at the root (`/`, `/products`, `/systems/workflow`, …). The old `/en/<page>` and `/ar/<page>` addresses redirect to `/<page>`. Older URLs redirect too: `/en/solutions/*` → `/products/*`, `/en/docs/<product>/*` → `/systems/<product>/docs/*`, `/en/solutions/sdb`, `/en/docs/sdb/*` and `/en/systems/sdb/*` → the request hub (`/products/request-hub`), `/en/systems/*/demo` → `/contact?intent=demo`.
 
 ## Design and quality notes
 

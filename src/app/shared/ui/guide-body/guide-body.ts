@@ -344,7 +344,7 @@ export class GuideBody {
 
   /** One page of a guide: only its HTML is rendered here. */
   readonly guide = input.required<Pick<GuidePage, 'html'>>();
-  /** Docs root in the current language, e.g. /en/systems/workflow/docs */
+  /** Docs root in the current language, e.g. /systems/workflow/docs */
   readonly docsRoot = input.required<string>();
 
   protected readonly html = computed(() =>

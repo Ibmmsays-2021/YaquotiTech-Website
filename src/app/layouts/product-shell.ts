@@ -2,20 +2,22 @@ import { ViewportScroller } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { productMetaById } from '../content/products/catalog';
+import { CompanyStrip } from '../shared/ui/nav/company-strip';
 import { ProductHeader } from '../shared/ui/nav/product-header';
 import { SiteFooter } from '../shared/ui/nav/site-footer';
 import { ShellBase } from './shell-base';
 
-/** Layout for every product site (/:lang/systems/:productId/…), driven by the product config. */
+/** Layout for every product site (/systems/:productId/…), driven by the product config. */
 @Component({
   selector: 'app-product-shell',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, ProductHeader, SiteFooter],
+  imports: [RouterOutlet, CompanyStrip, ProductHeader, SiteFooter],
   template: `
     @if (product(); as p) {
       <a class="skip-link" [href]="url.path() + '#main'" (click)="skip($event)">{{
         i18n.t(ui.nav.skip)
       }}</a>
+      <app-company-strip />
       <app-product-header [product]="p" />
       <main id="main" tabindex="-1"><router-outlet /></main>
       <!-- Hydrated when scrolled into view; the placeholder reserves its space on in-app navigation. -->

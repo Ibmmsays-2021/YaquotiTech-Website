@@ -57,12 +57,18 @@
     } @else {
       <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
         <fieldset>
-          <legend>{{ i18n.t(c.topic) }}</legend>
+          <legend>
+            {{ i18n.t(c.topic) }} <span class="opt">({{ i18n.t(c.topicHint) }})</span>
+          </legend>
           <div class="topics">
             @for (t of topics; track t.id) {
               <label class="choice">
-                <input type="radio" formControlName="topic" [value]="t.id" />
-                <span><app-icon [name]="t.icon" [size]="17" />{{ i18n.t(t.label) }}</span>
+                <input type="checkbox" [checked]="chosen(t.id)" (change)="toggle(t.id)" />
+                <span
+                  ><app-icon [name]="chosen(t.id) ? 'check' : t.icon" [size]="17" />{{
+                    i18n.t(t.label)
+                  }}</span
+                >
               </label>
             }
           </div>

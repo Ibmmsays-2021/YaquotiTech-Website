@@ -1,7 +1,7 @@
 // Post-build step (run by `npm run build`). Reads the prerendered output and writes:
 //   sitemap.xml                – every indexable page (the site is English only)
 //   robots.txt                 – points crawlers at the sitemap
-//   staticwebapp.config.json   – Azure Static Web Apps: 301s for old URLs (incl. the retired /ar site) + 404 page
+//   staticwebapp.config.json   – Azure Static Web Apps: 301s for old URLs (the old /en and /ar folders) + 404 page
 //   web.config                 – IIS: the same 301s (URL Rewrite module) + 404 page
 //   _redirects, _headers, 404.html – Cloudflare Pages / Netlify: the same 301s, headers + 404 page
 // Redirects come from the redirect pages Angular prerendered for the routes in app.routes.ts,
@@ -30,7 +30,7 @@ for (const route of Object.keys(routes)) {
   const html = readFileSync(file, 'utf8');
   const refresh = html.match(/http-equiv="refresh" content="0; url=([^"]+)"/);
   if (refresh) redirects.push({ from: route, to: unescape(refresh[1]) });
-  else if (!/name="robots" content="noindex"/.test(html) && route !== '/') pages.push(route);
+  else if (!/name="robots" content="noindex"/.test(html)) pages.push(route);
 }
 
 // ---- sitemap.xml ----
@@ -53,7 +53,6 @@ writeFileSync(
 // ---- Azure Static Web Apps ----
 const swa = {
   routes: [
-    { route: '/', redirect: '/en', statusCode: 301 },
     // Names of scripts and styles carry a hash, so they can be kept for good.
     {
       route: '/*.{js,css}',
@@ -65,12 +64,14 @@ const swa = {
       { route: from, redirect: to, statusCode: 301 },
       { route: `${from}/index.html`, redirect: to, statusCode: 301 },
     ]),
-    // The retired Arabic site. SWA can't carry the path over, so these land on the English home;
-    // the app itself maps /ar/<page> to /en/<page> for links followed inside the browser.
-    { route: '/ar', redirect: '/en', statusCode: 301 },
-    { route: '/ar/*', redirect: '/en', statusCode: 301 },
+    // Other old /en and /ar addresses (the site had language folders). SWA can't carry the path
+    // over, so these land on the home page; the app itself maps /en/<page> and /ar/<page> to
+    // /<page> for links followed inside the browser.
+    { route: '/en/*', redirect: '/', statusCode: 301 },
+    { route: '/ar', redirect: '/', statusCode: 301 },
+    { route: '/ar/*', redirect: '/', statusCode: 301 },
   ],
-  responseOverrides: { 404: { rewrite: '/en/not-found/index.html', statusCode: 404 } },
+  responseOverrides: { 404: { rewrite: '/not-found/index.html', statusCode: 404 } },
   globalHeaders: {
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -84,7 +85,8 @@ writeFileSync(
   join(browser, '_redirects'),
   redirects
     .flatMap(({ from, to }) => [`${from} ${to} 301`, `${from}/index.html ${to} 301`])
-    .concat('/ar /en 301', '/ar/* /en/:splat 301')
+    // Any other old /en or /ar address: the same page at the root (after the exact ones above).
+    .concat('/en / 301', '/en/* /:splat 301', '/ar / 301', '/ar/* /:splat 301')
     .join('\n') + '\n',
 );
 writeFileSync(
@@ -94,7 +96,7 @@ writeFileSync(
 // Keep other hosts' config files out of the public Cloudflare upload.
 writeFileSync(join(browser, '.assetsignore'), 'web.config\nstaticwebapp.config.json\n');
 // Cloudflare/Netlify/GitHub Pages serve a root 404.html for unknown paths.
-copyFileSync(join(browser, 'en/not-found/index.html'), join(browser, '404.html'));
+copyFileSync(join(browser, 'not-found/index.html'), join(browser, '404.html'));
 
 // ---- IIS ----
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -106,13 +108,9 @@ const rules = redirects
         </rule>`,
   )
   .concat(
-    `        <rule name="root" stopProcessing="true">
-          <match url="^$" />
-          <action type="Redirect" url="/en" redirectType="Permanent" />
-        </rule>`,
-    `        <rule name="retired-arabic-site" stopProcessing="true">
-          <match url="^ar(/.*)?$" />
-          <action type="Redirect" url="/en{R:1}" appendQueryString="true" redirectType="Permanent" />
+    `        <rule name="old-language-folders" stopProcessing="true">
+          <match url="^(?:en|ar)(?:/(.*))?$" />
+          <action type="Redirect" url="/{R:1}" appendQueryString="true" redirectType="Permanent" />
         </rule>`,
   )
   .join('\n');
@@ -133,7 +131,7 @@ ${rules}
     </rewrite>
     <httpErrors errorMode="Custom" existingResponse="Replace">
       <remove statusCode="404" />
-      <error statusCode="404" path="/en/not-found/index.html" responseMode="ExecuteURL" />
+      <error statusCode="404" path="/not-found/index.html" responseMode="ExecuteURL" />
     </httpErrors>
   </system.webServer>
 </configuration>

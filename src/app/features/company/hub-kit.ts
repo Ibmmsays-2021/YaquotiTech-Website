@@ -57,7 +57,9 @@ const PORTAL = {
         </div>
         <div class="wire in" aria-hidden="true">
           <svg viewBox="0 0 40 300" preserveAspectRatio="none">
-            <path d="M0 50C26 50 14 150 40 150M0 150H40M0 250C26 250 14 150 40 150" />
+            <path
+              d="M0 37C26 37 14 150 40 150M0 112C26 112 14 150 40 150M0 188C26 188 14 150 40 150M0 263C26 263 14 150 40 150"
+            />
           </svg>
         </div>
         <div class="hub">
@@ -150,13 +152,14 @@ const PORTAL = {
     }
     .map {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 34px 104px 34px minmax(0, 1.1fr);
+      grid-template-columns: minmax(0, 1.3fr) 26px 96px 26px minmax(0, 1fr);
       padding: 22px;
       background: var(--color-navy);
       color: #fff;
     }
     .systems,
     .door {
+      align-self: center;
       display: grid;
       grid-template-rows: auto 1fr;
     }
@@ -174,16 +177,18 @@ const PORTAL = {
     }
     li {
       display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: 10px;
       align-content: center;
-      gap: 2px;
-      padding: 12px 14px;
+      padding: 10px 12px;
       border: 1px solid color-mix(in srgb, white 24%, transparent);
       border-radius: 12px;
       background: color-mix(in srgb, white 8%, var(--color-navy));
       line-height: 1.35;
     }
     li app-icon {
-      margin-block-end: 4px;
+      grid-row: span 2;
+      margin-block-start: 1px;
       color: var(--primary-300);
     }
     li strong {
@@ -220,8 +225,8 @@ const PORTAL = {
       place-content: center;
       justify-items: center;
       align-self: center;
-      width: 104px;
-      height: 104px;
+      width: 96px;
+      height: 96px;
       margin-block-start: 30px;
       border-radius: 50%;
       background: var(--color-primary);
@@ -296,6 +301,7 @@ const PORTAL = {
       display: grid;
       place-items: center;
       min-height: 52px;
+      max-height: 64px;
       border-radius: 9px;
       background: color-mix(in srgb, var(--brand) 12%, white);
       color: color-mix(in srgb, var(--brand) 60%, #16123a);
@@ -401,7 +407,7 @@ const PORTAL = {
         width: 100%;
       }
       ul {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
       }
       li {
@@ -454,7 +460,7 @@ export class HubKit {
   readonly words = input.required<RequestHub['kit']>();
 
   protected readonly brands = BRANDS;
-  protected readonly icons = ['inbox', 'users', 'briefcase'] as const;
+  protected readonly icons = ['inbox', 'users', 'briefcase', 'plug'] as const;
   protected readonly index = signal(0);
   protected readonly rtl = signal(false);
   protected readonly brand = computed(() => BRANDS[this.index()]);

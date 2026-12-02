@@ -1,7 +1,6 @@
 import { inject } from '@angular/core';
 import type { CanActivateFn, CanMatchFn, Route, Routes } from '@angular/router';
 import { I18n } from './core/i18n';
-import { LANGS, type Lang } from './content/types';
 
 // Lazy page components (each becomes its own chunk).
 const companyShell = () => import('./layouts/company-shell').then((m) => m.CompanyShell);
@@ -20,13 +19,11 @@ const service = () => import('./features/company/service-page').then((m) => m.Se
 const about = () => import('./features/company/about-page').then((m) => m.AboutPage);
 const notFound = () => import('./features/company/not-found-page').then((m) => m.NotFoundPage);
 
-/** Sets the language before any page in its subtree renders (so prerendered HTML has the right lang/dir). */
-const useLang =
-  (lang: Lang): CanActivateFn =>
-  () => {
-    inject(I18n).use(lang);
-    return true;
-  };
+/** Sets the language before any page renders (so prerendered HTML has the right lang/dir). */
+const useEnglish: CanActivateFn = () => {
+  inject(I18n).use('en');
+  return true;
+};
 
 /** Only known products get a product site; content is loaded lazily so it stays out of the main bundle. */
 const knownProduct: CanMatchFn = (_route, segments) =>
@@ -36,46 +33,38 @@ const knownProduct: CanMatchFn = (_route, segments) =>
   });
 
 /**
- * Old URLs from the previous site → new URLs. Prerendered as redirect pages; the same list is
- * turned into real 301s for Azure SWA / IIS by scripts/sitemap.mjs (see `legacyRedirects` there).
+ * Old URLs from the previous site → new URLs. They all began with /en (the site had a language
+ * folder), so they live under it. Prerendered as redirect pages; the same list is turned into real
+ * 301s for Azure SWA / IIS by scripts/sitemap.mjs.
  */
-function legacyRedirects(lang: Lang): Routes {
-  const to = (path: string) => `/${lang}/${path}`;
-  const hub = to('products/request-hub');
-  const migration = to('products/migration-tools');
+function legacyRedirects(): Routes {
+  const hub = '/products/request-hub';
+  const migration = '/products/migration-tools';
   return [
-    { path: 'solutions', pathMatch: 'full', redirectTo: to('products') },
-    { path: 'solutions/workflow', pathMatch: 'full', redirectTo: to('products/workflow') },
+    { path: 'solutions', pathMatch: 'full', redirectTo: '/products' },
+    { path: 'solutions/workflow', pathMatch: 'full', redirectTo: '/products/workflow' },
     { path: 'solutions/sdb', pathMatch: 'full', redirectTo: hub },
-    { path: 'docs', pathMatch: 'full', redirectTo: to('products') },
-    { path: 'docs/workflow', pathMatch: 'full', redirectTo: to('systems/workflow/docs') },
+    { path: 'docs', pathMatch: 'full', redirectTo: '/products' },
+    { path: 'docs/workflow', pathMatch: 'full', redirectTo: '/systems/workflow/docs' },
     {
       path: 'docs/workflow/:moduleId',
       pathMatch: 'full',
-      redirectTo: `/${lang}/systems/workflow/docs/:moduleId`,
+      redirectTo: '/systems/workflow/docs/:moduleId',
     },
     { path: 'docs/sdb', pathMatch: 'full', redirectTo: hub },
-    {
-      path: 'docs/sdb/:moduleId',
-      pathMatch: 'full',
-      redirectTo: hub,
-    },
+    { path: 'docs/sdb/:moduleId', pathMatch: 'full', redirectTo: hub },
     {
       path: 'systems/workflow/demo',
       pathMatch: 'full',
-      redirectTo: to('contact?topic=workflow&intent=demo'),
+      redirectTo: '/contact?topic=workflow&intent=demo',
     },
     {
       path: 'systems/sdb/demo',
       pathMatch: 'full',
-      redirectTo: to('contact?topic=request-hub&intent=demo'),
+      redirectTo: '/contact?topic=request-hub&intent=demo',
     },
     { path: 'systems/sdb', pathMatch: 'full', redirectTo: hub },
-    {
-      path: 'systems/sdb/:page',
-      pathMatch: 'full',
-      redirectTo: hub,
-    },
+    { path: 'systems/sdb/:page', pathMatch: 'full', redirectTo: hub },
     // The product that the request hub replaced.
     { path: 'products/custom-portal-sdb', pathMatch: 'full', redirectTo: hub },
     { path: 'systems/custom-portal-sdb', pathMatch: 'full', redirectTo: hub },
@@ -89,12 +78,67 @@ function legacyRedirects(lang: Lang): Routes {
   ];
 }
 
-function langTree(lang: Lang): Route {
+/** Every page of the site; under /en each one redirects to the same page without it. */
+export const SITE_PATHS = [
+  'products',
+  'products/request-hub',
+  'products/migration-tools',
+  'products/:productId',
+  'services',
+  'services/:serviceId',
+  'about',
+  'contact',
+  'systems/:productId',
+  'systems/:productId/docs',
+  'systems/:productId/docs/:moduleId',
+  'systems/:productId/docs/:moduleId/:pageId',
+  'systems/:productId/use-cases',
+  'systems/:productId/use-cases/:caseId',
+  'systems/:productId/upcoming',
+  'systems/:productId/pricing',
+  'systems/:productId/apis',
+  'systems/:productId/apis/:endpointId',
+  'systems/:productId/release-notes',
+] as const;
+
+/** Moves a path of the old /en or /ar folders to the root, keeping its query and fragment. */
+const toRoot = ({
+  url,
+  queryParams,
+  fragment,
+}: {
+  url: { path: string }[];
+  queryParams: Record<string, string | string[]>;
+  fragment: string | null;
+}): string => {
+  const rest = url
+    .slice(1)
+    .map((s) => s.path)
+    .join('/');
+  const query = new URLSearchParams(
+    Object.entries(queryParams).flatMap(([k, v]) =>
+      (Array.isArray(v) ? v : [v]).map((x) => [k, x]),
+    ),
+  ).toString();
+  return `/${rest}${query ? `?${query}` : ''}${fragment ? `#${fragment}` : ''}`;
+};
+
+/** The old language folder: its old addresses go to their new pages, everything else loses "/en". */
+const oldEnglishFolder: Route = {
+  path: 'en',
+  children: [
+    { path: '', pathMatch: 'full', redirectTo: '/' },
+    ...legacyRedirects(),
+    ...SITE_PATHS.map((path): Route => ({ path, pathMatch: 'full', redirectTo: `/${path}` })),
+    { path: 'not-found', pathMatch: 'full', redirectTo: '/not-found' },
+  ],
+};
+
+function site(): Route {
   return {
-    path: lang,
-    canActivate: [useLang(lang)],
+    path: '',
+    canActivate: [useEnglish],
     children: [
-      ...legacyRedirects(lang),
       {
         path: 'systems/:productId',
         canMatch: [knownProduct],
@@ -179,22 +223,12 @@ function langTree(lang: Lang): Route {
 }
 
 export const routes: Routes = [
+  oldEnglishFolder,
+  // Any other old /en or /ar address (the site once had an Arabic copy): the same page at the root.
   {
-    path: '',
-    pathMatch: 'full',
-    loadComponent: () => import('./features/root-page').then((m) => m.RootPage),
+    matcher: (segments) =>
+      segments[0]?.path === 'en' || segments[0]?.path === 'ar' ? { consumed: segments } : null,
+    redirectTo: toRoot,
   },
-  ...LANGS.map(langTree),
-  // The site was bilingual: send old /ar/... links to the same page in English.
-  {
-    matcher: (segments) => (segments[0]?.path === 'ar' ? { consumed: segments } : null),
-    redirectTo: ({ url, fragment }) => {
-      const rest = url
-        .slice(1)
-        .map((s) => s.path)
-        .join('/');
-      return `/en${rest ? `/${rest}` : ''}${fragment ? `#${fragment}` : ''}`;
-    },
-  },
-  { path: '**', redirectTo: '/en/not-found' },
+  site(),
 ];

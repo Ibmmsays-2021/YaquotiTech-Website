@@ -18,7 +18,7 @@ import { Button } from './button/button';
         </div>
         <button
           type="button"
-          appButton="light"
+          [appButton]="button()"
           (click)="contact.open({ topic: topic(), intent: intent() })"
         >
           {{ label() || i18n.t(ui.nav.getInTouch) }}
@@ -79,6 +79,8 @@ export class CtaBand {
   readonly heading = input.required<string>();
   readonly desc = input('');
   readonly label = input('');
+  /** 'primary' gives the product sites the same purple Get in touch as their header. */
+  readonly button = input<'light' | 'primary'>('light');
   readonly topic = input<string | undefined>(undefined);
   readonly intent = input<ContactIntent | undefined>(undefined);
 }

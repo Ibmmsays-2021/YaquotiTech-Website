@@ -10,7 +10,7 @@ export const organization = (name: string, description: string, email: string) =
   '@type': 'Organization',
   '@id': ID,
   name,
-  url: `${SITE_ORIGIN}/en`,
+  url: `${SITE_ORIGIN}/`,
   logo: `${SITE_ORIGIN}/assets/logos/yaquoti-tech@2x.png`,
   description,
   email,
@@ -26,7 +26,7 @@ export const website = (name: string) => ({
   '@context': CONTEXT,
   '@type': 'WebSite',
   name,
-  url: `${SITE_ORIGIN}/en`,
+  url: `${SITE_ORIGIN}/`,
   inLanguage: 'en',
   publisher,
 });

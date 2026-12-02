@@ -25,8 +25,6 @@ export const home: {
   panels: readonly { id: string; title: Text; points: TextList }[];
   workflowPicture: Screenshot;
   servicesHead: Step;
-  whyHead: Text;
-  why: readonly Item[];
   processHead: Step;
   process: readonly Step[];
   cta: Step;
@@ -55,7 +53,7 @@ export const home: {
   productsHead: {
     title: both('Products that carry the work for you'),
     desc: both(
-      'Build any process, give your people one door to every service, and move your service desk history without losing a file.',
+      'Build any process, give your people one door to every service, and move all your ITSM data without losing a file.',
     ),
   },
   panels: [
@@ -79,10 +77,10 @@ export const home: {
     },
     {
       id: 'migration-tools',
-      title: both('Move forward without leaving your history behind'),
+      title: both('Move all your ITSM data, not only the tickets'),
       points: list(
-        'Attachments, videos and conversations included',
-        'A trial in your own ServiceDesk Plus first',
+        'Requests, problems, changes, assets and users',
+        'Every attachment, video and conversation',
         'A report that proves nothing was lost',
       ),
     },
@@ -100,29 +98,6 @@ export const home: {
     title: both('Services that make it fit'),
     desc: both('With our products or the systems you already have.'),
   },
-  whyHead: both('Why teams choose us'),
-  why: [
-    {
-      icon: 'zap',
-      title: both('We build what we deploy'),
-      desc: both('So we fix the cause of a problem, not its symptoms.'),
-    },
-    {
-      icon: 'plug',
-      title: both('Your systems stay'),
-      desc: both('We connect to what you run, and read what you have already set up.'),
-    },
-    {
-      icon: 'shield',
-      title: both('Every step on record'),
-      desc: both('Access by role and a full history are built in, not added later.'),
-    },
-    {
-      icon: 'globe',
-      title: both('Arabic and English'),
-      desc: both('Both languages from the start, with real right-to-left layouts.'),
-    },
-  ],
   processHead: {
     title: both('How we work with you'),
     desc: both('One team, from the first workshop to long-term support.'),
@@ -202,7 +177,7 @@ export const about: {
         kind: 'product',
       },
       {
-        quote: both('We don’t want to leave years of history behind.'),
+        quote: both('We don’t want to leave any of our data behind.'),
         id: 'migration-tools',
         kind: 'product',
       },
@@ -288,7 +263,7 @@ export const productsPage: { seoTitle: Text; choose: Choose } = {
         cells: list(
           'Build and run a process of any kind, without code',
           'Give people one place for every request',
-          'Bring your old tickets into ServiceDesk Plus',
+          'Bring all your ITSM data into ServiceDesk Plus',
         ),
       },
       {
@@ -303,7 +278,7 @@ export const productsPage: { seoTitle: Text; choose: Choose } = {
         head: both('It works with'),
         cells: list(
           'Your ERP, HR or CRM, Active Directory and Google Forms',
-          'ServiceDesk Plus, ServiceNow, Jisr, SAP, Oracle and more',
+          'ServiceDesk Plus, ServiceNow, Jira, Jisr, SuccessFactors, SAP, Oracle and more',
           'Your old ITSM platform and ServiceDesk Plus',
         ),
       },

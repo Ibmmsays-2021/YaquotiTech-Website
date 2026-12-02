@@ -51,6 +51,7 @@ import { UseCaseIndex } from './use-case-index';
       </div>
     </section>
     <app-cta-band
+      button="primary"
       [heading]="i18n.t(home.cta.title)"
       [desc]="i18n.t(home.cta.desc)"
       [topic]="p.id"
