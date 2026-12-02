@@ -19,9 +19,17 @@ npm run format         # Prettier
 
 | Host | Deploy | Old-URL redirects and 404 |
 |---|---|---|
+| **Cloudflare Pages** (free, recommended) | CI deploys every push to `main`. One-time setup below. | `_redirects`, `_headers`, `404.html` (generated) |
 | **Azure Static Web Apps** | Point the app at `dist/yaquoti-tech/browser` (no API, no build in Azure, or `npm run build` as the build command). | `staticwebapp.config.json` (generated): 301s + `/en/not-found` |
 | **IIS / Azure App Service (Windows)** | Copy the folder contents to the site root. | `web.config` (generated; needs the URL Rewrite module) |
 | **nginx** | `root …/browser;` + `try_files $uri $uri/index.html =404;` + `error_page 404 /en/not-found/index.html;` | Every old URL also has a prerendered redirect page, so redirects work on any static host. |
+
+**Cloudflare Pages one-time setup (free plan):**
+
+1. Create a free account at dash.cloudflare.com → **Workers & Pages → Create → Pages → Direct Upload**, name the project `yaquoti-tech` (upload `dist/yaquoti-tech/browser` once, or any placeholder folder).
+2. **My Profile → API Tokens → Create Token** with the *Cloudflare Pages: Edit* permission. Copy your **Account ID** from the dashboard sidebar.
+3. In GitHub → repo **Settings → Secrets and variables → Actions**, add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+4. Merge `develop` into `main`. The site goes live at `https://yaquoti-tech.pages.dev`; add `yaquotitech.com` under the project's **Custom domains** when ready.
 
 Before going live, set the real domain in `src/app/core/config.ts` (`SITE_ORIGIN`). It is used for canonical URLs, hreflang, Open Graph and the sitemap.
 
