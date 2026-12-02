@@ -87,6 +87,8 @@ writeFileSync(
     .flatMap(({ from, to }) => [`${from} ${to} 301`, `${from}/index.html ${to} 301`])
     // Any other old /en or /ar address: the same page at the root (after the exact ones above).
     .concat('/en / 301', '/en/* /:splat 301', '/ar / 301', '/ar/* /:splat 301')
+    // Cloudflare rejects the whole file if a source path appears twice; keep the first rule.
+    .filter((rule, i, all) => all.findIndex((r) => r.split(' ')[0] === rule.split(' ')[0]) === i)
     .join('\n') + '\n',
 );
 writeFileSync(
